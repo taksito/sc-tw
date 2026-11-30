@@ -1,0 +1,48 @@
+name: 船隻購買地點
+
+on:
+  schedule:
+    - cron: '23 20 * * *'   # 每天一次（台灣時間 04:23）
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/ship_shop_update.py'
+      - 'data/ship-meta.json'
+      - '.github/workflows/ship-shop.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ship-shop
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 抓 UEX 船店價格
+        run: python scripts/ship_shop_update.py
+
+      - name: 提交更新
+        run: |
+          git add data/ship-shop.json
+          if git diff --cached --quiet; then
+            echo "沒有變動"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "船隻購買地點更新 $(date -u +%F)"
+          git pull --rebase -q origin main
+          git push
