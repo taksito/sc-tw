@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>船隻購買地點查詢 - Star Citizen 繁體中文新手入門教學</title>
+    <meta name="description" content="Star Citizen 遊戲內船隻購買／租借地點查詢：中英文搜尋船名，看在哪裡買、價格、SCU 貨艙容量與用途，每天自動更新。">
+    <link rel="stylesheet" href="../styles.css?v=20261110b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+    <style>
+        .ss-bar { position: sticky; top: 0; z-index: 20; padding: 18px 20px 14px; margin-bottom: 18px; backdrop-filter: blur(10px); background: rgba(8, 15, 28, 0.88); }
+        .ss-search { position: relative; }
+        .ss-search input { width: 100%; box-sizing: border-box; font-size: 1.15rem; padding: 14px 44px 14px 46px; border-radius: 12px;
+            border: 1px solid var(--glass-border); background: rgba(2, 8, 20, 0.8); color: var(--text-main); outline: none; }
+        .ss-search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.15); }
+        .ss-search .ico { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); opacity: .6; pointer-events: none; }
+        .ss-search .clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--text-muted);
+            font-size: 1.4rem; cursor: pointer; display: none; padding: 4px 8px; }
+        .ss-search.has .clr { display: block; }
+        .ss-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+        .ss-filters label { min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--text-muted); }
+        .ss-filters select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(2, 8, 20, 0.85);
+            color: var(--text-main); font-size: .95rem; cursor: pointer; width: 100%; min-width: 0; }
+        .ss-filters select.on { border-color: var(--primary); color: var(--primary); }
+        .ss-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .ss-chip { border: 1px solid var(--glass-border); background: transparent; color: var(--text-muted); border-radius: 999px;
+            padding: 4px 12px; font-size: .85rem; cursor: pointer; }
+        .ss-chip:hover { color: var(--text-main); }
+        .ss-chip.on { background: rgba(0, 210, 255, 0.15); border-color: var(--primary); color: var(--primary); }
+        .ss-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: .85rem; color: var(--text-muted); }
+        .ss-status button { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .85rem; padding: 0; }
+
+        .ss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+        .ss-card { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+        .ss-card.no-buy { opacity: .78; }
+        .ss-head { display: flex; justify-content: space-between; gap: 10px; }
+        .ss-zh { font-size: 1.25rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+        .ss-en { font-size: .9rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ss-copy { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--text-muted); cursor: pointer; font-size: .75rem; padding: 1px 6px; }
+        .ss-copy:hover { border-color: var(--glass-border); color: var(--primary); }
+        .ss-scu { text-align: right; flex-shrink: 0; }
+        .ss-scu.zero b { color: var(--text-muted); opacity: .5; }
+        .ss-scu b { display: block; font-family: Orbitron, sans-serif; font-size: 1.35rem; color: var(--primary); line-height: 1.1; }
+        .ss-scu span { font-size: .75rem; color: var(--text-muted); }
+        .ss-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; }
+        .ss-meta span { padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.08); color: var(--text-muted); }
+        .ss-meta .role { background: rgba(0, 210, 255, 0.14); color: var(--primary); }
+        .ss-meta .tag { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+        .ss-sec { font-size: .8rem; color: var(--text-muted); margin-bottom: 4px; }
+        .ss-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+        .ss-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 8px; background: rgba(2, 8, 20, 0.45); font-size: .92rem; }
+        .ss-list li.best { background: rgba(16, 185, 129, 0.12); }
+        .ss-list li.hit { outline: 1px solid var(--primary); }
+        .ss-list .where small { display: block; color: var(--text-muted); font-size: .78rem; }
+        .ss-list .price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .ss-list .price small { display: block; color: var(--text-muted); font-size: .75rem; }
+        .ss-none { font-size: .9rem; color: var(--warning); padding: 6px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.08); }
+        .ss-none a { color: var(--accent); }
+        .ss-card details summary { cursor: pointer; font-size: .85rem; color: var(--accent); padding: 2px 0; }
+        .ss-card details[open] summary { margin-bottom: 6px; }
+        .ss-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+        .ss-empty { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+        .ss-more { display: block; margin: 18px auto 0; padding: 10px 26px; border-radius: 10px; border: 1px solid var(--primary);
+            background: transparent; color: var(--primary); cursor: pointer; font-size: 1rem; }
+        .ss-more[hidden] { display: none; }
+        .ss-toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: rgba(0, 210, 255, 0.95); color: #021;
+            padding: 8px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 99; }
+        .ss-toast.show { opacity: 1; }
+        mark { background: rgba(0, 210, 255, 0.25); color: inherit; border-radius: 3px; }
+        @media (max-width: 600px) {
+            .ss-bar { padding: 12px; position: static; }
+            .ss-filters { grid-template-columns: 1fr 1fr; }
+            .ss-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="hero glass-panel">
+            <h1><span class="text-gradient">船隻購買地點查詢</span></h1>
+            <p style="margin-top: 15px;">輸入中文或英文船名，馬上看到遊戲內<strong>哪裡買、多少錢</strong>，以及用途和 SCU 貨艙容量。也可以選一個商店，列出那裡賣的所有船。</p>
+        </section>
+
+        <section class="ss-bar glass-panel" aria-label="搜尋與篩選">
+            <div class="ss-search" id="searchBox">
+                <span class="ico">🔍</span>
+                <input id="q" type="search" autocomplete="off" placeholder="輸入船名：黑彎刀、Cutlass、C2、採礦、Drake…（按 / 快速聚焦）" aria-label="搜尋船名">
+                <button class="clr" id="clr" aria-label="清除">×</button>
+            </div>
+            <div class="ss-filters">
+                <label>購買／租借地點
+                    <select id="loc"><option value="">全部地點</option></select>
+                </label>
+                <label>用途
+                    <select id="fn"><option value="">全部用途</option></select>
+                </label>
+                <label>取得方式
+                    <select id="mode">
+                        <option value="buy">遊戲內可購買</option>
+                        <option value="rent">可租借</option>
+                        <option value="any">可買或可租</option>
+                        <option value="all">全部（含買不到的）</option>
+                    </select>
+                </label>
+                <label>貨艙 SCU
+                    <select id="scu">
+                        <option value="0">不限</option>
+                        <option value="1">有貨艙（≥ 1）</option>
+                        <option value="32">≥ 32</option>
+                        <option value="100">≥ 100</option>
+                        <option value="300">≥ 300</option>
+                        <option value="1000">≥ 1,000</option>
+                    </select>
+                </label>
+                <label>排序
+                    <select id="sort">
+                        <option value="name">船名（英文 A→Z）</option>
+                        <option value="priceAsc">價格 低→高</option>
+                        <option value="priceDesc">價格 高→低</option>
+                        <option value="scu">SCU 大→小</option>
+                    </select>
+                </label>
+            </div>
+            <div class="ss-chips" id="chips" aria-label="快速篩選"></div>
+            <div class="ss-status"><span id="count">載入中…</span><span><button id="reset">清除全部條件</button></span></div>
+        </section>
+
+        <div class="ss-grid" id="grid"></div>
+        <button class="ss-more" id="more" hidden>顯示更多</button>
+
+        <section class="content-section glass-panel" style="margin-top: 30px;">
+            <h2>使用說明</h2>
+            <ul style="line-height: 1.9; padding-left: 20px;">
+                <li><strong>搜尋</strong>：中文、英文、廠商（Drake、德雷克）、用途（貨運、採礦）都能搜，空格隔開可以同時比對多個詞，例如「drake 貨運」。</li>
+                <li><strong>綠色那一行</strong>是最便宜的購買地點；選了地點後，該地點會加上外框。</li>
+                <li><strong>📋 複製英文</strong>：遊戲內的商店終端機用英文船名，按一下就能複製貼上搜尋。</li>
+                <li><strong>租借價格</strong>是租 1 天的價格（aUEC）。</li>
+                <li><strong>SCU</strong> 取自遊戲資料；Galaxy 這類模組化的船，會顯示換上貨運模組後的最大容量。</li>
+                <li>標示「遊戲內買不到」的船，目前只能在官網用現金購買，或從活動、任務取得。</li>
+                <li>查詢條件會記在網址上，複製網址就能把同樣的搜尋結果分享給朋友。</li>
+            </ul>
+            <p id="src" style="font-size: .9rem; color: var(--text-muted); margin-top: 10px;"></p>
+        </section>
+    </main>
+    <div class="ss-toast" id="toast"></div>
+
+    <script>
+    (() => {
+        const $ = id => document.getElementById(id);
+        // 用途：UEX 的分類旗標 → 中文。排在前面的會出現在快速篩選
+        const TAG = {
+            starter: '新手推薦', cargo: '貨運', mining: '採礦', salvage: '打撈', military: '戰鬥', exploration: '探索',
+            medical: '醫療', passenger: '載客', refuel: '加油', repair: '維修', racing: '競速', ground_vehicle: '地面載具',
+            bomber: '轟炸', interdiction: '攔截', emp: 'EMP', qed: '量子干擾', stealth: '匿蹤', boarding: '登艦',
+            scanning: '掃描', science: '科研', research: '研究', datarunner: '數據傳輸', refinery: '精煉', carrier: '載艦',
+            construction: '建造', tractor_beam: '牽引光束', docking: '可對接', hangar: '機庫',
+        };
+        const QUICK = ['starter', 'cargo', 'mining', 'salvage', 'military', 'exploration', 'medical', 'refuel', 'racing', 'ground_vehicle'];
+        const PAD = { XS: '超小型', S: '小型', M: '中型', L: '大型', XL: '超大型' };
+        const PAGE = 30;
+
+        let DATA = null, shown = PAGE;
+        const st = { q: '', loc: '', fn: '', mode: 'buy', scu: '0', sort: 'name' };
+
+        const fmt = n => n.toLocaleString('en-US');
+        const wan = n => n >= 10000 ? (n / 10000).toLocaleString('zh-TW', { maximumFractionDigits: n >= 1e6 ? 0 : 1 }) + ' 萬' : '';
+        const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const norm = s => String(s ?? '').toLowerCase().replace(/[\s\-_'".·・]/g, '');
+        // 地點顯示：中文（英文）
+        const placeText = t => t.placeZh ? `${t.placeZh}` : t.place;
+        const placeSub = t => [t.placeZh && t.placeZh !== t.place ? t.place : '', t.bodyZh || t.body, t.sysZh || t.sys].filter(Boolean).join(' · ');
+
+        function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1400); }
+
+        function highlight(text, terms) {
+            let h = esc(text);
+            for (const t of terms) {
+                if (!t) continue;
+                const re = new RegExp(t.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\-]?'), 'ig');
+                h = h.replace(re, m => `<mark>${m}</mark>`);
+            }
+            return h;
+        }
+
+        function init(d) {
+            DATA = d;
+            for (const s of d.ships) {
+                s.tagsZh = s.tags.map(t => TAG[t]).filter(Boolean);
+                s.hay = norm([s.en, s.short, s.zh, s.mfr, s.role, s.roleZh, s.careerZh, ...s.tagsZh].join('|'));
+                s.minBuy = s.buy.length ? s.buy[0][1] : null;
+                s.minRent = s.rent.length ? s.rent[0][1] : null;
+            }
+            // 地點下拉：依星系分組，先購買再租借
+            const T = d.terminals, groups = {};
+            for (const [id, t] of Object.entries(T)) {
+                const g = `${t.kind === 'buy' ? '🛒 購買' : '🔑 租借'} · ${t.sysZh || t.sys}`;
+                (groups[g] = groups[g] || []).push([id, t]);
+            }
+            const sysOrder = ['斯坦頓', '派羅', '尼克斯'];
+            const gk = Object.keys(groups).sort((a, b) => (a.includes('購買') ? 0 : 1) - (b.includes('購買') ? 0 : 1)
+                || sysOrder.indexOf(a.split(' · ')[1]) - sysOrder.indexOf(b.split(' · ')[1]));
+            for (const g of gk) {
+                const og = document.createElement('optgroup'); og.label = g;
+                groups[g].sort((a, b) => placeText(a[1]).localeCompare(placeText(b[1]), 'zh-TW'));
+                for (const [id, t] of groups[g]) {
+                    const n = d.ships.filter(s => (t.kind === 'buy' ? s.buy : s.rent).some(x => String(x[0]) === id)).length;
+                    og.append(new Option(`${placeText(t)}｜${t.shop}（${n}）`, id));
+                }
+                $('loc').append(og);
+            }
+            // 用途下拉 + 快速篩選
+            const used = new Set(d.ships.flatMap(s => s.tags));
+            for (const k of Object.keys(TAG)) if (used.has(k)) $('fn').append(new Option(TAG[k], k));
+            for (const k of QUICK) if (used.has(k)) {
+                const b = document.createElement('button'); b.className = 'ss-chip'; b.textContent = TAG[k]; b.dataset.fn = k;
+                b.onclick = () => { st.fn = st.fn === k ? '' : k; shown = PAGE; sync(); };
+                $('chips').append(b);
+            }
+            $('src').innerHTML = `價格與地點資料：<a href="https://uexcorp.space/" target="_blank" rel="noopener">UEX Corp</a>（玩家回報，每天自動更新，最後更新 ${esc(d.updated)}）；中文船名、用途、SCU 與說明取自遊戲資料與繁中語言包。實際價格以遊戲內為準。`;
+            readURL(); sync();
+        }
+
+        function readURL() {
+            const p = new URLSearchParams(location.search);
+            for (const k of Object.keys(st)) if (p.has(k)) st[k] = p.get(k);
+            if (st.loc && !DATA.terminals[st.loc]) st.loc = '';
+            // 選了租借地點、但取得方式還是「可購買」時，自動切到可租借
+            if (st.loc && DATA.terminals[st.loc].kind === 'rent' && st.mode === 'buy') st.mode = 'rent';
+        }
+        function writeURL() {
+            const p = new URLSearchParams();
+            const def = { q: '', loc: '', fn: '', mode: 'buy', scu: '0', sort: 'name' };
+            for (const k of Object.keys(st)) if (st[k] !== def[k]) p.set(k, st[k]);
+            history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+        }
+
+        function filter() {
+            const terms = st.q.trim().split(/\s+/).map(norm).filter(Boolean);
+            const loc = st.loc, lt = loc && DATA.terminals[loc], minScu = +st.scu;
+            let list = DATA.ships.filter(s => {
+                if (terms.some(t => !s.hay.includes(t))) return false;
+                if (st.fn && !s.tags.includes(st.fn)) return false;
+                if (minScu && (s.scuMax || s.scu) < minScu) return false;
+                if (st.mode === 'buy' && !s.buy.length) return false;
+                if (st.mode === 'rent' && !s.rent.length) return false;
+                if (st.mode === 'any' && !s.buy.length && !s.rent.length) return false;
+                if (lt && !(lt.kind === 'buy' ? s.buy : s.rent).some(x => String(x[0]) === loc)) return false;
+                return true;
+            });
+            const price = s => {
+                if (lt) { const r = (lt.kind === 'buy' ? s.buy : s.rent).find(x => String(x[0]) === loc); return r ? r[1] : null; }
+                return st.mode === 'rent' ? s.minRent : (s.minBuy ?? s.minRent);
+            };
+            const byName = (a, b) => a.en.localeCompare(b.en);
+            const nullLast = (a, b, f) => (a == null) - (b == null) || f();
+            if (st.sort === 'priceAsc') list.sort((a, b) => { const x = price(a), y = price(b); return nullLast(x, y, () => x - y) || byName(a, b); });
+            else if (st.sort === 'priceDesc') list.sort((a, b) => { const x = price(a), y = price(b); return nullLast(x, y, () => y - x) || byName(a, b); });
+            else if (st.sort === 'scu') list.sort((a, b) => (b.scuMax || b.scu) - (a.scuMax || a.scu) || byName(a, b));
+            else if (terms.length) {
+                // 有搜尋字時：名稱開頭相符的排前面
+                const rank = s => terms.every(t => norm(s.short).startsWith(t) || norm(s.zh).includes(t)) ? 0 : terms.every(t => norm(s.en + s.zh).includes(t)) ? 1 : 2;
+                list.sort((a, b) => rank(a) - rank(b) || byName(a, b));
+            } else list.sort(byName);
+            return { list, terms };
+        }
+
+        function rows(arr, kind, terms) {
+            const T = DATA.terminals;
+            // 最便宜：只有比第二名便宜時才標
+            const best = arr.length > 1 && arr[0][1] < arr[1][1];
+            return arr.map(([id, p], i) => {
+                const t = T[id]; if (!t) return '';
+                const cls = [i === 0 && best ? 'best' : '', String(id) === st.loc ? 'hit' : ''].join(' ').trim();
+                return `<li class="${cls}"><span class="where">${esc(placeText(t))}｜${esc(t.shop)}<small>${esc(placeSub(t))}</small></span>
+                    <span class="price">${fmt(p)}<small>${kind === 'rent' ? '1 天' : (wan(p) || 'aUEC')}${i === 0 && best ? ' · 最便宜' : ''}</small></span></li>`;
+            }).join('');
+        }
+
+        function card(s, terms) {
+            const scu = s.scuMax ? `${fmt(s.scu)}–${fmt(s.scuMax)}` : fmt(s.scu);
+            const meta = [
+                s.roleZh ? `<span class="role" title="${esc(s.role)}">${esc(s.roleZh)}</span>` : (s.role ? `<span class="role">${esc(s.role)}</span>` : ''),
+                ...s.tagsZh.map(t => `<span class="tag">${esc(t)}</span>`),
+                s.pad ? `<span title="需要的停機坪大小">停機坪 ${esc(PAD[s.pad] || s.pad)}</span>` : '',
+                s.crew ? `<span>乘員 ${esc(String(s.crew).replace(',', '–'))}</span>` : '',
+            ].join('');
+            const lt = st.loc && DATA.terminals[st.loc];
+            const buy = s.buy.length
+                ? `<div><div class="ss-sec">🛒 購買地點（${s.buy.length} 處）</div><ul class="ss-list">${rows(s.buy, 'buy', terms)}</ul></div>`
+                : `<div class="ss-none">遊戲內買不到${s.rent.length ? '，但可以租' : ''}。${s.store ? `<a href="${esc(s.store)}" target="_blank" rel="noopener">官網頁面 ↗</a>` : ''}</div>`;
+            const rentOpen = !s.buy.length || st.mode === 'rent' || (lt && lt.kind === 'rent');
+            const rent = s.rent.length
+                ? `<details${rentOpen ? ' open' : ''}><summary>🔑 租借地點（${s.rent.length} 處，1 天 ${fmt(s.minRent)} 起）</summary><ul class="ss-list">${rows(s.rent, 'rent', terms)}</ul></details>` : '';
+            const desc = s.desc ? `<details><summary>船隻說明</summary><div class="ss-desc">${esc(s.desc).replace(/\n/g, '<br>')}</div></details>` : '';
+            return `<article class="ss-card glass-panel${s.buy.length ? '' : ' no-buy'}">
+                <div class="ss-head">
+                    <div>
+                        <div class="ss-zh">${highlight(s.zh || s.en, terms)}</div>
+                        <div class="ss-en">${highlight(s.en, terms)}<button class="ss-copy" data-copy="${esc(s.short || s.en)}" title="複製英文船名，到遊戲終端機貼上搜尋">📋 複製英文</button></div>
+                    </div>
+                    <div class="ss-scu${s.scu || s.scuMax ? '' : ' zero'}"><b>${s.scu || s.scuMax ? scu : '—'}</b><span>SCU</span></div>
+                </div>
+                <div class="ss-meta">${meta}</div>
+                ${buy}${rent}${desc}
+            </article>`;
+        }
+
+        function render() {
+            const { list, terms } = filter();
+            const g = $('grid');
+            if (!list.length) {
+                const hint = st.mode === 'buy' ? '，試試把「取得方式」改成「全部」' : '';
+                g.innerHTML = `<div class="ss-empty glass-panel" style="grid-column:1/-1">找不到符合條件的船${hint}。</div>`;
+            } else g.innerHTML = list.slice(0, shown).map(s => card(s, terms)).join('');
+            $('more').hidden = list.length <= shown;
+            $('more').textContent = `顯示更多（還有 ${list.length - shown} 艘）`;
+            const lt = st.loc && DATA.terminals[st.loc];
+            $('count').textContent = `共 ${list.length} 艘` + (lt ? `　📍 ${placeText(lt)}｜${lt.shop}` : '');
+        }
+
+        function sync() {
+            $('q').value !== st.q && ($('q').value = st.q);
+            for (const k of ['loc', 'fn', 'mode', 'scu', 'sort']) { $(k).value = st[k]; $(k).classList.toggle('on', !!st[k] && !['buy', '0', 'name'].includes(st[k])); }
+            $('searchBox').classList.toggle('has', !!st.q);
+            for (const b of $('chips').children) b.classList.toggle('on', b.dataset.fn === st.fn);
+            writeURL(); render();
+        }
+
+        let qt;
+        $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; shown = PAGE; sync(); }, 120); });
+        $('q').addEventListener('keydown', e => { if (e.key === 'Escape') { st.q = ''; sync(); } });
+        $('clr').onclick = () => { st.q = ''; sync(); $('q').focus(); };
+        for (const k of ['loc', 'fn', 'mode', 'scu', 'sort']) $(k).addEventListener('change', e => {
+            st[k] = e.target.value; shown = PAGE;
+            if (k === 'loc' && st.loc) { const t = DATA.terminals[st.loc]; if (t.kind === 'rent' && st.mode === 'buy') st.mode = 'rent'; if (t.kind === 'buy' && st.mode === 'rent') st.mode = 'buy'; }
+            sync();
+        });
+        $('reset').onclick = () => { Object.assign(st, { q: '', loc: '', fn: '', mode: 'buy', scu: '0', sort: 'name' }); shown = PAGE; sync(); };
+        $('more').onclick = () => { shown += PAGE * 2; render(); };
+        $('grid').addEventListener('click', e => {
+            const b = e.target.closest('.ss-copy'); if (!b) return;
+            navigator.clipboard.writeText(b.dataset.copy).then(() => toast(`已複製：${b.dataset.copy}`), () => toast(b.dataset.copy));
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
+        });
+
+        fetch('../data/ship-shop.json?d=' + new Date().toISOString().slice(0, 10))
+            .then(r => r.json()).then(init)
+            .catch(() => { $('count').textContent = '資料載入失敗，請重新整理頁面。'; });
+    })();
+    </script>
+    <script src="../components.js?v=20261201"></script>
+</body>
+</html>

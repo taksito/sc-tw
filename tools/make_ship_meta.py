@@ -61,6 +61,13 @@ for s in json.load(open(ships_path, encoding='utf-8')):
         'ground': not s.get('IsSpaceship'),
         'desc': desc[:400],
     }
+# 同名但貨艙不同的版本（例如 Galaxy 換裝貨運模組 720 SCU）：記下最大值
+mx = {}
+for m in out.values():
+    mx[m['en']] = max(mx.get(m['en'], 0), m['scu'])
+for m in out.values():
+    if mx[m['en']] > m['scu']:
+        m['scuMax'] = mx[m['en']]
 dst = os.path.join(os.path.dirname(__file__), '..', 'data', 'ship-meta.json')
 json.dump(out, open(dst, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print(len(out), 'ships →', dst)

@@ -58,7 +58,10 @@ def place_zh(en):
 def terminal(t, kind):
     place = t.get('space_station_name') or t.get('city_name') or t.get('outpost_name') or t.get('moon_name') or t.get('planet_name') or ''
     body = t.get('moon_name') or t.get('planet_name') or t.get('orbit_name') or ''
-    shop = t.get('company_name') or t.get('nickname') or t.get('name')
+    if 'Gateway' in body:
+        body = ''
+    # 商店名稱取「Traveler Rentals - Cargo Center - Seraphim」的第一段
+    shop = (t.get('name') or '').split(' - ')[0].strip() or t.get('company_name') or t.get('nickname')
     return {
         'kind': kind, 'shop': shop, 'name': t.get('name'),
         'place': place, 'placeZh': place_zh(place),
@@ -99,10 +102,16 @@ def main(test=False):
         p = price.get(v['id'], {'buy': [], 'rent': []})
         if v.get('is_concept') and not p['buy'] and not p['rent']:
             continue  # 還沒做出來的概念船
-        m = meta.get(v.get('uuid') or '') or by_name.get((v.get('name_full') or '').lower())
+        full = v.get('name_full') or v.get('name') or ''
+        m = meta.get(v.get('uuid') or '') or by_name.get(full.lower())
         if not m:
-            miss.append(v.get('name_full'))
-            m = {}
+            # 特別版（Best In Show、Carbon Edition…）：找名稱開頭最長的同系列船，中文接上後半段英文
+            base = max((n for n in by_name if full.lower().startswith(n + ' ')), key=len, default=None)
+            if base:
+                m = dict(by_name[base]); m['zh'] = (m.get('zh', '') + ' ' + full[len(base):].strip()).strip()
+            else:
+                miss.append(full)
+                m = {}
         for k in p:
             p[k].sort(key=lambda x: x[1])
         ships.append({
@@ -114,6 +123,7 @@ def main(test=False):
             'role': m.get('role', ''), 'roleZh': m.get('roleZh', ''), 'careerZh': m.get('careerZh', ''),
             # SCU：遊戲資料優先；新船遊戲資料還沒有就用 UEX
             'scu': m['scu'] if 'scu' in m else (v.get('scu') or 0),
+            'scuMax': m.get('scuMax', 0),
             'crew': v.get('crew') or m.get('crew') or '',
             'pad': v.get('pad_type') or '',
             'tags': [f for f in FLAGS if v.get('is_' + f)],

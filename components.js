@@ -161,6 +161,7 @@ class ComponentManager {
                         </div>
                         <ul class="submenu">
                             <li><a href="${prefix}ship-purchase-guide.html">• 購買指南首頁</a></li>
+                            <li><a href="${prefix}ships/ship-shops.html">• 🔍 船隻購買地點查詢</a></li>
                             <li><a href="${prefix}ship-travel.html">• ✈️ 移動與交通推薦</a></li>
                             <li><a href="${prefix}ships/hauling-list.html">• 📦 貨運飛船推薦清單</a></li>
                             <li><a href="${prefix}ship-combat-intersec.html#ships">• ⚔️ 戰鬥飛船推薦</a></li>
