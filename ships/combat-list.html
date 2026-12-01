@@ -54,6 +54,20 @@
         .cb-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
         .cb-pick div { border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); }
         .cb-pick b { display: block; margin-bottom: 6px; color: var(--primary); }
+        .dm-chart { margin: 8px 0 10px; }
+        .dm-group { margin: 16px 0 6px; font-weight: 700; }
+        .dm-group.l { color: #34d399; } .dm-group.m { color: #38bdf8; } .dm-group.h { color: #fb923c; }
+        .dm-row { display: grid; grid-template-columns: 320px 1fr 96px; gap: 12px; align-items: center; margin-bottom: 6px; }
+        .dm-name { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dm-name em { font-style: normal; font-size: .72rem; color: var(--text-muted); border: 1px solid var(--glass-border); border-radius: 5px; padding: 0 5px; margin-left: 4px; }
+        .dm-bar { height: 16px; border-radius: 8px; background: rgba(255,255,255,0.06); overflow: hidden; }
+        .dm-bar span { display: block; height: 100%; border-radius: 8px; }
+        .dm-bar .l { background: linear-gradient(90deg, #059669, #34d399); }
+        .dm-bar .m { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+        .dm-bar .h { background: linear-gradient(90deg, #ea580c, #fb923c); }
+        .dm-val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; line-height: 1.15; }
+        .dm-val small { display: block; font-weight: 400; font-size: .72rem; color: var(--text-muted); }
+        @media (max-width: 600px) { .dm-row { grid-template-columns: 1fr 78px; gap: 2px 8px; } .dm-name { grid-column: 1 / -1; } .dm-bar { grid-column: 1; } }
         @media (max-width: 860px) { .cb-classes, .cb-rule { grid-template-columns: 1fr; } .cb-title h1 { font-size: 1.6rem; } }
     </style>
 </head>
@@ -67,6 +81,7 @@
                 <a href="#light">🟢 輕戰</a>
                 <a href="#medium">🔵 中戰</a>
                 <a href="#heavy">🟠 重戰</a>
+                <a href="#damage">💥 火力排名</a>
                 <a href="#pick">我該買哪台？</a>
             </nav>
         </header>
@@ -305,6 +320,59 @@
                 </div>
             </div>
             <p style="margin: 0;">想跑 Intersec 任務的配裝與燃料比較，請看 <a href="../ship-combat-intersec.html#ships">Intersec 聲望攻略</a>。</p>
+        </section>
+
+        <section class="content-section glass-panel" id="damage">
+            <h2 class="text-gradient">💥 火力排名（DPS）</h2>
+            <p>原廠武器每秒傷害（DPS），依輕戰、中戰、重戰分開排。右邊小字是飛彈總傷害。數字跟 <a href="https://www.spviewer.eu/ranking?rank=WeaponsDmg" target="_blank" rel="noopener">SPViewer 傷害排行</a>一致。</p>
+            <div class="dm-chart">
+                <div class="dm-group l">🟢 輕型戰鬥機</div>
+                <div class="dm-row"><span class="dm-name">Buccaneer 掠奪者</span><div class="dm-bar"><span class="l" style="width: 47.0%;"></span></div><span class="dm-val">2,760<small>飛彈 6,280</small></span></div>
+                <div class="dm-row"><span class="dm-name">Blade 刀鋒</span><div class="dm-bar"><span class="l" style="width: 45.3%;"></span></div><span class="dm-val">2,665<small>飛彈 4,800</small></span></div>
+                <div class="dm-row"><span class="dm-name">Basher</span><div class="dm-bar"><span class="l" style="width: 36.5%;"></span></div><span class="dm-val">2,147<small>飛彈 2,600</small></span></div>
+                <div class="dm-row"><span class="dm-name">L-22 Alpha Wolf</span><div class="dm-bar"><span class="l" style="width: 36.2%;"></span></div><span class="dm-val">2,125<small>飛彈 9,000</small></span></div>
+                <div class="dm-row"><span class="dm-name">L-21 Wolf</span><div class="dm-bar"><span class="l" style="width: 33.9%;"></span></div><span class="dm-val">1,995<small>飛彈 5,200</small></span></div>
+                <div class="dm-row"><span class="dm-name">Gladius 短劍</span><div class="dm-bar"><span class="l" style="width: 33.1%;"></span></div><span class="dm-val">1,944<small>飛彈 12,160</small></span></div>
+                <div class="dm-row"><span class="dm-name">Khartu-al</span><div class="dm-bar"><span class="l" style="width: 27.8%;"></span></div><span class="dm-val">1,636<small>飛彈 0</small></span></div>
+                <div class="dm-row"><span class="dm-name">Defender 防衛者</span><div class="dm-bar"><span class="l" style="width: 27.6%;"></span></div><span class="dm-val">1,620<small>飛彈 8,640</small></span></div>
+                <div class="dm-row"><span class="dm-name">Hawk 獵鷹</span><div class="dm-bar"><span class="l" style="width: 26.9%;"></span></div><span class="dm-val">1,582<small>飛彈 0</small></span></div>
+                <div class="dm-row"><span class="dm-name">Arrow 箭矢 <em>含砲塔</em></span><div class="dm-bar"><span class="l" style="width: 25.4%;"></span></div><span class="dm-val">1,494<small>飛彈 8,820</small></span></div>
+                <div class="dm-row"><span class="dm-name">Talon 利爪</span><div class="dm-bar"><span class="l" style="width: 23.6%;"></span></div><span class="dm-val">1,385<small>飛彈 6,800</small></span></div>
+                <div class="dm-group m">🔵 中型戰鬥機</div>
+                <div class="dm-row"><span class="dm-name">Super Hornet Heartseeker Mk II <em>含砲塔</em> <em>限量版</em></span><div class="dm-bar"><span class="m" style="width: 93.0%;"></span></div><span class="dm-val">5,468<small>飛彈 11,520</small></span></div>
+                <div class="dm-row"><span class="dm-name">⭐ F7A Hornet Mk II <em>含砲塔</em></span><div class="dm-bar"><span class="m" style="width: 80.3%;"></span></div><span class="dm-val">4,719<small>飛彈 11,520</small></span></div>
+                <div class="dm-row"><span class="dm-name">Super Hornet Mk II <em>含砲塔</em></span><div class="dm-bar"><span class="m" style="width: 80.2%;"></span></div><span class="dm-val">4,714<small>飛彈 17,920</small></span></div>
+                <div class="dm-row"><span class="dm-name">Meteor 流星</span><div class="dm-bar"><span class="m" style="width: 76.8%;"></span></div><span class="dm-val">4,513<small>飛彈 29,000</small></span></div>
+                <div class="dm-row"><span class="dm-name">Cutlass Black <em>含砲塔</em></span><div class="dm-bar"><span class="m" style="width: 66.2%;"></span></div><span class="dm-val">3,889<small>飛彈 39,200</small></span></div>
+                <div class="dm-row"><span class="dm-name">Marauder 劫掠者</span><div class="dm-bar"><span class="m" style="width: 65.0%;"></span></div><span class="dm-val">3,819<small>飛彈 3,000</small></span></div>
+                <div class="dm-row"><span class="dm-name">S-65 Stingray</span><div class="dm-bar"><span class="m" style="width: 64.6%;"></span></div><span class="dm-val">3,795<small>飛彈 13,600</small></span></div>
+                <div class="dm-row"><span class="dm-name">Scythe 死鐮</span><div class="dm-bar"><span class="m" style="width: 55.8%;"></span></div><span class="dm-val">3,282<small>飛彈 4,800</small></span></div>
+                <div class="dm-row"><span class="dm-name">F7C Hornet Mk II</span><div class="dm-bar"><span class="m" style="width: 43.1%;"></span></div><span class="dm-val">2,532<small>飛彈 5,200</small></span></div>
+                <div class="dm-row"><span class="dm-name">Glaive 長刀</span><div class="dm-bar"><span class="m" style="width: 37.4%;"></span></div><span class="dm-val">2,200<small>飛彈 10,400</small></span></div>
+                <div class="dm-row"><span class="dm-name">Sabre 軍刀</span><div class="dm-bar"><span class="m" style="width: 37.1%;"></span></div><span class="dm-val">2,182<small>飛彈 12,200</small></span></div>
+                <div class="dm-group h">🟠 重型戰鬥機</div>
+                <div class="dm-row"><span class="dm-name">F8A Lightning <em>含砲塔</em> <em>軍用版，一般玩家拿不到</em></span><div class="dm-bar"><span class="h" style="width: 100.0%;"></span></div><span class="dm-val">5,877<small>飛彈 11,520</small></span></div>
+                <div class="dm-row"><span class="dm-name">Ares Ion</span><div class="dm-bar"><span class="h" style="width: 80.3%;"></span></div><span class="dm-val">4,721<small>飛彈 59,600</small></span></div>
+                <div class="dm-row"><span class="dm-name">Scorpius 天蠍座</span><div class="dm-bar"><span class="h" style="width: 74.3%;"></span></div><span class="dm-val">4,365<small>飛彈 27,200</small></span></div>
+                <div class="dm-row"><span class="dm-name">Ares Inferno</span><div class="dm-bar"><span class="h" style="width: 73.5%;"></span></div><span class="dm-val">4,320<small>飛彈 59,600</small></span></div>
+                <div class="dm-row"><span class="dm-name">Stinger 毒刺</span><div class="dm-bar"><span class="h" style="width: 71.4%;"></span></div><span class="dm-val">4,197<small>飛彈 20,800</small></span></div>
+                <div class="dm-row"><span class="dm-name">Vanguard Warden <em>含砲塔</em></span><div class="dm-bar"><span class="h" style="width: 70.7%;"></span></div><span class="dm-val">4,153<small>飛彈 24,560</small></span></div>
+                <div class="dm-row"><span class="dm-name">M80</span><div class="dm-bar"><span class="h" style="width: 69.6%;"></span></div><span class="dm-val">4,091<small>飛彈 23,600</small></span></div>
+                <div class="dm-row"><span class="dm-name">Shiv</span><div class="dm-bar"><span class="h" style="width: 66.1%;"></span></div><span class="dm-val">3,882<small>飛彈 39,200</small></span></div>
+                <div class="dm-row"><span class="dm-name">Hurricane 颶風 <em>含砲塔</em></span><div class="dm-bar"><span class="h" style="width: 65.0%;"></span></div><span class="dm-val">3,818<small>飛彈 5,760</small></span></div>
+                <div class="dm-row"><span class="dm-name">Guardian MX</span><div class="dm-bar"><span class="h" style="width: 55.7%;"></span></div><span class="dm-val">3,272<small>飛彈 34,560</small></span></div>
+                <div class="dm-row"><span class="dm-name">F8C Lightning <em>含砲塔</em></span><div class="dm-bar"><span class="h" style="width: 55.6%;"></span></div><span class="dm-val">3,267<small>飛彈 11,520</small></span></div>
+                <div class="dm-row"><span class="dm-name">Guardian 守護者</span><div class="dm-bar"><span class="h" style="width: 52.3%;"></span></div><span class="dm-val">3,073<small>飛彈 23,040</small></span></div>
+            </div>
+            <div class="cb-note" style="border-color: #38bdf8; background: rgba(56,189,248,0.07);">
+                <strong>📌 怎麼看：</strong>
+                <ul style="margin: 6px 0 0; padding-left: 20px; line-height: 1.8;">
+                    <li><strong>中戰的火力其實不輸重戰</strong>：F7A Mk II、Super Hornet Mk II、Meteor 都有 4,500 以上，比 M80、Guardian 還高。重戰贏的是<strong>耐打</strong>（血量和護盾），不是 DPS。</li>
+                    <li><strong>Marauder</strong> 有 7 門 S3，DPS 3,819，跟 Cutlass Black 差不多；它強在一次齊射的爆發，不是持續輸出。</li>
+                    <li>「含砲塔」的數字包含砲塔，單人開的時候實際火力會少一些。</li>
+                    <li>這是原廠配備的數字，換武器（例如 <a href="../ship-combat-intersec.html">Deadbolt 配裝</a>）會差很多。</li>
+                </ul>
+            </div>
         </section>
 
         <section class="content-section glass-panel" id="pick">
