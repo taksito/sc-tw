@@ -10,6 +10,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
     <link rel="preconnect" href="https://media.starcitizen.tools">
+    <style>
+        .qr-chart { margin: 10px 0; }
+        .qr-group { margin: 14px 0 6px; font-weight: 700; color: var(--primary); }
+        .qr-row { display: grid; grid-template-columns: 130px 1fr 90px; gap: 12px; align-items: center; margin-bottom: 8px; }
+        .qr-bar { height: 18px; border-radius: 9px; background: rgba(255,255,255,0.06); overflow: hidden; }
+        .qr-bar span { display: block; height: 100%; border-radius: 9px; }
+        .qr-bar .s1 { background: linear-gradient(90deg, #f97316, #f59e0b); }
+        .qr-bar .s2 { background: linear-gradient(90deg, #10b981, #34d399); }
+        .qr-bar .s3 { background: linear-gradient(90deg, #3a7bd5, #00d2ff); }
+        .qr-bar .mid { opacity: .45; }
+        .qr-val { text-align: right; font-variant-numeric: tabular-nums; }
+        @media (max-width: 560px) { .qr-row { grid-template-columns: 96px 1fr 76px; gap: 8px; font-size: .9rem; } }
+    </style>
 </head>
 <body>
     <main>
@@ -101,6 +114,44 @@
                     </tbody>
                 </table>
             </div>
+            <h3 class="text-gradient" style="margin-top: 30px;">📈 S1、S2、S3 最遠能跑多遠？</h3>
+            <p>下面是每個尺寸<strong>原廠航程最遠的 3 艘船</strong>，加上該尺寸的<strong>一般船（中位數）</strong>。條越長跑越遠。</p>
+            <div class="qr-chart">
+                <div class="qr-group">S1 引擎</div>
+                <div class="qr-row"><span class="qr-name">Cutter Rambler</span><div class="qr-bar"><span class="s1" style="width: 18.3%;"></span></div><span class="qr-val">289 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Hull A</span><div class="qr-bar"><span class="s1" style="width: 13.1%;"></span></div><span class="qr-val">207 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Golem OX</span><div class="qr-bar"><span class="s1" style="width: 12.0%;"></span></div><span class="qr-val">190 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">一般 S1 船</span><div class="qr-bar"><span class="s1 mid" style="width: 5.8%;"></span></div><span class="qr-val">92 Gm</span></div>
+                <div class="qr-group">S2 引擎</div>
+                <div class="qr-row"><span class="qr-name">Starlancer MAX</span><div class="qr-bar"><span class="s2" style="width: 100.0%;"></span></div><span class="qr-val">1,578 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Hull B</span><div class="qr-bar"><span class="s2" style="width: 97.7%;"></span></div><span class="qr-val">1,541 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Gatac Tyilui</span><div class="qr-bar"><span class="s2" style="width: 89.2%;"></span></div><span class="qr-val">1,407 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">一般 S2 船</span><div class="qr-bar"><span class="s2 mid" style="width: 44.7%;"></span></div><span class="qr-val">706 Gm</span></div>
+                <div class="qr-group">S3 引擎</div>
+                <div class="qr-row"><span class="qr-name">Hull C</span><div class="qr-bar"><span class="s3" style="width: 35.9%;"></span></div><span class="qr-val">567 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Reclaimer</span><div class="qr-bar"><span class="s3" style="width: 35.7%;"></span></div><span class="qr-val">564 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Carrack／C2</span><div class="qr-bar"><span class="s3" style="width: 34.3%;"></span></div><span class="qr-val">541 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">一般 S3 船</span><div class="qr-bar"><span class="s3 mid" style="width: 20.6%;"></span></div><span class="qr-val">325 Gm</span></div>
+            </div>
+            <div style="overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--glass-border);">
+                <table style="width: 100%; min-width: 520px; border-collapse: collapse;">
+                    <thead><tr style="background: rgba(0,210,255,0.08); color: var(--primary); text-align: left;"><th style="padding: 12px 16px;">尺寸</th><th style="padding: 12px 16px;">量子速度（一般）</th><th style="padding: 12px 16px;">每 1 SCU 油跑多遠</th><th style="padding: 12px 16px;">最遠的船</th></tr></thead>
+                    <tbody>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S1</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 200 Mm/s（最慢）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>約 100 Gm（最省油）</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">289 Gm</td></tr>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S2</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 240 Mm/s（快一點）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 90 Gm（跟 S1 差不多）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>1,578 Gm（最遠）</strong></td></tr>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S3</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>約 460 Mm/s（最快，S1 的兩倍多）</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 16 Gm（最耗油）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">567 Gm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin: 20px 0; background: rgba(0,210,255,0.06); border-left: 3px solid var(--primary); padding: 15px 20px; border-radius: 0 8px 8px 0;">💡 <strong>結論：</strong>
+                <ul style="margin: 8px 0 0; padding-left: 20px;">
+                    <li><strong>S1 最省油</strong>，每 SCU 跑得最遠，但小船油箱只有 0.6～1.7 SCU，所以總航程還是最短，速度也最慢。</li>
+                    <li><strong>S2 快一點</strong>，每 SCU 跑的距離跟 S1 差不多（略少一點），但 S2 船的油箱大很多，總航程通常是 S1 船的好幾倍，<strong>最遠的船都在 S2</strong>。</li>
+                    <li><strong>S3 最快</strong>（S1 的兩倍多），但非常耗油，就算油箱最大，航程通常還是<strong>比 S2 船短</strong>。</li>
+                </ul>
+            </div>
+            <p style="font-size: .9rem; color: var(--text-muted);">※ 原廠引擎、油箱加滿的航程，取自 4.10.3 遊戲資料（不含 S4 主力艦）。「一般」是該尺寸所有船的中位數。</p>
+
             <h3 class="text-gradient" style="margin-top: 30px;">🚀 S1 小船：換引擎差很多</h3>
             <p>以最常見的 0.9 SCU 油箱（Aurora、Hornet、Prospector、Vulture 等）來算：</p>
             <div style="width: 100%; overflow-x: auto; margin: 10px 0 20px; border-radius: 12px; border: 1px solid var(--glass-border);">
@@ -118,8 +169,8 @@
             <ul style="list-style-type: disc;">
                 <li><strong>S1 小船</strong>：0.9 SCU 換上最省油的 LightFire 大約可以跑 180 Gm，原廠引擎通常只有 100 Gm 上下。跨星系或長途任務前，先確認航程夠不夠。</li>
                 <li><strong>Drake Cutter Rambler</strong> 有 1.7 SCU，是所有 S1 船裡油量最大的，原廠 Foxfire 就能跑約 289 Gm，<strong>S1 跑長途的首選</strong>。</li>
-                <li><strong>S2 船</strong>：油箱是 S1 的好幾倍，S2 引擎的耗油又跟 S1 差不多，所以航程常常是 S1 的 3～5 倍以上。</li>
-                <li><strong>S3 大船</strong>：油箱最大，但 S3 引擎非常耗油，航程大約跟 S2 差不多，有的甚至更短。<strong>不要以為大船就跑得遠</strong>，S3 想省油就裝 Agni。</li>
+                <li><strong>S2 船</strong>：S2 引擎每 SCU 跑的距離跟 S1 差不多，但油箱是 S1 的好幾倍，所以航程常常是 S1 的 3～5 倍以上，最遠的船都是 S2。</li>
+                <li><strong>S3 大船</strong>：量子速度最快，但 S3 引擎非常耗油（每 SCU 只跑約 16 Gm），油箱再大，航程通常還是比 S2 船短。<strong>不要以為大船就跑得遠</strong>，S3 想省油就裝 Agni。</li>
             </ul>
             <p style="font-size: 0.9em; opacity: 0.75;">數據版本：Alpha 4.10.3，取自 <a href="https://citizen-starter-guide.com/star-citizen-fuel-and-jump-range-tracker/" target="_blank">Citizen Starter Guide 燃料與航程表</a>，實際數值以遊戲內為準。</p>
 
