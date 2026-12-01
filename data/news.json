@@ -1,7 +1,58 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-11-28 07:58",
+ "updated": "2026-12-01 14:12",
  "items": [
+  {
+   "id": "21467",
+   "title": "This Week in Star Citizen - November 2, 2026",
+   "title_zh": "《星際公民》本週週報 - 2026年11月2日",
+   "summary": "本週回顧 IAE 2956 盛況與 Alpha 5.0 PTU 開放，並預告本週將發布訂閱者月報、路線圖更新、第二期 Patch Watch 與地面載具特輯。",
+   "tag": "週報",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21467-This-Week-In-Star-Citizen",
+   "date": "2026-12-01",
+   "time": 1796076610,
+   "image": "https://robertsspaceindustries.com/i/1a559d51c048b2fa31312cbe351395ed294c417a/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseN1uAY83F34paR9c4jbE9vVsATo1oi5ze)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "近期重點與回顧",
+     "items": [
+      "IAE 2956 盛會已圓滿落幕，玩家可透過 YouTube 上的《Galactic Gear》節目重溫活動內容。",
+      "社群「All in a Day's Work」影片競賽已進入評選階段，團隊正在審閱投稿作品。",
+      "首期 Alpha 5.0 Patch Watch 已發布，涵蓋公會大廳（Guild Halls）、合約板、星圖任務改進及地面載具操控優化等內容。",
+      "Alpha 5.0 目前已向 PTU 所有 Wave 開放測試，可至 Spectrum 查看最新補丁說明。",
+      "《10 From the Community》節目回歸，本期主題為專業追求（Professional Pursuits），深入解答賞金獵人、醫療玩法、手藝製作、玩家間交易與拍賣場系統的現狀與未來發展。"
+     ]
+    },
+    {
+     "h": "本週行程預告",
+     "items": [
+      "週二：發布 12 月訂閱者 Comm-Link 文章與電子報，帶來最新專屬獎勵與內容。",
+      "週三：發布最新路線圖更新（Roadmap Update）與路線圖總結（Roadmap Roundup）。",
+      "週四：發布第二期 Alpha 5.0 Patch Watch，探討 FPS 戰鬥與 AI 平衡調整、戰利品與背包更新、飛彈鎖定行為優化以及採礦與回收 HUD 改進。",
+      "週五：節目《飛船背後》（Behind the Ships）回歸，揭秘團隊在改善地面載具駕駛穩定度與響應度方面的幕後工作；發布 RSI 每週電子報。"
+     ]
+    },
+    {
+     "h": "社群 MVP",
+     "items": [
+      "本週社群 MVP 由 miTxeL 獲得，其作品《Nyx I through our eye》精確捕捉了眼睛倒影中的驚人細節。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [
+    "https://robertsspaceindustries.com/en/iae2956#/schedule/Farewell"
+   ],
+   "links": [
+    {
+     "label": "🎪 IAE 2956 官方活動頁",
+     "url": "https://robertsspaceindustries.com/en/iae2956#/schedule/Farewell"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21391",
    "title": "IAE 2956 Farewell",
@@ -1606,82 +1657,6 @@
     {
      "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
      "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21448",
-   "title": "Q&A: IAE 2956 New Ships",
-   "title_zh": "問與答：IAE 2956 新船展示",
-   "summary": "彙整 Galaxy、Liberator 與 Marauder 等新船的武器配置、防護能力、機動性與模組等官方詳細解答。",
-   "tag": "新船",
-   "link": "https://robertsspaceindustries.com/comm-link/engineering/21448-Q-A-IAE-2956-New-Ships",
-   "date": "2026-11-14",
-   "time": 1794585880,
-   "image": "https://robertsspaceindustries.com/i/ce45e95b704ba8ace135028519be9c45de59524a/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResidhkUPNYdGVDeqAEZ8uyaeBeDkNodDgdc)/source.jpg",
-   "sections": [
-    {
-     "h": "RSI Galaxy：武裝與防禦性能",
-     "items": [
-      "預設情況下駕駛員可控制全部 3 座遙控砲塔，共計 6 門 S5 通用武器硬點；若有額外組員坐在下層甲板前方的遙控砲塔席位，可各自接管一座側舷砲塔以擴大射擊範圍。",
-      "Galaxy 增加了第二個 S3 護盾產生器（Shield Generator），防禦力比同級民用船隻更為堅固，但不及 RSI 同尺寸的純軍事艦艇。",
-      "駕駛時能明顯感受到 Galaxy 的厚重手感，整體機動表現與遊戲中多數次旗艦（Sub-capital）級船艦相當。",
-      "在 RSI 產品線中尺寸最接近的是 Perseus（英仙座），但 Galaxy 略大一些；身為民用艦，其客製化彈性遠高於專用戰艦。"
-     ]
-    },
-    {
-     "h": "RSI Galaxy：內部結構與模組配置",
-     "items": [
-      "內部歷經多次重構以改善動線，遙控砲塔控制席移至下層前方工程區，艦橋重新設計以符合 RSI 家族視覺，下層前半部改為圍繞前起落架的開闊工程區。",
-      "艦內設有專用貨艙空間以及存放 MedGel 凝膠罐的貨架。",
-      "艦身中央槽位必須始終裝配模組；未購買專用模組的玩家預設會安裝「基礎模組（Base Module）」來密封艦體。",
-      "基礎模組並未配備升降梯至地面，運載載具需要使用 Tractor Beam（牽引光束）或自行設法裝載。",
-      "後方機庫具備維修、重新裝填與加油功能，並配有劃分為兩區、共計 64 SCU 的專屬貨物網格。",
-      "未來更新預計推出基地建造模組（Base Building）、製造模組（Fabrication，原稱 Manufacturing）以及精煉模組（Refinery）。"
-     ]
-    },
-    {
-     "h": "Skylark 艦載艇",
-     "items": [
-      "Skylark 比現有其他艦載艇（Snub）擁有更多護盾與生命值，可承受更多雷射射擊與實彈傷害，代價是機動性較其他同級機種略低。"
-     ]
-    },
-    {
-     "h": "Anvil Liberator：防禦、機能與停機坪",
-     "items": [
-      "目前維修、加油與重新裝填功能僅限內部車庫，但團隊正加速尋找解決方案，計畫開放給 Liberator 的所有外部停機坪與車庫使用。",
-      "身為次旗艦級平台，Liberator 耐久度極高，防護表現優於同尺寸具備載具運輸能力的船艦（例如 Drake Ironclad（鐵甲））。",
-      "停機坪上的載具受 Liberator 的護盾保護，但護盾並未延伸超出艦體太遠；超出護盾邊界的載具部件易受攻擊，且實彈武器仍可穿透護盾造成傷害。",
-      "武裝配置包含：駕駛員配備 S3 飛彈與連動的 2x S3 遙控砲塔、1 座 2x S5 載人砲塔、額外 1 座 2x S3 遙控砲塔，以及可自訂選項的近迫防禦砲塔（PDT）。",
-      "發售初期停機坪載重不會影響飛行手感，未來更新將加入影響；前坡道傾斜收放時停機坪載具會重力鎖定，官方正著手修復部分船艦滑落的問題。"
-     ]
-    },
-    {
-     "h": "Drake Marauder：定位與戰鬥特色",
-     "items": [
-      "Marauder 比 Drake 傳統的攔截機更偏向傳統「戰鬥機」的操作手感，犧牲了部分直線加速與前進推力來換取靈敏度，定位不同於 Buccaneer。",
-      "主要鎖定同級別競爭對手，擁有極為強大的駕駛員直控火力，代價是降低了生存防護力與僅有中等水準的機動性。",
-      "雖然能搭載相當於 Gladius（短劍）兩倍以上的火力，但最大總彈藥攜帶量低於一般輕武裝船艦。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [],
-   "links": [
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
     }
    ],
    "full": true,
