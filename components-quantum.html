@@ -13,15 +13,17 @@
     <style>
         .qr-chart { margin: 10px 0; }
         .qr-group { margin: 14px 0 6px; font-weight: 700; color: var(--primary); }
-        .qr-row { display: grid; grid-template-columns: 130px 1fr 90px; gap: 12px; align-items: center; margin-bottom: 8px; }
+        .qr-row { display: grid; grid-template-columns: 130px 1fr 110px; gap: 12px; align-items: center; margin-bottom: 8px; }
         .qr-bar { height: 18px; border-radius: 9px; background: rgba(255,255,255,0.06); overflow: hidden; }
         .qr-bar span { display: block; height: 100%; border-radius: 9px; }
         .qr-bar .s1 { background: linear-gradient(90deg, #f97316, #f59e0b); }
         .qr-bar .s2 { background: linear-gradient(90deg, #10b981, #34d399); }
         .qr-bar .s3 { background: linear-gradient(90deg, #3a7bd5, #00d2ff); }
-        .qr-bar .mid { opacity: .45; }
+        .qr-bar .mid { opacity: .5; }
+        .qr-bar .s4 { background: linear-gradient(90deg, #a855f7, #c084fc); }
+        .qr-bar span i { display: block; height: 100%; background: rgba(0,0,0,0.25); border-radius: 9px 0 0 9px; }
         .qr-val { text-align: right; font-variant-numeric: tabular-nums; }
-        @media (max-width: 560px) { .qr-row { grid-template-columns: 96px 1fr 76px; gap: 8px; font-size: .9rem; } }
+        @media (max-width: 560px) { .qr-row { grid-template-columns: 96px 1fr 92px; gap: 8px; font-size: .9rem; } }
     </style>
 </head>
 <body>
@@ -102,77 +104,54 @@
                 <li>把船做 <a href="insurance.html">保險配置</a> 後，索賠出來的船油箱會是滿的。</li>
             </ul>
 
-            <h3 class="text-gradient" style="margin-top: 30px;">📊 各尺寸量子油量與航程</h3>
-            <p><strong>航程 = 量子油量 ÷ 引擎耗油率。</strong>油箱大小由船決定，耗油由引擎決定，所以同一艘船換不同引擎，航程可以差 2～4 倍。</p>
-            <div style="width: 100%; overflow-x: auto; margin: 10px 0 20px; border-radius: 12px; border: 1px solid var(--glass-border);">
-                <table style="width: 100%; min-width: 600px; border-collapse: collapse;">
-                    <thead><tr style="background: rgba(0,210,255,0.08); color: var(--primary); text-align: left;"><th style="padding: 12px 16px;">尺寸</th><th style="padding: 12px 16px;">量子油量</th><th style="padding: 12px 16px;">原廠航程（約）</th><th style="padding: 12px 16px;">代表船（油量／航程）</th></tr></thead>
-                    <tbody>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S1</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">0.6～1.0 SCU<br>（最大 1.7 SCU）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">30～170 Gm</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Avenger Titan 0.6／61 Gm<br>Aurora 0.9／99 Gm<br>Cutter 0.8／136 Gm<br><strong>Cutter Rambler 1.7／289 Gm</strong></td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S2</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">4～10 SCU<br>（多數 6～8 SCU）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">220～1,580 Gm</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Cutlass Black 4.6／422 Gm<br>Freelancer 5.9／541 Gm<br>Railen 8.8／1,346 Gm</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S3</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">19～22 SCU</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">150～570 Gm</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Caterpillar 18.8／154 Gm<br>Carrack 20.9／541 Gm<br>Hull C 21.9／567 Gm</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <h3 class="text-gradient" style="margin-top: 30px;">📈 S1、S2、S3 最遠能跑多遠？</h3>
-            <p>下面是每個尺寸<strong>原廠航程最遠的 3 艘船</strong>，加上該尺寸的<strong>一般船（中位數）</strong>。條越長跑越遠。</p>
-            <div class="qr-chart">
-                <div class="qr-group">S1 引擎</div>
-                <div class="qr-row"><span class="qr-name">Cutter Rambler</span><div class="qr-bar"><span class="s1" style="width: 18.3%;"></span></div><span class="qr-val">289 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Hull A</span><div class="qr-bar"><span class="s1" style="width: 13.1%;"></span></div><span class="qr-val">207 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Golem OX</span><div class="qr-bar"><span class="s1" style="width: 12.0%;"></span></div><span class="qr-val">190 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">一般 S1 船</span><div class="qr-bar"><span class="s1 mid" style="width: 5.8%;"></span></div><span class="qr-val">92 Gm</span></div>
-                <div class="qr-group">S2 引擎</div>
-                <div class="qr-row"><span class="qr-name">Starlancer MAX</span><div class="qr-bar"><span class="s2" style="width: 100.0%;"></span></div><span class="qr-val">1,578 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Hull B</span><div class="qr-bar"><span class="s2" style="width: 97.7%;"></span></div><span class="qr-val">1,541 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Gatac Tyilui</span><div class="qr-bar"><span class="s2" style="width: 89.2%;"></span></div><span class="qr-val">1,407 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">一般 S2 船</span><div class="qr-bar"><span class="s2 mid" style="width: 44.7%;"></span></div><span class="qr-val">706 Gm</span></div>
-                <div class="qr-group">S3 引擎</div>
-                <div class="qr-row"><span class="qr-name">Hull C</span><div class="qr-bar"><span class="s3" style="width: 35.9%;"></span></div><span class="qr-val">567 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Reclaimer</span><div class="qr-bar"><span class="s3" style="width: 35.7%;"></span></div><span class="qr-val">564 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">Carrack／C2</span><div class="qr-bar"><span class="s3" style="width: 34.3%;"></span></div><span class="qr-val">541 Gm</span></div>
-                <div class="qr-row"><span class="qr-name">一般 S3 船</span><div class="qr-bar"><span class="s3 mid" style="width: 20.6%;"></span></div><span class="qr-val">325 Gm</span></div>
-            </div>
+            <h3 class="text-gradient" style="margin-top: 30px;">📊 S1、S2、S3 量子引擎差在哪？</h3>
+            <p><strong>航程 = 量子油量 × 引擎每 SCU 能跑的距離。</strong>油箱大小由船決定；引擎尺寸越大越快，但也越耗油。</p>
             <div style="overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--glass-border);">
-                <table style="width: 100%; min-width: 520px; border-collapse: collapse;">
-                    <thead><tr style="background: rgba(0,210,255,0.08); color: var(--primary); text-align: left;"><th style="padding: 12px 16px;">尺寸</th><th style="padding: 12px 16px;">量子速度（一般）</th><th style="padding: 12px 16px;">每 1 SCU 油跑多遠</th><th style="padding: 12px 16px;">最遠的船</th></tr></thead>
+                <table style="width: 100%; min-width: 560px; border-collapse: collapse;">
+                    <thead><tr style="background: rgba(0,210,255,0.08); color: var(--primary); text-align: left;"><th style="padding: 12px 16px;">尺寸</th><th style="padding: 12px 16px;">速度</th><th style="padding: 12px 16px;">每 1 SCU 油最多跑</th><th style="padding: 12px 16px;">常見油箱</th><th style="padding: 12px 16px;">常見航程</th></tr></thead>
                     <tbody>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S1</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 200 Mm/s（最慢）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>約 100 Gm（最省油）</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">289 Gm</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S2</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 240 Mm/s（快一點）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 90 Gm（跟 S1 差不多）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>1,578 Gm（最遠）</strong></td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>S3</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);"><strong>約 460 Mm/s（最快，S1 的兩倍多）</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">約 16 Gm（最耗油）</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12);">567 Gm</td></tr>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S1</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">最慢</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>約 250 Gm（最省油）</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">0.6～1.7 SCU</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">F7A、Meteor 等 0.9 SCU：180～225 Gm</td></tr>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S2</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">快一點</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">約 56 Gm</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">4.6～9.9 SCU</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">M80、Cutlass Black 4.6 SCU：209～256 Gm</td></tr>
+                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>S3</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>最快</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">約 28 Gm</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">17～22 SCU</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Carrack、C2 20.9 SCU：536～581 Gm</td></tr>
                     </tbody>
                 </table>
             </div>
             <div style="margin: 20px 0; background: rgba(0,210,255,0.06); border-left: 3px solid var(--primary); padding: 15px 20px; border-radius: 0 8px 8px 0;">💡 <strong>結論：</strong>
                 <ul style="margin: 8px 0 0; padding-left: 20px;">
-                    <li><strong>S1 最省油</strong>，每 SCU 跑得最遠，但小船油箱只有 0.6～1.7 SCU，所以總航程還是最短，速度也最慢。</li>
-                    <li><strong>S2 快一點</strong>，每 SCU 跑的距離跟 S1 差不多（略少一點），但 S2 船的油箱大很多，總航程通常是 S1 船的好幾倍，<strong>最遠的船都在 S2</strong>。</li>
-                    <li><strong>S3 最快</strong>（S1 的兩倍多），但非常耗油，就算油箱最大，航程通常還是<strong>比 S2 船短</strong>。</li>
+                    <li><strong>S1 最省油</strong>：每 SCU 跑的距離是 S2 的 4 倍多，但小船油箱小，總航程還是最短，速度也最慢。</li>
+                    <li><strong>S2 快一點</strong>：比較耗油，但油箱大，所以航程只比 S1 多一點點（例如 M80 256 Gm 對 F7A 225 Gm）。大型 S2 船（600i、Hermes）可以到 500 Gm 以上。</li>
+                    <li><strong>S3 最快也最遠</strong>：油箱最大，航程普遍 500～600 Gm。</li>
+                    <li>全遊戲最遠是 <strong>Origin 890 Jump</strong>（S4 主力艦引擎，602～662 Gm）。</li>
                 </ul>
             </div>
-            <p style="font-size: .9rem; color: var(--text-muted);">※ 原廠引擎、油箱加滿的航程，取自 4.10.3 遊戲資料（不含 S4 主力艦）。「一般」是該尺寸所有船的中位數。</p>
 
-            <h3 class="text-gradient" style="margin-top: 30px;">🚀 S1 小船：換引擎差很多</h3>
-            <p>以最常見的 0.9 SCU 油箱（Aurora、Hornet、Prospector、Vulture 等）來算：</p>
-            <div style="width: 100%; overflow-x: auto; margin: 10px 0 20px; border-radius: 12px; border: 1px solid var(--glass-border);">
-                <table style="width: 100%; min-width: 420px; border-collapse: collapse;">
-                    <thead><tr style="background: rgba(0,210,255,0.08); color: var(--primary); text-align: left;"><th style="padding: 12px 16px;">S1 引擎</th><th style="padding: 12px 16px;">類別</th><th style="padding: 12px 16px;">0.9 SCU 可以跑（約）</th></tr></thead>
-                    <tbody>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>LightFire</strong></td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">競速</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;"><strong>184 Gm</strong>（S1 最省油）</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Foxfire</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">競速</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">153 Gm</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Atlas</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">民用</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">119 Gm</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">Spectre</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">隱形</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">48 Gm</td></tr>
-                        <tr><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">VK-00</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">軍規</td><td style="padding: 12px 16px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top;">42 Gm</td></tr>
-                    </tbody>
-                </table>
+            <h3 class="text-gradient" style="margin-top: 30px;">📈 各尺寸最遠的船</h3>
+            <p>每個尺寸航程最遠的 3 艘，加上最常見的船。數字是「換不同相容引擎」的最短～最遠航程，深色部分是最短值。</p>
+            <div class="qr-chart">
+                <div class="qr-group">S1 引擎</div>
+                <div class="qr-row"><span class="qr-name">Cutter Rambler</span><div class="qr-bar"><span class="s1" style="width: 64.2%;"><i style="width: 80.0%;"></i></span></div><span class="qr-val">340–425 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Terrapin</span><div class="qr-bar"><span class="s1" style="width: 60.4%;"><i style="width: 80.0%;"></i></span></div><span class="qr-val">320–400 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Hull A</span><div class="qr-bar"><span class="s1" style="width: 45.3%;"><i style="width: 80.0%;"></i></span></div><span class="qr-val">240–300 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">一般 S1 戰機</span><div class="qr-bar"><span class="s1 mid" style="width: 34.0%;"><i style="width: 80.0%;"></i></span></div><span class="qr-val">180–225 Gm</span></div>
+                <div class="qr-group">S2 引擎</div>
+                <div class="qr-row"><span class="qr-name">600i</span><div class="qr-bar"><span class="s2" style="width: 83.1%;"><i style="width: 81.8%;"></i></span></div><span class="qr-val">450–550 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Apollo／Hermes</span><div class="qr-bar"><span class="s2" style="width: 78.9%;"><i style="width: 81.8%;"></i></span></div><span class="qr-val">427–522 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Gatac Tyilui</span><div class="qr-bar"><span class="s2" style="width: 77.2%;"><i style="width: 81.8%;"></i></span></div><span class="qr-val">418–511 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">M80／Cutlass</span><div class="qr-bar"><span class="s2 mid" style="width: 38.7%;"><i style="width: 81.6%;"></i></span></div><span class="qr-val">209–256 Gm</span></div>
+                <div class="qr-group">S3 引擎</div>
+                <div class="qr-row"><span class="qr-name">Hull C</span><div class="qr-bar"><span class="s3" style="width: 91.8%;"><i style="width: 92.4%;"></i></span></div><span class="qr-val">562–608 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Reclaimer</span><div class="qr-bar"><span class="s3" style="width: 91.5%;"><i style="width: 92.2%;"></i></span></div><span class="qr-val">559–606 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Polaris</span><div class="qr-bar"><span class="s3" style="width: 90.6%;"><i style="width: 92.3%;"></i></span></div><span class="qr-val">554–600 Gm</span></div>
+                <div class="qr-row"><span class="qr-name">Carrack／C2</span><div class="qr-bar"><span class="s3 mid" style="width: 87.8%;"><i style="width: 92.3%;"></i></span></div><span class="qr-val">536–581 Gm</span></div>
+                <div class="qr-group">S4 主力艦</div>
+                <div class="qr-row"><span class="qr-name">890 Jump</span><div class="qr-bar"><span class="s4" style="width: 100.0%;"><i style="width: 90.9%;"></i></span></div><span class="qr-val">602–662 Gm</span></div>
             </div>
-            <ul style="list-style-type: disc;">
-                <li><strong>S1 小船</strong>：0.9 SCU 換上最省油的 LightFire 大約可以跑 180 Gm，原廠引擎通常只有 100 Gm 上下。跨星系或長途任務前，先確認航程夠不夠。</li>
-                <li><strong>Drake Cutter Rambler</strong> 有 1.7 SCU，是所有 S1 船裡油量最大的，原廠 Foxfire 就能跑約 289 Gm，<strong>S1 跑長途的首選</strong>。</li>
-                <li><strong>S2 船</strong>：S2 引擎每 SCU 跑的距離跟 S1 差不多，但油箱是 S1 的好幾倍，所以航程常常是 S1 的 3～5 倍以上，最遠的船都是 S2。</li>
-                <li><strong>S3 大船</strong>：量子速度最快，但 S3 引擎非常耗油（每 SCU 只跑約 16 Gm），油箱再大，航程通常還是比 S2 船短。<strong>不要以為大船就跑得遠</strong>，S3 想省油就裝 Agni。</li>
+            <ul>
+                <li><strong>同一艘船換引擎</strong>，航程大約只差 20～25%（例如 0.9 SCU 的 S1 船：180～225 Gm），油箱大小影響比較大。</li>
+                <li><strong>S1 跑長途</strong>：Drake Cutter Rambler 有 1.7 SCU，最遠 425 Gm，比很多 S2 船還遠。</li>
+                <li><strong>Starlancer MAX</strong> 雖然是 S2 貨船，航程 391～478 Gm，跑不贏 S3 大船。</li>
             </ul>
-            <p style="font-size: 0.9em; opacity: 0.75;">數據版本：Alpha 4.10.3，取自 <a href="https://citizen-starter-guide.com/star-citizen-fuel-and-jump-range-tracker/" target="_blank">Citizen Starter Guide 燃料與航程表</a>，實際數值以遊戲內為準。</p>
+            <p style="font-size: 0.9em; opacity: 0.75;">數據版本：Alpha 4.10.3，取自 <a href="https://www.spviewer.eu/ranking?rank=QuantumRange" target="_blank">SPViewer 量子航程排行</a>（油箱加滿、相容引擎的最短～最遠航程），實際數值以遊戲內為準。</p>
 
         </section>
 
