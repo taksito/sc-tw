@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戰鬥飛船推薦：輕戰、中戰、重戰 - Star Citizen 繁體中文新手入門教學</title>
+    <meta name="description" content="Star Citizen 戰鬥飛船推薦（4.10.3）：輕型、中型、重型戰鬥機怎麼選。PVP 推薦 Arrow、Gladius、Talon；中戰首推 F7A Mk II、新船 Drake Marauder；重戰 M80、F8C、Guardian 打 PVE。">
+    <link rel="stylesheet" href="../styles.css?v=20261110b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+    <style>
+        .cb-title { margin: 0 0 18px; }
+        .cb-title h1 { font-size: 2rem; margin: 0; }
+        .cb-title p { margin: 6px 0 0; color: var(--text-muted); }
+        .cb-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .cb-toc a { padding: 5px 14px; border-radius: 999px; border: 1px solid var(--glass-border); color: var(--text-main); text-decoration: none; font-size: .9rem; }
+        .cb-toc a:hover { border-color: var(--primary); color: var(--primary); }
+
+        .cb-classes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 6px 0 16px; }
+        .cb-class { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.03); }
+        .cb-class h3 { margin: 0 0 4px; font-size: 1.2rem; }
+        .cb-class .who { font-size: .85rem; color: var(--text-muted); margin-bottom: 10px; }
+        .cb-class ul { margin: 0; padding-left: 18px; line-height: 1.75; }
+        .cb-class.l { border-top: 3px solid #34d399; } .cb-class.l h3 { color: #34d399; }
+        .cb-class.m { border-top: 3px solid #38bdf8; } .cb-class.m h3 { color: #38bdf8; }
+        .cb-class.h { border-top: 3px solid #fb923c; } .cb-class.h h3 { color: #fb923c; }
+
+        .cb-rule { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0; }
+        .cb-rule div { border-radius: 12px; padding: 14px 18px; background: rgba(0,210,255,0.06); border: 1px solid var(--glass-border); }
+        .cb-rule b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+        .cb-note { border-left: 3px solid var(--warning); background: rgba(245,158,11,0.07); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+
+        .cb-wrap { width: 100%; overflow-x: auto; margin: 8px 0 18px; border-radius: 12px; border: 1px solid var(--glass-border); }
+        .cb-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .95rem; }
+        .cb-table th { padding: 10px 12px; text-align: left; background: rgba(0,210,255,0.08); color: var(--primary); font-weight: 600; white-space: nowrap; }
+        .cb-table td { padding: 10px 12px; border-top: 1px solid rgba(56,189,248,0.12); vertical-align: top; }
+        .cb-table td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .cb-table td small { display: block; color: var(--text-muted); font-size: .8rem; }
+        .cb-table tr.top td { background: rgba(16,185,129,0.08); }
+        .cb-table a { color: var(--text-main); }
+        .cb-star { color: #34d399; font-weight: 700; }
+        .cb-cash { color: #fbbf24; }
+        .cb-no { color: var(--text-muted); }
+
+        .cb-ships { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 6px 0 10px; }
+        .cb-ship { border-radius: 12px; padding: 14px 18px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); }
+        .cb-ship h3 { margin: 0 0 2px; font-size: 1.1rem; }
+        .cb-ship .sub { color: var(--text-muted); font-size: .85rem; margin-bottom: 8px; }
+        .cb-ship ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+        .cb-ship.hl { border-color: #10b981; background: rgba(16,185,129,0.06); }
+        .cb-tag { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; border: 1px solid currentColor; }
+
+        .cb-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+        .cb-pick div { border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); }
+        .cb-pick b { display: block; margin-bottom: 6px; color: var(--primary); }
+        @media (max-width: 860px) { .cb-classes, .cb-rule { grid-template-columns: 1fr; } .cb-title h1 { font-size: 1.6rem; } }
+    </style>
+</head>
+<body>
+    <main>
+        <header class="cb-title">
+            <h1>⚔️ <span class="text-gradient">戰鬥飛船推薦：輕戰・中戰・重戰</span></h1>
+            <p>先決定你要打<strong>玩家（PVP）</strong>還是<strong>電腦（PVE）</strong>，再挑對的級別。數據為 4.10.3 遊戲資料，價格取自<a href="ship-shops.html">船隻購買地點查詢</a>。</p>
+            <nav class="cb-toc" aria-label="本頁目錄">
+                <a href="#classes">三大類怎麼分</a>
+                <a href="#light">🟢 輕戰</a>
+                <a href="#medium">🔵 中戰</a>
+                <a href="#heavy">🟠 重戰</a>
+                <a href="#pick">我該買哪台？</a>
+            </nav>
+        </header>
+
+        <section class="content-section glass-panel" id="classes">
+            <h2 class="text-gradient">🧭 三大類怎麼分</h2>
+            <div class="cb-classes">
+                <div class="cb-class l">
+                    <h3>🟢 輕型戰鬥機</h3>
+                    <div class="who">適合：小飛機 PVP、狗鬥</div>
+                    <ul>
+                        <li>最靈活，轉向最快</li>
+                        <li>血薄，被打中幾輪就沒了</li>
+                        <li>靠「扭」和「閃」活下來</li>
+                    </ul>
+                </div>
+                <div class="cb-class m">
+                    <h3>🔵 中型戰鬥機</h3>
+                    <div class="who">適合：PVP、PVE 都可以，最理想的船</div>
+                    <ul>
+                        <li>小的、大的都打得動</li>
+                        <li>火力和耐打度剛好平衡</li>
+                        <li>但對上輕戰還是很吃力</li>
+                    </ul>
+                </div>
+                <div class="cb-class h">
+                    <h3>🟠 重型戰鬥機</h3>
+                    <div class="who">適合：PVE（打電腦、賞金、Intersec）</div>
+                    <ul>
+                        <li>火力最強、最耐打</li>
+                        <li>最不靈活</li>
+                        <li>PVP 遇到輕戰，會被繞死</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cb-rule">
+                <div><b>🤖 打電腦（PVE）</b>挑<strong>耐打一點、傷害夠</strong>的船。電腦不會跟你繞圈，站得住、打得痛最重要。</div>
+                <div><b>🧑‍🚀 打玩家（PVP）</b>一定要<strong>很高級的機動性</strong>。對手會繞你的背，轉不過去，火力再高也打不到。</div>
+            </div>
+
+            <div class="cb-note">
+                <strong>💡 狗鬥（Dogfight）的真相：</strong>如果雙方都不跑，最後就是看<strong>誰比較會扭、誰比較會閃</strong>。船只是門票，飛行技術才是勝負關鍵。新手先把一台輕戰或中戰飛熟，比一直換船更有用。
+            </div>
+
+            <p style="font-size: .9rem; color: var(--text-muted); margin: 0;">※ 表格裡的「機動」是俯仰／偏航／翻滾的轉速（度／秒），數字越大越靈活；「結構／護盾」是船體血量和護盾值。</p>
+        </section>
+
+        <section class="content-section glass-panel" id="light">
+            <h2 class="text-gradient">🟢 輕型戰鬥機：PVP 首選</h2>
+            <p>小飛機打小飛機，靠的就是轉向。下面這幾台是目前 PVP 比較厲害的輕戰。</p>
+            <div class="cb-wrap">
+                <table class="cb-table">
+                    <thead><tr><th>船</th><th>機動</th><th>SCM 速度</th><th>主砲</th><th>結構／護盾</th><th>哪裡買</th></tr></thead>
+                    <tbody>
+                        <tr class="top"><td><a href="ship-shops.html?q=arrow"><strong>Anvil Arrow</strong></a><small>鐵砧 箭矢</small></td><td class="n">75 / 57 / 205</td><td class="n">229</td><td>2 × S3</td><td class="n">7,130 / 3,168</td><td>18區 Astro Armada、列夫斯基<small>約 198 萬 aUEC</small></td></tr>
+                        <tr class="top"><td><a href="ship-shops.html?q=gladius"><strong>Aegis Gladius</strong></a><small>聖盾 短劍</small></td><td class="n">68 / 52 / 200</td><td class="n">226</td><td>3 × S3</td><td class="n">6,110 / 6,336</td><td>羅威爾 New Deal、列夫斯基<small>約 226 萬 aUEC</small></td></tr>
+                        <tr class="top"><td><a href="ship-shops.html?q=talon"><strong>Esperia Talon</strong></a><small>埃斯佩里亞 利爪</small></td><td class="n">68 / 54 / 195</td><td class="n">225</td><td>2 × S4</td><td class="n">24,930 / 4,488</td><td>18區 Astro Armada<small>約 326 萬 aUEC</small></td></tr>
+                        <tr><td><a href="ship-shops.html?q=blade"><strong>Esperia Blade</strong></a><small>埃斯佩里亞 刀鋒</small></td><td class="n">70 / 52 / 195</td><td class="n">227</td><td>2 × S3 + 2 × S2</td><td class="n">7,950 / 6,336</td><td>18區 Astro Armada<small>約 780 萬 aUEC</small></td></tr>
+                        <tr><td><a href="ship-shops.html?q=khartu"><strong>Aopoa Khartu-al</strong></a><small>奧波亞 卡圖</small></td><td class="n">67 / 67 / 210</td><td class="n">224</td><td>2 × S4</td><td class="n">14,100 / 6,336</td><td>18區 Astro Armada<small>約 723 萬 aUEC</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cb-ships">
+                <div class="cb-ship">
+                    <h3>Anvil Arrow<span class="cb-tag" style="color:#34d399">最靈活</span></h3>
+                    <div class="sub">便宜、轉最快，PVP 入門第一台</div>
+                    <ul>
+                        <li>俯仰 75 度／秒，是這裡轉最快的</li>
+                        <li>血和護盾都很薄，被咬住要立刻甩開</li>
+                        <li>不到 200 萬，摔了也不心疼</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>Aegis Gladius<span class="cb-tag" style="color:#34d399">最均衡</span></h3>
+                    <div class="sub">PVP 最常見的輕戰</div>
+                    <ul>
+                        <li>3 門 S3，輕戰裡火力不錯</li>
+                        <li>護盾比 Arrow 厚一倍</li>
+                        <li>操控穩，新手好上手</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>Esperia Talon<span class="cb-tag" style="color:#34d399">最耐打</span></h3>
+                    <div class="sub">輕戰的機動，加上意外厚的船體</div>
+                    <ul>
+                        <li>2 門 S4，單發傷害比 S3 高</li>
+                        <li>船體血量是輕戰裡最多的</li>
+                        <li>Talon Shrike 是飛彈版，同價</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin: 0;">其他輕戰也能考慮：<strong>Blade</strong>（4 門砲、轉向接近 Arrow，但貴）、<strong>Khartu-al</strong>（偏航特別快，67 度／秒）。</p>
+        </section>
+
+        <section class="content-section glass-panel" id="medium">
+            <h2 class="text-gradient">🔵 中型戰鬥機：PVP、PVE 都行</h2>
+            <p>最理想的一類：能打小船也能打大船。只是遇到很會飛的輕戰，還是會很吃力。</p>
+            <div class="cb-wrap">
+                <table class="cb-table">
+                    <thead><tr><th>船</th><th>機動</th><th>SCM 速度</th><th>主砲</th><th>結構／護盾</th><th>怎麼取得</th></tr></thead>
+                    <tbody>
+                        <tr class="top"><td><strong class="cb-star">⭐ Anvil F7A Hornet Mk II</strong><small>鐵砧 F7A 大黃蜂 Mk II</small></td><td class="n">50 / 40 / 143</td><td class="n">220</td><td>2 × S4</td><td class="n">13,453 / 6,336</td><td class="cb-cash">商店買不到<small>只能從行政機庫（Executive Hangar）拿</small></td></tr>
+                        <tr><td><strong>Drake Marauder</strong> <span class="cb-tag" style="color:#38bdf8">新船</span><small>德雷克 劫掠者</small></td><td class="n">52 / 40 / 160</td><td class="n">223</td><td>7 × S3</td><td class="n">7,100 / 6,000</td><td class="cb-cash">遊戲內還買不到<small>目前要官網購買</small></td></tr>
+                        <tr><td><a href="ship-shops.html?q=meteor"><strong>RSI Meteor</strong></a><small>RSI 流星</small></td><td class="n">46 / 38 / 155</td><td class="n">229</td><td>2 × S5 + 4 × S3</td><td class="n">30,150 / 6,336</td><td>羅威爾 New Deal<small>約 431 萬 aUEC</small></td></tr>
+                        <tr><td><a href="ship-shops.html?q=f7c%20mk%20ii"><strong>Anvil F7C Hornet Mk II</strong></a><small>鐵砧 F7C 大黃蜂 Mk II</small></td><td class="n">52 / 43 / 148</td><td class="n">220</td><td>2 × S4</td><td class="n">13,153 / 6,336</td><td>羅威爾 New Deal<small>約 465 萬 aUEC</small></td></tr>
+                        <tr><td><strong>Anvil F7C-M Super Hornet Mk II</strong><small>鐵砧 F7C-M 超級大黃蜂 Mk II</small></td><td class="n">50 / 40 / 140</td><td class="n">215</td><td>2 × S4 + 砲塔</td><td class="n">15,250 / 6,336</td><td class="cb-cash">遊戲內買不到<small>雙人座，多一個砲塔手</small></td></tr>
+                        <tr><td><a href="ship-shops.html?q=sabre"><strong>Aegis Sabre</strong></a><small>聖盾 軍刀</small></td><td class="n">62 / 48 / 160</td><td class="n">223</td><td>4 × S3</td><td class="n">25,013 / 4,488</td><td>羅威爾 New Deal<small>約 427 萬 aUEC</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cb-ships">
+                <div class="cb-ship hl">
+                    <h3>⭐ F7A Hornet Mk II<span class="cb-tag" style="color:#34d399">站長首推</span></h3>
+                    <div class="sub">UEE 海軍的軍規大黃蜂，中戰的標竿</div>
+                    <ul>
+                        <li>火力、耐打、機動都很平均，沒有明顯弱點</li>
+                        <li>PVP、PVE 都能打，一台走天下</li>
+                        <li><strong>商店買不到</strong>，只能打 Pyro 的<strong>行政機庫</strong>拿</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>Drake Marauder<span class="cb-tag" style="color:#38bdf8">最新</span></h3>
+                    <div class="sub">IAE 2956 推出的單人中型戰鬥機，玻璃大砲</div>
+                    <ul>
+                        <li><strong>7 門 S3 砲</strong>，全部由駕駛控制，中戰卻有重戰級的火力</li>
+                        <li>另有 4 顆 S1 飛彈、2 面 S1 護盾；沒有貨艙</li>
+                        <li>缺點：結構只有 7,100，比輕戰 Arrow 還薄，被集火很快就爆</li>
+                        <li>打法：先手衝刺打一波就走，別跟人硬拚</li>
+                        <li>目前遊戲內商店還買不到</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>RSI Meteor<span class="cb-tag" style="color:#38bdf8">中戰</span></h3>
+                    <div class="sub">官方分類是「中型戰鬥機」</div>
+                    <ul>
+                        <li>2 × S5 + 4 × S3，火力其實接近重戰</li>
+                        <li>機動在中戰裡偏慢，更適合打 PVE</li>
+                        <li>量子燃料只有 0.9 SCU，跑不遠。<a href="rsi-meteor.html">詳細介紹</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cb-note" style="border-color: #38bdf8; background: rgba(56,189,248,0.07);">
+                <strong>📌 Meteor 是中戰還是重戰？</strong>遊戲資料寫的是 <strong>Medium Fighter（中型戰鬥機）</strong>。只是它的火力堆得很高、轉向比其他中戰慢一點，所以很多人把它當「準重戰」來用。PVP 別把它當 F7A 開。
+            </div>
+            <p style="margin: 0;">其他還不錯的中戰：<strong>F7C Hornet Mk II</strong>（F7A 的民用版，商店買得到，最接近首推的選擇）、<strong>Super Hornet Mk II</strong>（雙人座多一個砲塔）、<strong>Sabre</strong>（匿蹤型，機動好、4 門 S3）。</p>
+        </section>
+
+        <section class="content-section glass-panel" id="heavy">
+            <h2 class="text-gradient">🟠 重型戰鬥機：PVE 打電腦最穩</h2>
+            <p>火力最強、最耐打，但最不靈活。打電腦很爽；PVP 遇到會飛的輕戰，會被繞到背後打死。</p>
+            <div class="cb-wrap">
+                <table class="cb-table">
+                    <thead><tr><th>船</th><th>機動</th><th>SCM 速度</th><th>主砲</th><th>結構／護盾</th><th>哪裡買</th></tr></thead>
+                    <tbody>
+                        <tr class="top"><td><a href="origin-m80.html"><strong>Origin M80</strong></a><small>起源 M80</small></td><td class="n">38 / 30 / 150</td><td class="n">225</td><td>2 × S5 + 2 × S4</td><td class="n">17,000 / 20,000</td><td>18區 Astro Armada<small>約 794 萬 aUEC</small></td></tr>
+                        <tr><td><strong>Anvil F8C Lightning</strong><small>鐵砧 F8C 閃電</small></td><td class="n">38 / 35 / 140</td><td class="n">210</td><td>4 × S3 + 2 × S2</td><td class="n">40,200 / 14,960</td><td class="cb-cash">遊戲內買不到<small>活動或官網取得</small></td></tr>
+                        <tr><td><a href="mirai-guardian.html"><strong>Mirai Guardian</strong></a><small>未來 守護者</small></td><td class="n">45 / 45 / 130</td><td class="n">213</td><td>2 × S5</td><td class="n">69,200 / 10,560</td><td>羅威爾 New Deal、18區<small>約 628 萬 aUEC</small></td></tr>
+                        <tr><td><a href="mirai-guardian-mx.html"><strong>Mirai Guardian MX</strong></a><small>未來 守護者 MX</small></td><td class="n">39 / 39 / 120</td><td class="n">208</td><td>4 × S4</td><td class="n">89,300 / 21,120</td><td>羅威爾 New Deal、18區<small>約 704 萬 aUEC</small></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="cb-ships">
+                <div class="cb-ship">
+                    <h3>Origin M80</h3>
+                    <div class="sub">火力、坦度、射程最平均的重戰</div>
+                    <ul>
+                        <li>2 × S5 + 2 × S4，持續傷害很高</li>
+                        <li>護盾 20,000，這裡最厚</li>
+                        <li>現在 18區 Astro Armada 可以用 aUEC 買</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>Anvil F8C Lightning</h3>
+                    <div class="sub">F7 大黃蜂的大哥，重戰的經典</div>
+                    <ul>
+                        <li>結構 40,200、護盾將近 15,000，很能扛</li>
+                        <li>6 門砲，打大型目標很穩</li>
+                        <li>遊戲內商店買不到</li>
+                    </ul>
+                </div>
+                <div class="cb-ship">
+                    <h3>Mirai Guardian／Guardian MX</h3>
+                    <div class="sub">最耐打的重戰</div>
+                    <ul>
+                        <li>MX：結構 89,300 + 護盾 21,120，撐最久，24 顆飛彈</li>
+                        <li>Guardian：2 門 S5，多一張床可以登出</li>
+                        <li>轉向最慢，純 PVE 用</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin: 0;">其他重戰：<strong>Ares Star Fighter Ion／Inferno</strong>（一門 S7 大砲，打大船專用）、<strong>Scorpius</strong>（雙人座，有砲塔）、<strong>Vanguard Warden</strong>（長程、能過夜）。想跑 Intersec 任務的配裝與燃料比較，請看 <a href="../ship-combat-intersec.html#ships">Intersec 聲望攻略</a>。</p>
+        </section>
+
+        <section class="content-section glass-panel" id="pick">
+            <h2 class="text-gradient">🎯 我該買哪台？</h2>
+            <div class="cb-pick">
+                <div><b>🧑‍🚀 想打玩家（PVP）</b>先買 <strong>Arrow</strong> 或 <strong>Gladius</strong> 練轉向；有錢上 <strong>Talon</strong>。</div>
+                <div><b>⚖️ 兩種都想玩</b>中戰：有門路就拿 <strong>F7A Mk II</strong>，否則 <strong>F7C Mk II</strong> 或 <strong>Sabre</strong>。</div>
+                <div><b>🤖 只打電腦（PVE）</b>重戰：<strong>M80</strong> 最平均，<strong>Guardian MX</strong> 最耐打。</div>
+                <div><b>💰 預算很少</b><strong>Arrow</strong>（約 198 萬）；想要能載貨又能打，看 <a href="multirole-list.html">多用途船推薦</a>。</div>
+            </div>
+            <p style="margin: 16px 0 0;">想查任何一台船在哪裡買、多少錢：<a href="ship-shops.html"><strong>🔍 船隻購買地點查詢</strong></a>。</p>
+            <p style="font-size: .85rem; color: var(--text-muted); margin: 10px 0 0;">數據：4.10.3 遊戲資料（預設武器配置）；價格：UEX Corp 玩家回報，實際以遊戲內為準。推薦與評語為站長實戰感受。</p>
+        </section>
+    </main>
+
+    <script src="../components.js?v=20261201"></script>
+</body>
+</html>
