@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新手常見問題 FAQ - Star Citizen 繁體中文新手入門教學</title>
+    <meta name="description" content="星際公民 (Star Citizen) 新手最常問的問題：購買費用、安裝進遊戲、死亡與裝備損失、一開始做什麼、Bug 與伺服器、遊戲模式差異。">
+    <link rel="stylesheet" href="styles.css?v=20261110b">
+    <link rel="preconnect" href="https://media.starcitizen.tools">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
+    <style>
+        .faq-search { width: 100%; padding: 12px 16px; font-size: 1rem; border-radius: 10px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.35); color: var(--text-main); }
+        .faq-search:focus { outline: none; border-color: var(--primary); }
+        .faq-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .faq-cats a { font-size: 0.88rem; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.25); white-space: nowrap; }
+        .faq-cats a:hover { border-color: var(--primary); text-shadow: none; }
+        .faq-group h2 { font-size: 1.35rem; margin-bottom: 14px; }
+        .faq-group details { border-top: 1px solid rgba(56,189,248,0.12); }
+        .faq-group details:first-of-type { border-top: none; }
+        .faq-group summary { cursor: pointer; padding: 14px 4px; font-weight: 700; color: var(--text-main); list-style: none; display: flex; gap: 10px; }
+        .faq-group summary::-webkit-details-marker { display: none; }
+        .faq-group summary::before { content: '＋'; color: var(--primary); flex: 0 0 auto; }
+        .faq-group details[open] summary::before { content: '－'; }
+        .faq-group .ans { padding: 0 4px 16px 30px; color: var(--text-muted); line-height: 1.8; }
+        .faq-group .ans p + p { margin-top: 8px; }
+        .faq-banner { display: block; width: 100%; height: 160px; object-fit: cover; border-radius: 10px; border: 1px solid var(--glass-border); margin-bottom: 8px; }
+        .faq-credit { color: var(--text-muted); font-size: 0.85rem; text-align: center; }
+        .faq-empty { display: none; text-align: center; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="hero glass-panel">
+            <h1><span class="text-gradient">新手常見問題</span> FAQ</h1>
+            <p>整理新手最常問的問題，每題兩三句講重點，有完整教學的直接連過去。有新的疑問會持續補上。</p>
+        </section>
+
+        <section class="content-section glass-panel">
+            <input type="search" class="faq-search" id="faq-search" placeholder="🔍 輸入關鍵字搜尋，例如：保險、死掉、Bug、wipe">
+            <div class="faq-cats">
+                <a href="#buy">💳 購買與費用</a>
+                <a href="#install">💻 安裝與進遊戲</a>
+                <a href="#death">💀 死亡與損失</a>
+                <a href="#start">🧭 一開始做什麼</a>
+                <a href="#bugs">🐞 Bug 與伺服器</a>
+                <a href="#game">🌌 遊戲本身</a>
+            </div>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="buy">
+            <h2 class="text-gradient">💳 購買與費用</h2>
+            <img class="faq-banner" src="https://media.starcitizen.tools/thumb/4/4b/Avenger_Titan_3.2_sale_Titan_01-Squashed.jpg/1200px-Avenger_Titan_3.2_sale_Titan_01-Squashed.jpg.webp" alt="Avenger Titan 入門船" loading="lazy">
+            <details>
+                <summary>星際公民要錢嗎？可以免費玩嗎？</summary>
+                <div class="ans"><p>註冊帳號免費，但要買一個「遊戲包 (Game Package)」才能一直玩。官方每年會辦幾次 <strong>Free Fly 免費試玩</strong>活動，期間只要有帳號就能進遊戲，適合先試再買。</p></div>
+            </details>
+            <details>
+                <summary>該買哪個入門包？要不要買貴的船？</summary>
+                <div class="ans"><p>買<strong>最便宜的入門包</strong>就好。入門船已經能跑任務賺錢，遊戲裡大部分的船都能用遊戲幣 aUEC 買或租，不需要先花大錢。</p><p>想用現金升級船，先看 <a href="ship-ccu.html">CCU 現金購船指南</a>；推薦碼在 <a href="index.html">首頁</a>。</p></div>
+            </details>
+            <details>
+                <summary>遊戲幣 aUEC 和用真錢買的船差在哪？伺服器重置 (wipe) 會不會不見？</summary>
+                <div class="ans"><p>用真錢買的船會綁在帳號上，<strong>重置也不會消失</strong>。用 aUEC 在遊戲裡買的東西和存款，遇到大版本重置時可能被清掉，官方會事先公告。所以 aUEC 買的東西當作「這個版本的玩具」就好。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="install">
+            <h2 class="text-gradient">💻 安裝與進遊戲</h2>
+            <img class="faq-banner" src="https://media.starcitizen.tools/thumb/c/c0/Landed_F7C_Mk2_in_hangar.png/1200px-Landed_F7C_Mk2_in_hangar.png.webp" alt="停在機庫裡的 F7C Hornet Mk II" loading="lazy">
+            <details>
+                <summary>我的電腦能跑嗎？要裝多大？</summary>
+                <div class="ans"><p>星際公民很吃硬體，<strong>一定要裝在 SSD</strong>，記憶體建議 32GB。詳細檢查方式請看 <a href="journey-pc.html">電腦檢核</a>，安裝流程看 <a href="journey-install.html">註冊與安裝</a>。</p></div>
+            </details>
+            <details>
+                <summary>一定要搖桿嗎？</summary>
+                <div class="ans"><p>不用。鍵盤滑鼠就能玩，很多老玩家也是用鍵鼠。熟悉之後想要更好的飛行手感，再考慮搖桿。操作方式請看 <a href="flight-controls.html">操作與儀表板</a>。</p></div>
+            </details>
+            <details>
+                <summary>出生地要選哪裡？</summary>
+                <div class="ans"><p>請看 <a href="character-creation.html">角色創建與出生地</a>，裡面有各出生地的比較。</p></div>
+            </details>
+            <details>
+                <summary>船叫不出來、機庫裡看不到船怎麼辦？怎麼上船？</summary>
+                <div class="ans"><p>船不會自己出現，要先到 <strong>ASOP 終端機</strong>叫船，再搭電梯到它指定的機庫。叫出來後走到船旁邊，按住 <strong>F</strong> 對艙門或梯子互動就能上船。完整流程看 <a href="first-flight.html">第一次航行</a>。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="death">
+            <h2 class="text-gradient">💀 死亡與損失</h2>
+            <img class="faq-banner" src="https://media.starcitizen.tools/thumb/0/0a/Guardian_over_world_attacking_Vanguard.jpg/800px-Guardian_over_world_attacking_Vanguard.jpg.webp" alt="Guardian 與 Vanguard 交戰" loading="lazy">
+            <details>
+                <summary>死掉之後身上的東西會怎樣？為什麼裝備一直不見？</summary>
+                <div class="ans"><p>死掉時身上穿的、背包裡的東西會<strong>留在屍體上</strong>，你重生後身上是空的，要回去撿或重新買。放在太空站<strong>本地倉庫</strong>的東西不會掉。</p><p>建議：值錢的裝備不要全帶在身上，倉庫留一套備用。</p></div>
+            </details>
+            <details>
+                <summary>重生點在哪？怎麼設定？</summary>
+                <div class="ans"><p>你會在最後設定的醫療點重生。到醫院或太空站的醫療站，跟病床互動就能把重生點設在那裡。出任務前把重生點設在附近，死了可以比較快回去。</p></div>
+            </details>
+            <details>
+                <summary>MedPen 是什麼？</summary>
+                <div class="ans"><p>補血針。受傷時打一針可以回血、穩住傷勢。出門前在商店買幾支帶著，尤其是跑地面任務時。</p></div>
+            </details>
+            <details>
+                <summary>船爆掉了怎麼辦？</summary>
+                <div class="ans"><p>到 ASOP 終端機<strong>索賠 (Claim)</strong>，等一段時間船就會回來，船越貴等越久。改過的組件要先存成保險配置才不會不見，請看 <a href="insurance.html">保險配置</a>。</p></div>
+            </details>
+            <details>
+                <summary>被通緝、罰款，或被關進監獄怎麼辦？</summary>
+                <div class="ans"><p>做了違法的事會有<strong>犯罪等級 (CrimeStat)</strong>。輕的可以到終端機繳罰款消掉，嚴重的被抓或被打死會送進監獄，可以在獄中挖礦做工減刑，或想辦法越獄。新手最常見的原因是誤闖禁區或打錯人，飛進禁區前注意畫面警告。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="start">
+            <h2 class="text-gradient">🧭 一開始做什麼</h2>
+            <img class="faq-banner" src="https://media.starcitizen.tools/thumb/d/d6/Zeus_mkII_CL_landed_loading_cargo_-_cropped.png/800px-Zeus_mkII_CL_landed_loading_cargo_-_cropped.png.webp" alt="Zeus Mk II CL 降落裝貨" loading="lazy">
+            <details>
+                <summary>新手第一個任務要接什麼？</summary>
+                <div class="ans"><p>建議從<strong>送貨、小貨運、調查</strong>這類低風險任務開始，先別碰賞金、打撈和 PVP。最推薦 <a href="cargohauling/covalex.html">Covalex 小貨運</a>，入門船就能跑。接任務的技巧看 <a href="cargohauling/mission-tips.html">賺錢 vs 解聲望</a>。</p></div>
+            </details>
+            <details>
+                <summary>哪個職業最賺錢？</summary>
+                <div class="ans"><p>每個版本都不太一樣，請看 <a href="professions.html">專業領域</a> 的收益排行。</p></div>
+            </details>
+            <details>
+                <summary>一個人能玩嗎？要不要加組織？</summary>
+                <div class="ans"><p>可以一個人玩，大部分任務都能單人完成。不過加入組織或找朋友一起玩，有人帶的話學得快很多，也比較不會被 Bug 和死亡勸退。</p></div>
+            </details>
+            <details>
+                <summary>東西太多學不完怎麼辦？</summary>
+                <div class="ans"><p>一次學一樣就好：先學飛行和量子航行，再學接任務、倉庫和醫療，最後才是選職業賺錢。照 <a href="index.html#newbie-path">首頁的新手帶路</a> 順序走就不會亂。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="bugs">
+            <h2 class="text-gradient">🐞 Bug 與伺服器</h2>
+            <details>
+                <summary>遇到 Bug 怎麼辦？</summary>
+                <div class="ans"><p>星際公民還在開發中，Bug 很多是正常的。卡住時最有效的方法是：<strong>重新登入</strong>，不行就<strong>換一台伺服器</strong>。電梯、任務、終端機壞掉多半都能這樣解決。</p></div>
+            </details>
+            <details>
+                <summary>30k 斷線是什麼？</summary>
+                <div class="ans"><p>畫面出現錯誤代碼 30000，代表伺服器當機，整台伺服器的玩家都會被踢出去。重新登入就好，船和東西通常會跟著保存，但正在進行的任務可能會失敗。</p></div>
+            </details>
+            <details>
+                <summary>東西會不會因為 Bug 不見？</summary>
+                <div class="ans"><p>有可能。降低風險的方法：重要的東西放倉庫不要一直帶在身上、船改完組件記得存保險配置、大版本更新前不要囤太多貨。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-group" id="game">
+            <h2 class="text-gradient">🌌 遊戲本身</h2>
+            <img class="faq-banner" src="https://media.starcitizen.tools/thumb/9/9c/Microtech-new-babbage-cityscape-01.jpg/1200px-Microtech-new-babbage-cityscape-01.jpg.webp" alt="microTech 的 New Babbage 城市" loading="lazy">
+            <details>
+                <summary>星際公民是什麼樣的遊戲？</summary>
+                <div class="ans"><p>請看 <a href="about-sc.html">星際公民是什麼？</a>，裡面有優缺點整理，入坑前先看。</p></div>
+            </details>
+            <details>
+                <summary>Persistent Universe、Squadron 42、Arena Commander、Star Marine 差在哪？</summary>
+                <div class="ans"><p><strong>Persistent Universe (PU)</strong>：大家說的「星際公民」，開放世界多人遊戲，本站教的都是這個。<br><strong>Squadron 42</strong>：單機劇情戰役，和 PU 分開販售。<br><strong>Arena Commander</strong>：開船對戰、競速的快速模式，適合練飛。<br><strong>Star Marine</strong>：地面 FPS 對戰模式，適合練槍。</p></div>
+            </details>
+            <details>
+                <summary>遊戲什麼時候正式上線？</summary>
+                <div class="ans"><p>目前還是 Alpha 測試版，正式版 1.0 沒有確定日期。最新進度可以看 <a href="news.html">官方最新消息展望台</a>。</p></div>
+            </details>
+            <details>
+                <summary>有哪些星系可以去？</summary>
+                <div class="ans"><p>目前有 Stanton、Pyro、Nyx，請看 <a href="world-intro.html">世界介紹</a>。</p></div>
+            </details>
+        </section>
+
+        <section class="content-section glass-panel faq-empty" id="faq-empty">
+            <p>找不到相關問題，換個關鍵字試試。</p>
+        </section>
+        <p class="faq-credit">圖片取自 <a href="https://starcitizen.tools/" target="_blank" rel="noopener">Star Citizen Wiki (starcitizen.tools)</a>，遊戲畫面與相關素材版權歸 Cloud Imperium Games 所有，本站僅作非商業教學引用。</p>
+    </main>
+
+    <script>
+        (function () {
+            var input = document.getElementById('faq-search');
+            var groups = document.querySelectorAll('.faq-group');
+            var empty = document.getElementById('faq-empty');
+            input.addEventListener('input', function () {
+                var q = input.value.trim().toLowerCase(), total = 0;
+                groups.forEach(function (g) {
+                    var shown = 0;
+                    g.querySelectorAll('details').forEach(function (d) {
+                        var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+                        d.style.display = hit ? '' : 'none';
+                        d.open = !!q && hit;
+                        if (hit) shown++;
+                    });
+                    g.style.display = shown ? '' : 'none';
+                    total += shown;
+                });
+                empty.style.display = total ? 'none' : 'block';
+            });
+        })();
+    </script>
+    <script src="components.js?v=20261202"></script>
+</body>
+</html>
