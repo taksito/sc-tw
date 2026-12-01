@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" media="print" onload="this.media='all'">
     <style>
+        .ss-title { margin: 0 0 14px; }
+        .ss-title h1 { font-size: 2rem; margin: 0; }
+        .ss-title p { margin: 4px 0 0; color: var(--text-muted); }
         .ss-bar { position: sticky; top: 0; z-index: 20; padding: 18px 20px 14px; margin-bottom: 18px; backdrop-filter: blur(10px); background: rgba(8, 15, 28, 0.88); }
         .ss-search { position: relative; }
         .ss-search input { width: 100%; box-sizing: border-box; font-size: 1.15rem; padding: 14px 44px 14px 46px; border-radius: 12px;
@@ -32,35 +35,49 @@
         .ss-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: .85rem; color: var(--text-muted); }
         .ss-status button { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .85rem; padding: 0; }
 
-        .ss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
-        .ss-card { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 10px; }
-        .ss-card.no-buy { opacity: .78; }
-        .ss-head { display: flex; justify-content: space-between; gap: 10px; }
-        .ss-zh { font-size: 1.25rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
-        .ss-en { font-size: .9rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .ss-copy { background: none; border: 1px solid transparent; border-radius: 6px; color: var(--text-muted); cursor: pointer; font-size: .75rem; padding: 1px 6px; }
-        .ss-copy:hover { border-color: var(--glass-border); color: var(--primary); }
-        .ss-scu { text-align: right; flex-shrink: 0; }
-        .ss-scu.zero b { color: var(--text-muted); opacity: .5; }
-        .ss-scu b { display: block; font-family: Orbitron, sans-serif; font-size: 1.35rem; color: var(--primary); line-height: 1.1; }
-        .ss-scu span { font-size: .75rem; color: var(--text-muted); }
+        .ss-table { padding: 0; overflow: hidden; }
+        .ss-row { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr) 80px minmax(0, 2.4fr) 22px; gap: 14px;
+            align-items: center; padding: 8px 18px; border-top: 1px solid rgba(56, 189, 248, 0.10); cursor: pointer; }
+        .ss-row:hover { background: rgba(0, 210, 255, 0.05); }
+        .ss-row.open { background: rgba(0, 210, 255, 0.07); }
+        .ss-row.no-buy .c-buy b { color: var(--text-muted); font-weight: 400; }
+        .ss-th { cursor: default; border-top: 0; padding-top: 12px; padding-bottom: 10px; font-size: .8rem; color: var(--text-muted);
+            background: rgba(2, 8, 20, 0.55); }
+        .ss-th:hover { background: rgba(2, 8, 20, 0.55); }
+        .ss-th button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+        .ss-th button:hover, .ss-th button.on { color: var(--primary); }
+        .c-name b { display: block; font-size: 1.02rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .c-name small { display: flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: .82rem; white-space: nowrap; overflow: hidden; }
+        .c-role { font-size: .85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .c-role em { font-style: normal; color: var(--primary); }
+        .c-scu { text-align: right; font-family: Orbitron, sans-serif; font-size: 1rem; color: var(--primary); font-variant-numeric: tabular-nums; }
+        .c-scu.zero { color: var(--text-muted); opacity: .45; }
+        .c-buy { min-width: 0; }
+        .c-buy b { font-variant-numeric: tabular-nums; color: var(--text-main); font-weight: 600; }
+        .c-buy small { display: block; color: var(--text-muted); font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .c-arrow { color: var(--text-muted); transition: transform .15s; text-align: center; }
+        .ss-row.open .c-arrow { transform: rotate(90deg); color: var(--primary); }
+        .ss-copy { background: none; border: 0; color: var(--text-muted); cursor: pointer; font-size: .8rem; padding: 0 2px; opacity: .7; }
+        .ss-copy:hover { color: var(--primary); opacity: 1; }
+        .ss-detail { display: none; padding: 4px 18px 16px 18px; background: rgba(0, 210, 255, 0.04); border-top: 0; }
+        .ss-row.open + .ss-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ss-detail .full { grid-column: 1 / -1; }
+        .ss-sec { font-size: .8rem; color: var(--text-muted); margin: 4px 0; }
         .ss-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: .8rem; }
         .ss-meta span { padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.08); color: var(--text-muted); }
-        .ss-meta .role { background: rgba(0, 210, 255, 0.14); color: var(--primary); }
         .ss-meta .tag { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
-        .ss-sec { font-size: .8rem; color: var(--text-muted); margin-bottom: 4px; }
-        .ss-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-        .ss-list li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; border-radius: 8px; background: rgba(2, 8, 20, 0.45); font-size: .92rem; }
+        .ss-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+        .ss-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 10px; border-radius: 6px; background: rgba(2, 8, 20, 0.45); font-size: .88rem; }
         .ss-list li.best { background: rgba(16, 185, 129, 0.12); }
         .ss-list li.hit { outline: 1px solid var(--primary); }
-        .ss-list .where small { display: block; color: var(--text-muted); font-size: .78rem; }
-        .ss-list .price { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .ss-list .price small { display: block; color: var(--text-muted); font-size: .75rem; }
-        .ss-none { font-size: .9rem; color: var(--warning); padding: 6px 10px; border-radius: 8px; background: rgba(245, 158, 11, 0.08); }
-        .ss-none a { color: var(--accent); }
-        .ss-card details summary { cursor: pointer; font-size: .85rem; color: var(--accent); padding: 2px 0; }
-        .ss-card details[open] summary { margin-bottom: 6px; }
-        .ss-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.6; }
+        .ss-list .where small { color: var(--text-muted); font-size: .76rem; margin-left: 6px; }
+        .ss-list .price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .ss-list li[hidden] { display: none; }
+        .ss-showall { background: none !important; justify-content: center !important; }
+        .ss-showall button { background: none; border: 0; color: var(--accent); cursor: pointer; font-size: .85rem; }
+        .ss-none { font-size: .88rem; color: var(--warning); }
+        .ss-none a, .ss-detail a { color: var(--accent); }
+        .ss-desc { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
         .ss-empty { text-align: center; padding: 50px 20px; color: var(--text-muted); }
         .ss-more { display: block; margin: 18px auto 0; padding: 10px 26px; border-radius: 10px; border: 1px solid var(--primary);
             background: transparent; color: var(--primary); cursor: pointer; font-size: 1rem; }
@@ -71,17 +88,27 @@
         mark { background: rgba(0, 210, 255, 0.25); color: inherit; border-radius: 3px; }
         @media (max-width: 600px) {
             .ss-bar { padding: 12px; position: static; }
+            .ss-title h1 { font-size: 1.5rem; }
             .ss-filters { grid-template-columns: 1fr 1fr; }
-            .ss-grid { grid-template-columns: 1fr; }
+            .ss-row { grid-template-columns: minmax(0, 1fr) 56px 16px; gap: 4px 10px; padding: 10px 12px; }
+            .ss-row .c-name { grid-column: 1; grid-row: 1; }
+            .ss-row .c-scu { grid-column: 2; grid-row: 1; }
+            .ss-row .c-arrow { grid-column: 3; grid-row: 1 / span 2; }
+            .ss-row .c-role { display: none; }
+            .ss-row .c-buy { grid-column: 1 / span 2; grid-row: 2; display: flex; gap: 8px; align-items: baseline; }
+            .ss-row .c-buy small { display: inline; }
+            .ss-th .c-role, .ss-th .c-buy span { display: none; }
+            .ss-th { display: none; }
+            .ss-row.open + .ss-detail { grid-template-columns: 1fr; padding: 4px 12px 14px; }
         }
     </style>
 </head>
 <body>
     <main>
-        <section class="hero glass-panel">
+        <header class="ss-title">
             <h1><span class="text-gradient">船隻購買地點查詢</span></h1>
-            <p style="margin-top: 15px;">輸入中文或英文船名，馬上看到遊戲內<strong>哪裡買、多少錢</strong>，以及用途和 SCU 貨艙容量。也可以選一個商店，列出那裡賣的所有船。</p>
-        </section>
+            <p>中英文船名都能搜，看遊戲內哪裡買、多少錢、SCU 與用途。</p>
+        </header>
 
         <section class="ss-bar glass-panel" aria-label="搜尋與篩選">
             <div class="ss-search" id="searchBox">
@@ -127,15 +154,15 @@
             <div class="ss-status"><span id="count">載入中…</span><span><button id="reset">清除全部條件</button></span></div>
         </section>
 
-        <div class="ss-grid" id="grid"></div>
+        <div class="ss-table glass-panel" id="grid"></div>
         <button class="ss-more" id="more" hidden>顯示更多</button>
 
         <section class="content-section glass-panel" style="margin-top: 30px;">
             <h2>使用說明</h2>
             <ul style="line-height: 1.9; padding-left: 20px;">
                 <li><strong>搜尋</strong>：中文、英文、廠商（Drake、德雷克）、用途（貨運、採礦）都能搜，空格隔開可以同時比對多個詞，例如「drake 貨運」。</li>
-                <li><strong>綠色那一行</strong>是最便宜的購買地點；選了地點後，該地點會加上外框。</li>
-                <li><strong>📋 複製英文</strong>：遊戲內的商店終端機用英文船名，按一下就能複製貼上搜尋。</li>
+                <li><strong>清單</strong>的價格欄顯示最便宜的地點；<strong>點一列</strong>展開看全部購買／租借地點和說明（綠色是最便宜的）。點表頭「船名／SCU／價格」可以排序。</li>
+                <li><strong>📋</strong>：遊戲內的商店終端機用英文船名，按一下就能複製貼上搜尋。</li>
                 <li><strong>租借價格</strong>是租 1 天的價格（aUEC）。</li>
                 <li><strong>SCU</strong> 取自遊戲資料；Galaxy 這類模組化的船，會顯示換上貨運模組後的最大容量。</li>
                 <li>標示「遊戲內買不到」的船，目前只能在官網用現金購買，或從活動、任務取得。</li>
@@ -159,7 +186,7 @@
         };
         const QUICK = ['starter', 'cargo', 'mining', 'salvage', 'military', 'exploration', 'medical', 'refuel', 'racing', 'ground_vehicle'];
         const PAD = { XS: '超小型', S: '小型', M: '中型', L: '大型', XL: '超大型' };
-        const PAGE = 30;
+        const PAGE = 60;
 
         let DATA = null, shown = PAGE;
         const st = { q: '', loc: '', fn: '', mode: 'buy', scu: '0', sort: 'name' };
@@ -266,58 +293,81 @@
             return { list, terms };
         }
 
-        function rows(arr, kind, terms) {
+        function rows(arr, kind) {
             const T = DATA.terminals;
-            // 最便宜：只有比第二名便宜時才標
-            const best = arr.length > 1 && arr[0][1] < arr[1][1];
+            const best = arr.length > 1 && arr[0][1] < arr[1][1];  // 只有比第二名便宜時才標「最便宜」
             return arr.map(([id, p], i) => {
                 const t = T[id]; if (!t) return '';
                 const cls = [i === 0 && best ? 'best' : '', String(id) === st.loc ? 'hit' : ''].join(' ').trim();
-                return `<li class="${cls}"><span class="where">${esc(placeText(t))}｜${esc(t.shop)}<small>${esc(placeSub(t))}</small></span>
-                    <span class="price">${fmt(p)}<small>${kind === 'rent' ? '1 天' : (wan(p) || 'aUEC')}${i === 0 && best ? ' · 最便宜' : ''}</small></span></li>`;
-            }).join('');
+                const hide = kind === 'rent' && i >= 6 && String(id) !== st.loc ? ' hidden data-more' : '';
+                return `<li class="${cls}"${hide}><span class="where">${esc(placeText(t))}｜${esc(t.shop)}<small>${esc(t.placeZh && t.placeZh !== t.place ? t.place : (t.sysZh || t.sys))}</small></span>
+                    <span class="price">${fmt(p)}${kind === 'rent' ? ' / 天' : ''}${i === 0 && best ? ' · 最便宜' : ''}</span></li>`;
+            }).join('') + (kind === 'rent' && arr.length > 6 ? `<li class="ss-showall"><button>顯示全部 ${arr.length} 處 ▾</button></li>` : '');
         }
 
-        function card(s, terms) {
-            const scu = s.scuMax ? `${fmt(s.scu)}–${fmt(s.scuMax)}` : fmt(s.scu);
+        // 價格欄：選了地點就顯示該地點價格，否則顯示最便宜的地點
+        function priceCell(s) {
+            const T = DATA.terminals, lt = st.loc && T[st.loc];
+            if (lt) {
+                const r = (lt.kind === 'buy' ? s.buy : s.rent).find(x => String(x[0]) === st.loc);
+                return `<b>${fmt(r[1])}${lt.kind === 'rent' ? ' / 天' : ''}</b><small>${esc(placeText(lt))}｜${esc(lt.shop)}</small>`;
+            }
+            const useRent = st.mode === 'rent' || !s.buy.length;
+            const arr = useRent ? s.rent : s.buy;
+            if (!arr.length) return `<b>遊戲內買不到</b><small>官網或活動取得</small>`;
+            const t = T[arr[0][0]], more = arr.length > 1 ? `　+${arr.length - 1} 處` : '';
+            return `<b>${useRent && !s.buy.length && st.mode !== 'rent' ? '只能租 ' : ''}${fmt(arr[0][1])}${useRent ? ' / 天' : ''}</b><small>${esc(placeText(t))}｜${esc(t.shop)}${more}</small>`;
+        }
+
+        function row(s, terms, i) {
+            const scu = s.scu || s.scuMax ? (s.scuMax ? `${fmt(s.scu)}–${fmt(s.scuMax)}` : fmt(s.scu)) : '—';
+            const role = s.roleZh || s.role || '';
+            const tags = s.tagsZh.filter(t => !role.includes(t)).slice(0, 2);
             const meta = [
-                s.roleZh ? `<span class="role" title="${esc(s.role)}">${esc(s.roleZh)}</span>` : (s.role ? `<span class="role">${esc(s.role)}</span>` : ''),
+                role ? `<span title="${esc(s.role)}">${esc(role)}</span>` : '',
                 ...s.tagsZh.map(t => `<span class="tag">${esc(t)}</span>`),
-                s.pad ? `<span title="需要的停機坪大小">停機坪 ${esc(PAD[s.pad] || s.pad)}</span>` : '',
+                s.pad ? `<span>停機坪 ${esc(PAD[s.pad] || s.pad)}</span>` : '',
                 s.crew ? `<span>乘員 ${esc(String(s.crew).replace(',', '–'))}</span>` : '',
+                `<span>${esc(s.mfr)}</span>`,
             ].join('');
-            const lt = st.loc && DATA.terminals[st.loc];
-            const buy = s.buy.length
-                ? `<div><div class="ss-sec">🛒 購買地點（${s.buy.length} 處）</div><ul class="ss-list">${rows(s.buy, 'buy', terms)}</ul></div>`
-                : `<div class="ss-none">遊戲內買不到${s.rent.length ? '，但可以租' : ''}。${s.store ? `<a href="${esc(s.store)}" target="_blank" rel="noopener">官網頁面 ↗</a>` : ''}</div>`;
-            const rentOpen = !s.buy.length || st.mode === 'rent' || (lt && lt.kind === 'rent');
-            const rent = s.rent.length
-                ? `<details${rentOpen ? ' open' : ''}><summary>🔑 租借地點（${s.rent.length} 處，1 天 ${fmt(s.minRent)} 起）</summary><ul class="ss-list">${rows(s.rent, 'rent', terms)}</ul></details>` : '';
-            const desc = s.desc ? `<details><summary>船隻說明</summary><div class="ss-desc">${esc(s.desc).replace(/\n/g, '<br>')}</div></details>` : '';
-            return `<article class="ss-card glass-panel${s.buy.length ? '' : ' no-buy'}">
-                <div class="ss-head">
-                    <div>
-                        <div class="ss-zh">${highlight(s.zh || s.en, terms)}</div>
-                        <div class="ss-en">${highlight(s.en, terms)}<button class="ss-copy" data-copy="${esc(s.short || s.en)}" title="複製英文船名，到遊戲終端機貼上搜尋">📋 複製英文</button></div>
-                    </div>
-                    <div class="ss-scu${s.scu || s.scuMax ? '' : ' zero'}"><b>${s.scu || s.scuMax ? scu : '—'}</b><span>SCU</span></div>
-                </div>
-                <div class="ss-meta">${meta}</div>
-                ${buy}${rent}${desc}
-            </article>`;
+            const buy = s.buy.length ? `<div><div class="ss-sec">🛒 購買（${s.buy.length} 處）</div><ul class="ss-list">${rows(s.buy, 'buy')}</ul></div>`
+                : `<div><div class="ss-sec">🛒 購買</div><div class="ss-none">遊戲內買不到。${s.store ? `<a href="${esc(s.store)}" target="_blank" rel="noopener">官網頁面 ↗</a>` : ''}</div></div>`;
+            const rent = s.rent.length ? `<div><div class="ss-sec">🔑 租借（${s.rent.length} 處）</div><ul class="ss-list">${rows(s.rent, 'rent')}</ul></div>`
+                : `<div><div class="ss-sec">🔑 租借</div><div class="ss-none" style="color:var(--text-muted)">沒有租借。</div></div>`;
+            return `<div class="ss-row${s.buy.length ? '' : ' no-buy'}" data-i="${i}" tabindex="0" role="button" aria-expanded="false">
+                <div class="c-name"><b>${highlight(s.zh || s.en, terms)}</b><small>${highlight(s.en, terms)}<button class="ss-copy" data-copy="${esc(s.short || s.en)}" title="複製英文船名">📋</button></small></div>
+                <div class="c-role">${role ? `<em>${esc(role)}</em>` : ''}${tags.length ? '　' + esc(tags.join('、')) : ''}</div>
+                <div class="c-scu${scu === '—' ? ' zero' : ''}">${scu}</div>
+                <div class="c-buy">${priceCell(s)}</div>
+                <div class="c-arrow">›</div>
+            </div>
+            <div class="ss-detail">
+                <div class="ss-meta full">${meta}</div>
+                ${buy}${rent}
+                ${s.desc ? `<div class="ss-desc full">${esc(s.desc).replace(/\n/g, '<br>')}</div>` : ''}
+            </div>`;
         }
 
+        function header() {
+            const sb = (k, label) => `<button data-sort="${k}" class="${st.sort.startsWith(k) ? 'on' : ''}">${label}${st.sort === 'priceAsc' && k === 'price' ? ' ↑' : st.sort === 'priceDesc' && k === 'price' ? ' ↓' : st.sort === k ? ' ↓' : ''}</button>`;
+            const lt = st.loc && DATA.terminals[st.loc];
+            const pl = lt ? `${lt.kind === 'buy' ? '此地價格' : '此地租金'}` : (st.mode === 'rent' ? '最低租金 / 地點' : '最低價 / 地點');
+            return `<div class="ss-row ss-th"><div>${sb('name', '船名')}</div><div class="c-role">用途</div><div class="c-scu" style="font-family:inherit;color:inherit">${sb('scu', 'SCU')}</div><div class="c-buy"><span>${sb('price', pl + '（aUEC）')}</span></div><div></div></div>`;
+        }
+
+        let LIST = [];
         function render() {
             const { list, terms } = filter();
+            LIST = list;
             const g = $('grid');
             if (!list.length) {
                 const hint = st.mode === 'buy' ? '，試試把「取得方式」改成「全部」' : '';
-                g.innerHTML = `<div class="ss-empty glass-panel" style="grid-column:1/-1">找不到符合條件的船${hint}。</div>`;
-            } else g.innerHTML = list.slice(0, shown).map(s => card(s, terms)).join('');
+                g.innerHTML = `<div class="ss-empty">找不到符合條件的船${hint}。</div>`;
+            } else g.innerHTML = header() + list.slice(0, shown).map((s, i) => row(s, terms, i)).join('');
             $('more').hidden = list.length <= shown;
             $('more').textContent = `顯示更多（還有 ${list.length - shown} 艘）`;
             const lt = st.loc && DATA.terminals[st.loc];
-            $('count').textContent = `共 ${list.length} 艘` + (lt ? `　📍 ${placeText(lt)}｜${lt.shop}` : '');
+            $('count').textContent = `共 ${list.length} 艘` + (lt ? `　📍 ${placeText(lt)}｜${lt.shop}` : '') + '　· 點一列看全部地點';
         }
 
         function sync() {
@@ -340,8 +390,22 @@
         $('reset').onclick = () => { Object.assign(st, { q: '', loc: '', fn: '', mode: 'buy', scu: '0', sort: 'name' }); shown = PAGE; sync(); };
         $('more').onclick = () => { shown += PAGE * 2; render(); };
         $('grid').addEventListener('click', e => {
-            const b = e.target.closest('.ss-copy'); if (!b) return;
-            navigator.clipboard.writeText(b.dataset.copy).then(() => toast(`已複製：${b.dataset.copy}`), () => toast(b.dataset.copy));
+            const b = e.target.closest('.ss-copy');
+            if (b) { e.stopPropagation(); navigator.clipboard.writeText(b.dataset.copy).then(() => toast(`已複製：${b.dataset.copy}`), () => toast(b.dataset.copy)); return; }
+            const sa = e.target.closest('.ss-showall');
+            if (sa) { sa.parentElement.querySelectorAll('[data-more]').forEach(li => li.hidden = false); sa.remove(); return; }
+            const sb = e.target.closest('[data-sort]');
+            if (sb) {
+                const k = sb.dataset.sort;
+                st.sort = k === 'price' ? (st.sort === 'priceAsc' ? 'priceDesc' : 'priceAsc') : k;
+                sync(); return;
+            }
+            const r = e.target.closest('.ss-row:not(.ss-th)');
+            if (r) { r.classList.toggle('open'); r.setAttribute('aria-expanded', r.classList.contains('open')); }
+        });
+        $('grid').addEventListener('keydown', e => {
+            const r = e.target.closest('.ss-row:not(.ss-th)');
+            if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); }
         });
         document.addEventListener('keydown', e => {
             if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $('q').focus(); }
