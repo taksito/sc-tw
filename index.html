@@ -67,6 +67,83 @@
             </div>
         </section>
 
+        <section class="glass-panel" id="newbie-path" style="padding: 30px; margin-bottom: 40px;">
+            <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 10px;">🗺️ 新手帶路：照這個順序學</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">還沒安裝遊戲？先看 <a href="journey.html">開始旅程</a>（電腦檢核、註冊安裝、角色創建）。進到遊戲後，照下面 4 步一步一步來。</p>
+            <ol class="path-steps">
+                <li>
+                    <div class="path-num">1</div>
+                    <div class="path-body">
+                        <h3>🚀 起飛</h3>
+                        <p>從機庫叫船、起飛離港、基本操作，到量子航行和降落。先把船開穩，其他都好說。</p>
+                        <div class="path-links">
+                            <a href="first-flight.html">第一次航行</a>
+                            <a href="initialflight.html">起飛與離港</a>
+                            <a href="flight-movements.html">基礎移動</a>
+                            <a href="flight-controls.html">操作與儀表板</a>
+                            <a href="flight-quantum.html">地圖與量子飛行</a>
+                            <a href="flight-landing.html">降落注意事項</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="path-num">2</div>
+                    <div class="path-body">
+                        <h3>📋 接任務</h3>
+                        <p>學會接任務、看報酬與聲望。新手最推薦從 Covalex 小貨運開始，風險低、小船就能跑。</p>
+                        <div class="path-links">
+                            <a href="cargohauling/mission-tips.html">接任務技巧：賺錢 vs 解聲望</a>
+                            <a href="cargohauling/covalex.html">Covalex 新手任務</a>
+                            <a href="cargohauling/cargo.html">貨運教學</a>
+                            <a href="insurance.html">死亡與保險</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="path-num">3</div>
+                    <div class="path-body">
+                        <h3>💰 其他賺錢玩法</h3>
+                        <p>熟悉任務後，挑一個喜歡的職業深入：貨運、挖礦、加油、飛船戰鬥、地面 FPS。</p>
+                        <div class="path-links">
+                            <a href="professions.html">職業收益排行</a>
+                            <a href="mining.html">挖礦</a>
+                            <a href="refueling.html">加油</a>
+                            <a href="ship-combat.html">飛船戰鬥</a>
+                            <a href="ground-combat.html">地面戰</a>
+                            <a href="wikelo.html">Wikelo 交易</a>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="path-num">4</div>
+                    <div class="path-body">
+                        <h3>🔧 飛機技巧與零件</h3>
+                        <p>有點錢之後，開始換零件、升級船，或規劃下一艘船。</p>
+                        <div class="path-links">
+                            <a href="ship-components.html">飛機組件說明</a>
+                            <a href="components-weapons.html">武器與飛彈</a>
+                            <a href="components-systems.html">電源、護盾、冷卻</a>
+                            <a href="components-quantum.html">量子引擎</a>
+                            <a href="components-radar.html">雷達</a>
+                            <a href="ship-purchase-guide.html">飛機購買手冊</a>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+            <style>
+                .path-steps { list-style: none; padding: 0; margin: 0; }
+                .path-steps > li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(56,189,248,0.12); }
+                .path-steps > li:first-child { border-top: none; padding-top: 0; }
+                .path-num { flex: 0 0 36px; height: 36px; border-radius: 50%; border: 2px solid var(--primary); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'Orbitron', sans-serif; }
+                .path-body { min-width: 0; }
+                .path-body h3 { margin: 4px 0 6px; font-size: 1.15rem; }
+                .path-body p { color: var(--text-muted); margin: 0 0 10px; font-size: 0.95rem; }
+                .path-links { display: flex; flex-wrap: wrap; gap: 8px; }
+                .path-links a { font-size: 0.88rem; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.25); white-space: nowrap; }
+                .path-links a:hover { border-color: var(--primary); background: rgba(0,210,255,0.08); text-shadow: none; }
+            </style>
+        </section>
+
         <section class="glass-panel" style="padding: 30px; margin-bottom: 40px;">
             <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 15px;">🧭 本站定位</h2>
             <p style="font-size: 1.05rem;">本站以 <strong>PVE（玩家對環境）</strong>內容為主：貨運、挖礦、加油、任務攻略與改版資訊。<strong>PVP</strong> 的內容會比較少，只有在任務細節牽扯到 PVP 時（例如地面 FPS 任務、未來加入的 Wikelo 資料）才會補充。</p>
