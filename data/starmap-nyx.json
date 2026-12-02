@@ -1,0 +1,363 @@
+{
+  "_meta": {
+    "system": "Nyx",
+    "game_version": "4.10.x",
+    "scale": "sqrt",
+    "home": [
+      -10,
+      125,
+      140
+    ],
+    "note": "Nyx 的位置依遊戲內 F2 星圖截圖換算（距離約 ±2 Gm、方位約 ±10°），太空站高度未計入。畫面距離用平方根壓縮。",
+    "sources": [
+      {
+        "name": "Star Citizen Wiki：Nyx system",
+        "url": "https://starcitizen.tools/Nyx_system",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  "star": {
+    "id": "nyx",
+    "name": "Nyx",
+    "type": "star",
+    "color": "#fff4e0",
+    "desc": "Nyx 星系的恆星，一顆 F 型主序矮星。Nyx 位在暗星雲邊緣，UEE 沒有宣稱主權，由 People's Alliance（人民聯盟）管理，近年 Vanduul 襲擊越來越多。",
+    "zh": "尼克斯"
+  },
+  "bodies": [
+    {
+      "id": "nyx-1",
+      "name": "Nyx I",
+      "designation": "Nyx I",
+      "type": "planet",
+      "orbit_gm": 7.7,
+      "angle": 330,
+      "radius_km": 400,
+      "color": "#8c8a86",
+      "corp": "People's Alliance",
+      "desc": "被 Gold Horizon 挖空的無核星球，2954 年成為 Genesis Terraforming 的地球化候選。",
+      "moons": [],
+      "locations": [],
+      "lagrange": [],
+      "zh": "尼克斯 I"
+    },
+    {
+      "id": "nyx-2",
+      "name": "Nyx II",
+      "designation": "Nyx II",
+      "type": "planet",
+      "orbit_gm": 11.3,
+      "angle": 109,
+      "radius_km": 600,
+      "color": "#c9b56a",
+      "corp": "People's Alliance",
+      "desc": "高壓、酸性、富含二氧化碳雲層的大氣，不值得地球化。",
+      "moons": [],
+      "locations": [],
+      "lagrange": [],
+      "zh": "尼克斯 II"
+    },
+    {
+      "id": "nyx-3",
+      "name": "Nyx III",
+      "designation": "Nyx III",
+      "type": "gas-giant",
+      "orbit_gm": 39.2,
+      "angle": 215,
+      "radius_km": 3000,
+      "color": "#9fc3d6",
+      "corp": "People's Alliance",
+      "desc": "冰巨星，沒有可呼吸的大氣，也沒有值錢的資源。",
+      "moons": [],
+      "locations": [],
+      "lagrange": [],
+      "zh": "尼克斯 III"
+    },
+    {
+      "id": "glaciem",
+      "name": "Glaciem Ring",
+      "type": "belt",
+      "orbit_gm": 15.5,
+      "angle": 270,
+      "color": "#a8b4c4",
+      "desc": "密集小行星帶（Nyx belt alpha），Delamar 與 Levski 就在裡面。星雲加小行星很適合躲藏，Vanduul 走私者任務的廢棄 QV 物流站也在這裡。可以挖到 Savrilium。",
+      "mine": [
+        "Glaciem Ring"
+      ],
+      "zh": "冰川環帶"
+    },
+    {
+      "id": "delamar",
+      "name": "Delamar",
+      "designation": "Glaciem Ring",
+      "type": "planetoid",
+      "orbit_gm": 15.5,
+      "angle": 226,
+      "radius_km": 150,
+      "color": "#8d8378",
+      "corp": "People's Alliance",
+      "desc": "嚴格說不是行星，而是 Glaciem 小行星帶深處的大型小行星。People's Alliance 總部 Levski 就建在裡面。",
+      "moons": [],
+      "locations": [
+        {
+          "id": "levski",
+          "name": "Levski",
+          "type": "city",
+          "desc": "建在 Delamar 小行星裡的自由城鎮，People's Alliance 總部，也是 Nyx 人口最多的地方。有 Teach's Ship Shop（可買 Hermes 等船）、Grand Barter Bazaar 大市集、精煉甲板、Mercy Hospital（可設重生點）。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "hangar",
+            "cargo"
+          ],
+          "zh": "列夫斯基"
+        }
+      ],
+      "lagrange": [],
+      "zh": "德拉馬"
+    },
+    {
+      "id": "keeger",
+      "name": "Keeger Belt",
+      "type": "belt",
+      "orbit_gm": 50,
+      "angle": 95,
+      "color": "#8a8f9c",
+      "desc": "Nyx 外圍的小行星帶（Nyx belt beta），人民聯盟服務站與 QV 碎石站都在這一圈附近。可以挖到 Savrilium。",
+      "mine": [
+        "Keeger Belt"
+      ],
+      "zh": "基格小行星帶"
+    }
+  ],
+  "gateways": [
+    {
+      "id": "stanton-gateway-nyx",
+      "name": "Stanton Gateway",
+      "to": "Stanton",
+      "map": "stanton",
+      "orbit_gm": 26.9,
+      "angle": 237,
+      "desc": "Nyx 這一側的星門太空站，穿過星門前往 Stanton 星系。",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "zh": "斯坦頓星門"
+    },
+    {
+      "id": "pyro-gateway-nyx",
+      "name": "Pyro Gateway",
+      "to": "Pyro",
+      "map": "pyro",
+      "orbit_gm": 26.0,
+      "angle": 118,
+      "desc": "Nyx 這一側的星門太空站，穿過星門前往 Pyro 星系。",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "zh": "派羅星門"
+    }
+  ],
+  "lagrange_info": "",
+  "lagrange_services": [
+    "landing",
+    "refuel",
+    "repair",
+    "rearm",
+    "shops",
+    "medical"
+  ],
+  "stations": [
+    {
+      "id": "glaciem-alpha",
+      "name": "Glaciem Ring Hub Alpha",
+      "type": "station",
+      "orbit_gm": 15.5,
+      "angle": 149,
+      "desc": "Glaciem Ring 中的轉運中繼站。",
+      "short": "Hub Alpha",
+      "zh": "冰川環帶中轉點 Alpha"
+    },
+    {
+      "id": "glaciem-bravo",
+      "name": "Glaciem Ring Hub Bravo",
+      "type": "station",
+      "orbit_gm": 15.5,
+      "angle": 311,
+      "desc": "Glaciem Ring 中的轉運中繼站。",
+      "short": "Hub Bravo",
+      "zh": "冰川環帶中轉點 Bravo"
+    },
+    {
+      "id": "glaciem-charlie",
+      "name": "Glaciem Ring Hub Charlie",
+      "type": "station",
+      "orbit_gm": 15.5,
+      "angle": 52,
+      "desc": "Glaciem Ring 中的轉運中繼站。",
+      "short": "Hub Charlie",
+      "zh": "冰川環帶中轉點 Charlie"
+    },
+    {
+      "id": "pss-alpha",
+      "name": "People's Service Station Alpha",
+      "type": "station",
+      "orbit_gm": 49.3,
+      "angle": 191,
+      "desc": "人民聯盟（People's Alliance）管理的服務站，為穿越 Nyx 的飛行員提供安全避風港，可補給、修理、整備與加油。",
+      "operator": "People's Alliance",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "short": "PSS Alpha",
+      "zh": "人民服務空間站 阿爾法"
+    },
+    {
+      "id": "pss-delta",
+      "name": "People's Service Station Delta",
+      "type": "station",
+      "orbit_gm": 50.5,
+      "angle": 262,
+      "desc": "人民聯盟（People's Alliance）管理的服務站，為穿越 Nyx 的飛行員提供安全避風港，可補給、修理、整備與加油。",
+      "operator": "People's Alliance",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "short": "PSS Delta",
+      "zh": "人民服務空間站 德爾塔"
+    },
+    {
+      "id": "pss-theta",
+      "name": "People's Service Station Theta",
+      "type": "station",
+      "orbit_gm": 50.8,
+      "angle": 329,
+      "desc": "人民聯盟（People's Alliance）管理的服務站，為穿越 Nyx 的飛行員提供安全避風港，可補給、修理、整備與加油。",
+      "operator": "People's Alliance",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "short": "PSS Theta",
+      "zh": "人民服務空間站 西塔"
+    },
+    {
+      "id": "pss-lambda",
+      "name": "People's Service Station Lambda",
+      "type": "station",
+      "orbit_gm": 47.9,
+      "angle": 27,
+      "desc": "人民聯盟（People's Alliance）管理的服務站，為穿越 Nyx 的飛行員提供安全避風港，可補給、修理、整備與加油。",
+      "operator": "People's Alliance",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "short": "PSS Lambda",
+      "zh": "人民服務空間站 拉姆達"
+    },
+    {
+      "id": "brk-127",
+      "name": "QV Breaker Station BRK-127",
+      "type": "station",
+      "orbit_gm": 49.7,
+      "angle": 351,
+      "desc": "QV 行星服務公司建造的碎石站，現已解散，用來處理與加工小行星。可接碎石機啟動任務，站內與大型晶洞可採礦。",
+      "mine": [
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ],
+      "short": "BRK-127",
+      "zh": "QV碎岩站 BRK-127"
+    },
+    {
+      "id": "brk-204",
+      "name": "QV Breaker Station BRK-204",
+      "type": "station",
+      "orbit_gm": 50.0,
+      "angle": 153,
+      "desc": "QV 行星服務公司建造的碎石站，現已解散，用來處理與加工小行星。可接碎石機啟動任務，站內與大型晶洞可採礦。",
+      "mine": [
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ],
+      "short": "BRK-204",
+      "zh": "QV碎岩站 BRK-204"
+    },
+    {
+      "id": "brk-320",
+      "name": "QV Breaker Station BRK-320",
+      "type": "station",
+      "orbit_gm": 50.0,
+      "angle": 122,
+      "desc": "QV 行星服務公司建造的碎石站，現已解散，用來處理與加工小行星。可接碎石機啟動任務，站內與大型晶洞可採礦。",
+      "mine": [
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ],
+      "short": "BRK-320",
+      "zh": "QV碎岩站 BRK-320"
+    },
+    {
+      "id": "brk-425",
+      "name": "QV Breaker Station BRK-425",
+      "type": "station",
+      "orbit_gm": 51.4,
+      "angle": 306,
+      "desc": "QV 行星服務公司建造的碎石站，現已解散，用來處理與加工小行星。可接碎石機啟動任務，站內與大型晶洞可採礦。",
+      "mine": [
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ],
+      "short": "BRK-425",
+      "zh": "QV碎岩站 BRK-425"
+    },
+    {
+      "id": "brk-546",
+      "name": "QV Breaker Station BRK-546",
+      "type": "station",
+      "orbit_gm": 48.2,
+      "angle": 71,
+      "desc": "QV 行星服務公司建造的碎石站，現已解散，用來處理與加工小行星。可接碎石機啟動任務，站內與大型晶洞可採礦。",
+      "mine": [
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ],
+      "short": "BRK-546",
+      "zh": "QV碎岩站 BRK-546"
+    }
+  ]
+}

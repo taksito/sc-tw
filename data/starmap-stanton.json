@@ -4,113 +4,647 @@
     "game_version": "4.x",
     "note": "行星、L 點與星門的方位對照遊戲內星圖（F2）；軌道距離為近似值（單位 Gm，百萬公里）。行星、衛星大小與衛星位置為方便閱讀而放大調整。",
     "sources": [
-      { "name": "Star Citizen Wiki（starcitizen.tools）", "url": "https://starcitizen.tools/Stanton_system", "license": "CC BY-SA 4.0" },
-      { "name": "UEX Corp API", "url": "https://uexcorp.space/api", "license": "UEX API 使用條款" }
+      {
+        "name": "Star Citizen Wiki（starcitizen.tools）",
+        "url": "https://starcitizen.tools/Stanton_system",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "name": "UEX Corp API",
+        "url": "https://uexcorp.space/api",
+        "license": "UEX API 使用條款"
+      }
+    ],
+    "home": [
+      -8,
+      105,
+      118
     ]
   },
   "star": {
-    "id": "stanton", "name": "Stanton", "type": "star",
-    "desc": "Stanton 星系的恆星，一顆 K 型主序星。整個星系由四大企業各自管理一顆行星，是新手最常活動的星系。"
+    "id": "stanton",
+    "name": "Stanton",
+    "type": "star",
+    "desc": "Stanton 星系的恆星，一顆 K 型主序星。整個星系由四大企業各自管理一顆行星，是新手最常活動的星系。",
+    "color": "#ffcc66",
+    "label": "Stanton",
+    "zh": "斯坦頓"
   },
   "bodies": [
     {
-      "id": "hurston", "name": "Hurston", "designation": "Stanton I", "type": "planet",
-      "orbit_gm": 12.85, "angle": 0, "radius_km": 1000, "color": "#c9a46b",
+      "id": "hurston",
+      "name": "Hurston",
+      "designation": "Stanton I",
+      "type": "planet",
+      "orbit_gm": 12.85,
+      "angle": 0,
+      "radius_km": 1000,
+      "color": "#c9a46b",
       "corp": "Hurston Dynamics",
       "desc": "工業與採礦星球，空氣污染嚴重。主城 Lorville 是新手常見的出生點，賞金任務與武器商店很多。",
       "moons": [
-        { "id": "arial", "name": "Arial", "designation": "Stanton 1a", "radius_km": 345, "color": "#d08a52", "desc": "高溫岩石衛星，表面炎熱，有採礦點與地面任務。" },
-        { "id": "aberdeen", "name": "Aberdeen", "designation": "Stanton 1b", "radius_km": 274, "color": "#b8a26a", "desc": "大氣有毒、溫度極高的衛星，常見採礦與搶救任務。" },
-        { "id": "magda", "name": "Magda", "designation": "Stanton 1c", "radius_km": 341, "color": "#8c8f99", "desc": "岩石衛星，有 Hurston 的採礦設施與地面任務點。" },
-        { "id": "ita", "name": "Ita", "designation": "Stanton 1d", "radius_km": 325, "color": "#7c8a6e", "desc": "多岩地形的衛星，適合手持採礦與 ROC 採礦。" }
+        {
+          "id": "arial",
+          "name": "Arial",
+          "designation": "Stanton 1a",
+          "radius_km": 345,
+          "color": "#d08a52",
+          "desc": "高溫岩石衛星，表面炎熱，有採礦點與地面任務。",
+          "mine": [
+            "Arial"
+          ],
+          "zh": "艾瑞爾"
+        },
+        {
+          "id": "aberdeen",
+          "name": "Aberdeen",
+          "designation": "Stanton 1b",
+          "radius_km": 274,
+          "color": "#b8a26a",
+          "desc": "大氣有毒、溫度極高的衛星，常見採礦與搶救任務。",
+          "mine": [
+            "Aberdeen"
+          ],
+          "zh": "阿伯丁"
+        },
+        {
+          "id": "magda",
+          "name": "Magda",
+          "designation": "Stanton 1c",
+          "radius_km": 341,
+          "color": "#8c8f99",
+          "desc": "岩石衛星，有 Hurston 的採礦設施與地面任務點。",
+          "mine": [
+            "Magda"
+          ],
+          "zh": "瑪格達"
+        },
+        {
+          "id": "ita",
+          "name": "Ita",
+          "designation": "Stanton 1d",
+          "radius_km": 325,
+          "color": "#7c8a6e",
+          "desc": "多岩地形的衛星，適合手持採礦與 ROC 採礦。",
+          "mine": [
+            "Ita"
+          ],
+          "zh": "伊塔"
+        }
       ],
       "locations": [
-        { "id": "lorville", "name": "Lorville", "type": "city", "desc": "Hurston 的主城，新手出生點之一。從市區搭電車到 Teasa 太空港取船。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
-        { "id": "everus-harbor", "name": "Everus Harbor", "type": "station", "desc": "Hurston 的軌道太空站，離開 Lorville 後最近的補給點。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] }
+        {
+          "id": "lorville",
+          "name": "Lorville",
+          "type": "city",
+          "desc": "Hurston 的主城，新手出生點之一。從市區搭電車到 Teasa 太空港取船。",
+          "services": [
+            "landing",
+            "hangar",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "洛維爾"
+        },
+        {
+          "id": "everus-harbor",
+          "name": "Everus Harbor",
+          "type": "station",
+          "desc": "Hurston 的軌道太空站，離開 Lorville 後最近的補給點。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "埃弗魯斯港"
+        }
       ],
       "lagrange": [
-        { "id": "hur-l1", "point": "L1", "name": "HUR-L1 Green Glade Station" },
-        { "id": "hur-l2", "point": "L2", "name": "HUR-L2 Faithful Dream Station" },
-        { "id": "hur-l3", "point": "L3", "name": "HUR-L3 Thundering Express Station" },
-        { "id": "hur-l4", "point": "L4", "name": "HUR-L4 Melodic Fields Station" },
-        { "id": "hur-l5", "point": "L5", "name": "HUR-L5 High Course Station" }
-      ]
+        {
+          "id": "hur-l1",
+          "point": "L1",
+          "name": "HUR-L1 Green Glade Station",
+          "mine": [
+            "Lagrange A"
+          ],
+          "zh": "綠林站"
+        },
+        {
+          "id": "hur-l2",
+          "point": "L2",
+          "name": "HUR-L2 Faithful Dream Station",
+          "mine": [
+            "Lagrange F"
+          ],
+          "zh": "忠誠之夢站"
+        },
+        {
+          "id": "hur-l3",
+          "point": "L3",
+          "name": "HUR-L3 Thundering Express Station",
+          "mine": [
+            "Lagrange E"
+          ],
+          "zh": "雷鳴快車站"
+        },
+        {
+          "id": "hur-l4",
+          "point": "L4",
+          "name": "HUR-L4 Melodic Fields Station",
+          "mine": [
+            "Lagrange A"
+          ],
+          "zh": "旋律原野站"
+        },
+        {
+          "id": "hur-l5",
+          "point": "L5",
+          "name": "HUR-L5 High Course Station",
+          "mine": [
+            "Lagrange C"
+          ],
+          "zh": "高航道站"
+        }
+      ],
+      "mine": [
+        "Hurston"
+      ],
+      "zh": "赫斯頓"
     },
     {
-      "id": "crusader", "name": "Crusader", "designation": "Stanton II", "type": "gas-giant",
-      "orbit_gm": 19.15, "angle": 182, "radius_km": 7450, "color": "#e3b78f",
+      "id": "crusader",
+      "name": "Crusader",
+      "designation": "Stanton II",
+      "type": "gas-giant",
+      "orbit_gm": 19.15,
+      "angle": 182,
+      "radius_km": 7450,
+      "color": "#e3b78f",
       "corp": "Crusader Industries",
       "desc": "Stanton 唯一的氣態巨行星，無法降落在表面。浮空城市 Orison 懸浮在雲層上，是熱門的出生點與購船地點。",
       "moons": [
-        { "id": "cellin", "name": "Cellin", "designation": "Stanton 2a", "radius_km": 260, "color": "#9a8f7a", "desc": "火山地形衛星，新手常來跑包裹與搶救任務。" },
-        { "id": "daymar", "name": "Daymar", "designation": "Stanton 2b", "radius_km": 295, "color": "#c79a64", "desc": "沙漠衛星，地面任務、手持採礦與越野車玩法很多。" },
-        { "id": "yela", "name": "Yela", "designation": "Stanton 2c", "radius_km": 313, "color": "#cfe3ef", "desc": "冰岩衛星，周圍有小行星環，非法太空站 GrimHEX 就在附近。" }
+        {
+          "id": "cellin",
+          "name": "Cellin",
+          "designation": "Stanton 2a",
+          "radius_km": 260,
+          "color": "#9a8f7a",
+          "desc": "火山地形衛星，新手常來跑包裹與搶救任務。",
+          "mine": [
+            "Cellin"
+          ],
+          "zh": "塞林"
+        },
+        {
+          "id": "daymar",
+          "name": "Daymar",
+          "designation": "Stanton 2b",
+          "radius_km": 295,
+          "color": "#c79a64",
+          "desc": "沙漠衛星，地面任務、手持採礦與越野車玩法很多。",
+          "mine": [
+            "Daymar"
+          ],
+          "zh": "戴瑪"
+        },
+        {
+          "id": "yela",
+          "name": "Yela",
+          "designation": "Stanton 2c",
+          "radius_km": 313,
+          "color": "#cfe3ef",
+          "desc": "冰岩衛星，周圍有小行星環，非法太空站 GrimHEX 就在附近。",
+          "mine": [
+            "Yela",
+            "Yela Asteroid Belt"
+          ],
+          "zh": "耶拉"
+        }
       ],
       "locations": [
-        { "id": "orison", "name": "Orison", "type": "city", "desc": "Crusader 的浮空城市，新手出生點之一，風景很漂亮。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
-        { "id": "seraphim", "name": "Seraphim Station", "type": "station", "desc": "Crusader 的軌道太空站，取代了舊的 Port Olisar。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] },
-        { "id": "grimhex", "name": "GrimHEX", "type": "outlaw-station", "parent": "yela", "desc": "位於 Yela 附近小行星裡的非法太空站，有犯罪紀錄（CrimeStat）的玩家也能進出。", "services": ["landing","refuel","repair","rearm","shops","medical"] }
+        {
+          "id": "orison",
+          "name": "Orison",
+          "type": "city",
+          "desc": "Crusader 的浮空城市，新手出生點之一，風景很漂亮。",
+          "services": [
+            "landing",
+            "hangar",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "奧里森"
+        },
+        {
+          "id": "seraphim",
+          "name": "Seraphim Station",
+          "type": "station",
+          "desc": "Crusader 的軌道太空站，取代了舊的 Port Olisar。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "熾天使站"
+        },
+        {
+          "id": "grimhex",
+          "name": "GrimHEX",
+          "type": "outlaw-station",
+          "parent": "yela",
+          "desc": "位於 Yela 附近小行星裡的非法太空站，有犯罪紀錄（CrimeStat）的玩家也能進出。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ],
+          "zh": "格林海克斯"
+        }
       ],
       "lagrange": [
-        { "id": "cru-l1", "point": "L1", "name": "CRU-L1 Ambitious Dream Station" },
-        { "id": "cru-l4", "point": "L4", "name": "CRU-L4 Shallow Fields Station" },
-        { "id": "cru-l5", "point": "L5", "name": "CRU-L5 Beautiful Glen Station" }
-      ]
+        {
+          "id": "cru-l1",
+          "point": "L1",
+          "name": "CRU-L1 Ambitious Dream Station",
+          "mine": [
+            "Lagrange E"
+          ],
+          "zh": "雄心之夢站"
+        },
+        {
+          "id": "cru-l4",
+          "point": "L4",
+          "name": "CRU-L4 Shallow Fields Station",
+          "mine": [
+            "Lagrange B"
+          ],
+          "zh": "淺原站"
+        },
+        {
+          "id": "cru-l5",
+          "point": "L5",
+          "name": "CRU-L5 Beautiful Glen Station",
+          "mine": [
+            "Lagrange D"
+          ],
+          "zh": "美麗幽谷站"
+        }
+      ],
+      "zh": "十字軍"
     },
     {
-      "id": "aaron-halo", "name": "Aaron Halo", "type": "belt",
-      "orbit_gm": 20.4, "color": "#8a8f9c",
-      "desc": "環繞恆星的小行星帶，位在 Crusader 與 ArcCorp 軌道之間。量子航行經過時可能被小行星擋下，是太空採礦的熱門區域。"
+      "id": "aaron-halo",
+      "name": "Aaron Halo",
+      "type": "belt",
+      "orbit_gm": 20.4,
+      "color": "#8a8f9c",
+      "desc": "環繞恆星的小行星帶，位在 Crusader 與 ArcCorp 軌道之間。量子航行經過時可能被小行星擋下，是太空採礦的熱門區域。",
+      "mine": [
+        "Aaron Halo"
+      ],
+      "zh": "亞倫光環小行星帶"
     },
     {
-      "id": "arccorp", "name": "ArcCorp", "designation": "Stanton III", "type": "planet",
-      "orbit_gm": 28.9, "angle": 312, "radius_km": 800, "color": "#d8734a",
+      "id": "arccorp",
+      "name": "ArcCorp",
+      "designation": "Stanton III",
+      "type": "planet",
+      "orbit_gm": 28.9,
+      "angle": 312,
+      "radius_km": 800,
+      "color": "#d8734a",
       "corp": "ArcCorp",
       "desc": "整顆星球幾乎被城市覆蓋的都市行星。主城 Area18 是購物與社交的中心，也是新手出生點之一。",
       "moons": [
-        { "id": "lyria", "name": "Lyria", "designation": "Stanton 3a", "radius_km": 223, "color": "#b9cad6", "desc": "冰冷的衛星，常見採礦點與 Shubin 採礦設施。" },
-        { "id": "wala", "name": "Wala", "designation": "Stanton 3b", "radius_km": 283, "color": "#a89e8f", "desc": "岩石衛星，有 ArcCorp 的採礦區與物流設施。" }
+        {
+          "id": "lyria",
+          "name": "Lyria",
+          "designation": "Stanton 3a",
+          "radius_km": 223,
+          "color": "#b9cad6",
+          "desc": "冰冷的衛星，常見採礦點與 Shubin 採礦設施。",
+          "mine": [
+            "Lyria"
+          ],
+          "zh": "莉莉亞"
+        },
+        {
+          "id": "wala",
+          "name": "Wala",
+          "designation": "Stanton 3b",
+          "radius_km": 283,
+          "color": "#a89e8f",
+          "desc": "岩石衛星，有 ArcCorp 的採礦區與物流設施。",
+          "mine": [
+            "Wala"
+          ],
+          "zh": "瓦拉"
+        }
       ],
       "locations": [
-        { "id": "area18", "name": "Area18", "type": "city", "desc": "ArcCorp 的主城，新手出生點之一，商店最多。從 Riker 太空港出發。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
-        { "id": "baijini", "name": "Baijini Point", "type": "station", "desc": "ArcCorp 的軌道太空站。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] }
+        {
+          "id": "area18",
+          "name": "Area18",
+          "type": "city",
+          "desc": "ArcCorp 的主城，新手出生點之一，商店最多。從 Riker 太空港出發。",
+          "services": [
+            "landing",
+            "hangar",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "第十八區"
+        },
+        {
+          "id": "baijini",
+          "name": "Baijini Point",
+          "type": "station",
+          "desc": "ArcCorp 的軌道太空站。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "白吉尼點"
+        }
       ],
       "lagrange": [
-        { "id": "arc-l1", "point": "L1", "name": "ARC-L1 Wide Forest Station" },
-        { "id": "arc-l2", "point": "L2", "name": "ARC-L2 Lively Pathway Station" },
-        { "id": "arc-l3", "point": "L3", "name": "ARC-L3 Modern Express Station" },
-        { "id": "arc-l4", "point": "L4", "name": "ARC-L4 Faint Glen Station" },
-        { "id": "arc-l5", "point": "L5", "name": "ARC-L5 Yellow Core Station" }
-      ]
+        {
+          "id": "arc-l1",
+          "point": "L1",
+          "name": "ARC-L1 Wide Forest Station",
+          "mine": [
+            "Lagrange F"
+          ],
+          "zh": "廣林站"
+        },
+        {
+          "id": "arc-l2",
+          "point": "L2",
+          "name": "ARC-L2 Lively Pathway Station",
+          "mine": [
+            "Lagrange F"
+          ],
+          "zh": "活力小徑站"
+        },
+        {
+          "id": "arc-l3",
+          "point": "L3",
+          "name": "ARC-L3 Modern Express Station",
+          "mine": [
+            "Lagrange D"
+          ],
+          "zh": "現代快車站"
+        },
+        {
+          "id": "arc-l4",
+          "point": "L4",
+          "name": "ARC-L4 Faint Glen Station",
+          "mine": [
+            "Lagrange F"
+          ],
+          "zh": "微光幽谷站"
+        },
+        {
+          "id": "arc-l5",
+          "point": "L5",
+          "name": "ARC-L5 Yellow Core Station",
+          "mine": [
+            "Lagrange B"
+          ],
+          "zh": "黃核站"
+        }
+      ],
+      "zh": "弧光"
     },
     {
-      "id": "microtech", "name": "microTech", "designation": "Stanton IV", "type": "planet",
-      "orbit_gm": 43.4, "angle": 62, "radius_km": 1000, "color": "#dfeaf2",
+      "id": "microtech",
+      "name": "microTech",
+      "designation": "Stanton IV",
+      "type": "planet",
+      "orbit_gm": 43.4,
+      "angle": 62,
+      "radius_km": 1000,
+      "color": "#dfeaf2",
       "corp": "microTech",
       "desc": "被冰雪覆蓋的寒冷星球，microTech 公司總部所在。主城 New Babbage 是高科技城市，也是新手出生點之一。",
       "moons": [
-        { "id": "calliope", "name": "Calliope", "designation": "Stanton 4a", "radius_km": 240, "color": "#b6c2cc", "desc": "冰冷的岩石衛星，有採礦點與地面任務。" },
-        { "id": "clio", "name": "Clio", "designation": "Stanton 4b", "radius_km": 337, "color": "#d6e6ee", "desc": "冰雪衛星，有研究設施與地面任務。" },
-        { "id": "euterpe", "name": "Euterpe", "designation": "Stanton 4c", "radius_km": 213, "color": "#c5d3dc", "desc": "寒冷的衛星，有採礦點與地面任務。" }
+        {
+          "id": "calliope",
+          "name": "Calliope",
+          "designation": "Stanton 4a",
+          "radius_km": 240,
+          "color": "#b6c2cc",
+          "desc": "冰冷的岩石衛星，有採礦點與地面任務。",
+          "mine": [
+            "Calliope"
+          ],
+          "zh": "卡利俄佩"
+        },
+        {
+          "id": "clio",
+          "name": "Clio",
+          "designation": "Stanton 4b",
+          "radius_km": 337,
+          "color": "#d6e6ee",
+          "desc": "冰雪衛星，有研究設施與地面任務。",
+          "mine": [
+            "Clio"
+          ],
+          "zh": "克利俄"
+        },
+        {
+          "id": "euterpe",
+          "name": "Euterpe",
+          "designation": "Stanton 4c",
+          "radius_km": 213,
+          "color": "#c5d3dc",
+          "desc": "寒冷的衛星，有採礦點與地面任務。",
+          "mine": [
+            "Euterpe"
+          ],
+          "zh": "歐忒耳佩"
+        }
       ],
       "locations": [
-        { "id": "new-babbage", "name": "New Babbage", "type": "city", "desc": "microTech 的主城，新手出生點之一。從 Aspire Grand 太空港出發。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
-        { "id": "port-tressler", "name": "Port Tressler", "type": "station", "desc": "microTech 的軌道太空站。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] }
+        {
+          "id": "new-babbage",
+          "name": "New Babbage",
+          "type": "city",
+          "desc": "microTech 的主城，新手出生點之一。從 Aspire Grand 太空港出發。",
+          "services": [
+            "landing",
+            "hangar",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "新巴貝奇"
+        },
+        {
+          "id": "port-tressler",
+          "name": "Port Tressler",
+          "type": "station",
+          "desc": "microTech 的軌道太空站。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ],
+          "zh": "崔斯勒港"
+        }
       ],
       "lagrange": [
-        { "id": "mic-l1", "point": "L1", "name": "MIC-L1 Shallow Frontier Station" },
-        { "id": "mic-l2", "point": "L2", "name": "MIC-L2 Long Forest Station" },
-        { "id": "mic-l3", "point": "L3", "name": "MIC-L3 Endless Odyssey Station" },
-        { "id": "mic-l4", "point": "L4", "name": "MIC-L4 Red Crossroads Station" },
-        { "id": "mic-l5", "point": "L5", "name": "MIC-L5 Modern Icarus Station" }
-      ]
+        {
+          "id": "mic-l1",
+          "point": "L1",
+          "name": "MIC-L1 Shallow Frontier Station",
+          "mine": [
+            "Lagrange C"
+          ],
+          "zh": "淺疆站"
+        },
+        {
+          "id": "mic-l2",
+          "point": "L2",
+          "name": "MIC-L2 Long Forest Station",
+          "mine": [
+            "Lagrange C"
+          ],
+          "zh": "長林站"
+        },
+        {
+          "id": "mic-l3",
+          "point": "L3",
+          "name": "MIC-L3 Endless Odyssey Station",
+          "mine": [
+            "Lagrange B"
+          ],
+          "zh": "無盡奧德賽站"
+        },
+        {
+          "id": "mic-l4",
+          "point": "L4",
+          "name": "MIC-L4 Red Crossroads Station",
+          "mine": [
+            "Lagrange D"
+          ],
+          "zh": "紅色十字路口站"
+        },
+        {
+          "id": "mic-l5",
+          "point": "L5",
+          "name": "MIC-L5 Modern Icarus Station",
+          "mine": [
+            "Lagrange C"
+          ],
+          "zh": "現代伊卡洛斯站"
+        }
+      ],
+      "mine": [
+        "microTech"
+      ],
+      "zh": "微科"
     }
   ],
   "gateways": [
-    { "id": "pyro-gateway", "name": "Pyro Gateway", "to": "Pyro", "orbit_gm": 32, "angle": 280, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Pyro 星系。Pyro 是無法律保護的危險星系。", "link": "pyro-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] },
-    { "id": "nyx-gateway", "name": "Nyx Gateway", "to": "Nyx", "orbit_gm": 72, "angle": 146, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Nyx 星系。", "link": "nyx-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] },
-    { "id": "terra-gateway", "name": "Terra Gateway", "to": "Terra", "orbit_gm": 51, "angle": 352, "desc": "Stanton 這一側的星門太空站，位在 microTech 軌道外側，從這裡穿過星門前往 Terra 星系。", "services": ["landing","refuel","repair","rearm","shops","medical"] }
+    {
+      "id": "pyro-gateway",
+      "name": "Pyro Gateway",
+      "to": "Pyro",
+      "orbit_gm": 32,
+      "angle": 280,
+      "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Pyro 星系。Pyro 是無法律保護的危險星系。",
+      "link": "pyro-intro.html",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "map": "pyro",
+      "zh": "派羅星門"
+    },
+    {
+      "id": "nyx-gateway",
+      "name": "Nyx Gateway",
+      "to": "Nyx",
+      "orbit_gm": 72,
+      "angle": 146,
+      "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Nyx 星系。",
+      "link": "nyx-intro.html",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "map": "nyx",
+      "zh": "尼克斯星門"
+    },
+    {
+      "id": "terra-gateway",
+      "name": "Terra Gateway",
+      "to": "Terra",
+      "orbit_gm": 51,
+      "angle": 352,
+      "desc": "Stanton 這一側的星門太空站，位在 microTech 軌道外側，從這裡穿過星門前往 Terra 星系。",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ],
+      "zh": "泰拉星門"
+    }
   ],
   "lagrange_info": "L 點休息站（Rest Stop）：位在行星與恆星的拉格朗日點上，提供加油、維修、補彈、商店與醫療。量子航行長途移動時常在這裡中繼補給。",
-  "lagrange_services": ["landing","refuel","repair","rearm","shops","medical"]
+  "lagrange_services": [
+    "landing",
+    "refuel",
+    "repair",
+    "rearm",
+    "shops",
+    "medical"
+  ]
 }
