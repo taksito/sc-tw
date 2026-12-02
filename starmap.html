@@ -86,8 +86,8 @@
         .sm-label.lagrange { font-size: 11px; color: #cbd5e1; }
         .sm-label.gateway { font-weight: 700; }
         .sm-label.city, .sm-label.station, .sm-label.outlaw-station, .sm-label.gateway, .sm-label.lagrange { margin-top: -14px; }
-        .sm-icon { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
-        .sm-icon.lg { width: 26px; height: 26px; vertical-align: -8px; margin-right: 8px; }
+        .sm-icon { width: 22px; height: 22px; object-fit: contain; vertical-align: -6px; margin-right: 6px; }
+        .sm-icon.lg { width: 32px; height: 32px; vertical-align: -10px; margin-right: 6px; }
 
         .sm-toolbar {
             position: absolute;
@@ -211,7 +211,7 @@
         <section class="content-section glass-panel" style="margin-top:24px;">
             <h2 class="text-gradient">怎麼看這張圖</h2>
             <ul class="location-list">
-                <li><img data-icon="city" class="sm-icon lg" alt="">主城（Lorville、Area18、New Babbage、Orison），新手出生點。</li>
+                <li><img data-icon="lorville" class="sm-icon lg" alt=""><img data-icon="area18" class="sm-icon lg" alt=""><img data-icon="city" class="sm-icon lg" alt="">主城（Lorville、Area18、New Babbage、Orison），新手出生點。</li>
                 <li><img data-icon="station" class="sm-icon lg" alt="">行星軌道太空站（Everus Harbor、Seraphim、Baijini Point、Port Tressler）。</li>
                 <li><img data-icon="outlaw-station" class="sm-icon lg" alt="">非法太空站 GrimHEX。</li>
                 <li><img data-icon="lagrange" class="sm-icon lg" alt="">L 點休息站（Rest Stop），長途量子航行的中繼補給點。L3、L4、L5 和行星在同一圈軌道上（L4 在行星前方 60°、L5 在後方 60°、L3 在恆星另一側），L1 在行星內側、L2 在外側。</li>
@@ -405,21 +405,33 @@
         return c;
     }
 
+    // 圖片圖示（站長提供）：太空站（含 L 點）、Area18、Lorville；其他地點用上面的線條圖示
+    const IMAGE_ICONS = {
+        station: 'images/starmap/station.webp',
+        lagrange: 'images/starmap/station.webp',
+        area18: 'images/starmap/area18.webp',
+        lorville: 'images/starmap/lorville.webp'
+    };
+    const iconKey = o => (o.data && o.data.icon) || o.type;
     const iconCache = {};
-    function iconTexture(type) {
-        if (!iconCache[type]) {
-            const tex = new THREE.CanvasTexture(drawIcon(type));
+    const texLoader = new THREE.TextureLoader();
+    function iconTexture(key) {
+        if (!iconCache[key]) {
+            const tex = IMAGE_ICONS[key] ? texLoader.load(IMAGE_ICONS[key]) : new THREE.CanvasTexture(drawIcon(key));
             tex.colorSpace = THREE.SRGBColorSpace;
-            iconCache[type] = tex;
+            iconCache[key] = tex;
         }
-        return iconCache[type];
+        return iconCache[key];
     }
-    const ICON_SIZE = { city: 0.05, station: 0.045, 'outlaw-station': 0.045, lagrange: 0.034, gateway: 0.055 };
-    function markerMesh(type) {
+    const ICON_SIZE = {
+        city: 0.05, station: 0.06, 'outlaw-station': 0.045, lagrange: 0.045, gateway: 0.055,
+        area18: 0.07, lorville: 0.07
+    };
+    function markerMesh(type, key = type) {
         const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: iconTexture(type), sizeAttenuation: false, depthTest: false, transparent: true
+            map: iconTexture(key), sizeAttenuation: false, depthTest: false, transparent: true
         }));
-        const k = ICON_SIZE[type] || 0.04;
+        const k = ICON_SIZE[key] || ICON_SIZE[type] || 0.04;
         sprite.scale.set(k, k, 1);
         sprite.renderOrder = 10;
         return sprite;
@@ -526,7 +538,7 @@
             } else {
                 lPos = pPos.clone().add(polar(r + 0.7, 200, 0.2));
             }
-            const mk = markerMesh(loc.type);
+            const mk = markerMesh(loc.type, loc.icon || loc.type);
             mk.position.copy(lPos);
             scene.add(mk);
             const parentName = loc.parent ? byId[loc.parent].name : null;
@@ -564,7 +576,7 @@
 
     // ---------- 清單 ----------
     const iconURLs = {};
-    const iconURL = type => iconURLs[type] || (iconURLs[type] = drawIcon(type).toDataURL());
+    const iconURL = key => IMAGE_ICONS[key] || iconURLs[key] || (iconURLs[key] = drawIcon(key).toDataURL());
     document.querySelectorAll('[data-icon]').forEach(img => { img.src = iconURL(img.dataset.icon); });
     function listButton(o, level) {
         const btn = document.createElement('button');
@@ -572,7 +584,7 @@
         btn.className = 'sm-item' + (level ? ' lvl2' : '');
         if (ICON_SIZE[o.type]) {
             const img = document.createElement('img');
-            img.src = iconURL(o.type);
+            img.src = iconURL(iconKey(o));
             img.alt = '';
             img.className = 'sm-icon';
             btn.appendChild(img);
