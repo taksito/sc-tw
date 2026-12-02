@@ -438,7 +438,7 @@
         }
         return iconCache[type];
     }
-    const ICON_SIZE = { city: 0.05, station: 0.055, 'outlaw-station': 0.045, lagrange: 0.04, gateway: 0.055 };
+    const ICON_SIZE = { city: 0.04, station: 0.044, 'outlaw-station': 0.036, lagrange: 0.032, gateway: 0.044 };
     function markerMesh(type) {
         const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
             map: iconTexture(type), sizeAttenuation: false, depthTest: false, transparent: true
