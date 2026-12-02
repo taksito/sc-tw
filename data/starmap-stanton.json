@@ -2,7 +2,7 @@
   "_meta": {
     "system": "Stanton",
     "game_version": "4.x",
-    "note": "示意圖：軌道距離為近似值（單位 Gm，百萬公里），角度與大小為方便閱讀而調整，不是遊戲內真實座標。",
+    "note": "行星、L 點與星門的方位對照遊戲內星圖（F2）；軌道距離為近似值（單位 Gm，百萬公里）。行星、衛星大小與衛星位置為方便閱讀而放大調整。",
     "sources": [
       { "name": "Star Citizen Wiki（starcitizen.tools）", "url": "https://starcitizen.tools/Stanton_system", "license": "CC BY-SA 4.0" },
       { "name": "UEX Corp API", "url": "https://uexcorp.space/api", "license": "UEX API 使用條款" }
@@ -15,7 +15,7 @@
   "bodies": [
     {
       "id": "hurston", "name": "Hurston", "designation": "Stanton I", "type": "planet",
-      "orbit_gm": 12.85, "angle": 20, "radius_km": 1000, "color": "#c9a46b",
+      "orbit_gm": 12.85, "angle": 0, "radius_km": 1000, "color": "#c9a46b",
       "corp": "Hurston Dynamics",
       "desc": "工業與採礦星球，空氣污染嚴重。主城 Lorville 是新手常見的出生點，賞金任務與武器商店很多。",
       "moons": [
@@ -38,7 +38,7 @@
     },
     {
       "id": "crusader", "name": "Crusader", "designation": "Stanton II", "type": "gas-giant",
-      "orbit_gm": 19.15, "angle": 140, "radius_km": 7450, "color": "#e3b78f",
+      "orbit_gm": 19.15, "angle": 182, "radius_km": 7450, "color": "#e3b78f",
       "corp": "Crusader Industries",
       "desc": "Stanton 唯一的氣態巨行星，無法降落在表面。浮空城市 Orison 懸浮在雲層上，是熱門的出生點與購船地點。",
       "moons": [
@@ -64,7 +64,7 @@
     },
     {
       "id": "arccorp", "name": "ArcCorp", "designation": "Stanton III", "type": "planet",
-      "orbit_gm": 28.9, "angle": 255, "radius_km": 800, "color": "#d8734a",
+      "orbit_gm": 28.9, "angle": 312, "radius_km": 800, "color": "#d8734a",
       "corp": "ArcCorp",
       "desc": "整顆星球幾乎被城市覆蓋的都市行星。主城 Area18 是購物與社交的中心，也是新手出生點之一。",
       "moons": [
@@ -85,7 +85,7 @@
     },
     {
       "id": "microtech", "name": "microTech", "designation": "Stanton IV", "type": "planet",
-      "orbit_gm": 43.4, "angle": 330, "radius_km": 1000, "color": "#dfeaf2",
+      "orbit_gm": 43.4, "angle": 62, "radius_km": 1000, "color": "#dfeaf2",
       "corp": "microTech",
       "desc": "被冰雪覆蓋的寒冷星球，microTech 公司總部所在。主城 New Babbage 是高科技城市，也是新手出生點之一。",
       "moons": [
@@ -107,8 +107,9 @@
     }
   ],
   "gateways": [
-    { "id": "pyro-gateway", "name": "Pyro Gateway", "to": "Pyro", "orbit_gm": 50, "angle": 200, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Pyro 星系。Pyro 是無法律保護的危險星系。", "link": "pyro-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] },
-    { "id": "nyx-gateway", "name": "Nyx Gateway", "to": "Nyx", "orbit_gm": 52, "angle": 60, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Nyx 星系。", "link": "nyx-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] }
+    { "id": "pyro-gateway", "name": "Pyro Gateway", "to": "Pyro", "orbit_gm": 32, "angle": 280, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Pyro 星系。Pyro 是無法律保護的危險星系。", "link": "pyro-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] },
+    { "id": "nyx-gateway", "name": "Nyx Gateway", "to": "Nyx", "orbit_gm": 72, "angle": 146, "desc": "Stanton 這一側的星門太空站，從這裡穿過星門前往 Nyx 星系。", "link": "nyx-intro.html", "services": ["landing","refuel","repair","rearm","shops","medical"] },
+    { "id": "terra-gateway", "name": "Terra Gateway", "to": "Terra", "orbit_gm": 51, "angle": 352, "desc": "Stanton 這一側的星門太空站，位在 microTech 軌道外側，從這裡穿過星門前往 Terra 星系。", "services": ["landing","refuel","repair","rearm","shops","medical"] }
   ],
   "lagrange_info": "L 點休息站（Rest Stop）：位在行星與恆星的拉格朗日點上，提供加油、維修、補彈、商店與醫療。量子航行長途移動時常在這裡中繼補給。",
   "lagrange_services": ["landing","refuel","repair","rearm","shops","medical"]

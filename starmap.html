@@ -185,7 +185,7 @@
         <section class="hero glass-panel">
             <h1><span class="text-gradient">3D 星系圖</span>：Stanton</h1>
             <p>拖曳旋轉、滾輪縮放，點選行星、衛星或太空站，就能看到它在哪裡、屬於哪顆星球，以及有哪些服務。</p>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:8px;">⚠️ 這是<strong>示意圖</strong>：行星的軌道順序與上下層關係是正確的，但距離、角度與大小為了方便閱讀有調整，不是遊戲內真實座標。</p>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin-top:8px;">📍 行星、L 點休息站與星門的方位對照遊戲內星圖（F2），軌道距離為近似值。行星與衛星的大小、衛星的位置為了方便閱讀有放大調整。</p>
         </section>
 
         <div class="sm-layout">
@@ -213,8 +213,8 @@
             <ul class="location-list">
                 <li><strong style="color:#6ee7b7;">綠色</strong>：主城（Lorville、Area18、New Babbage、Orison），新手出生點。</li>
                 <li><strong style="color:#7dd3fc;">藍色</strong>：行星軌道太空站；<strong style="color:#fca5a5;">紅色</strong>：非法太空站 GrimHEX。</li>
-                <li><strong style="color:#a5b4fc;">紫色</strong>：L 點休息站（Rest Stop），長途量子航行的中繼補給點。</li>
-                <li><strong style="color:#fbbf24;">金色</strong>：星門太空站，從這裡前往 Pyro 或 Nyx 星系。</li>
+                <li><strong style="color:#a5b4fc;">紫色</strong>：L 點休息站（Rest Stop），長途量子航行的中繼補給點。L3、L4、L5 和行星在同一圈軌道上（L4 在行星前方 60°、L5 在後方 60°、L3 在恆星另一側），L1 在行星內側、L2 在外側。</li>
+                <li><strong style="color:#fbbf24;">金色</strong>：星門太空站，從這裡前往 Pyro、Nyx 或 Terra 星系。</li>
                 <li>在遊戲裡按 <strong>F2</strong> 打開星圖，搜尋同樣的英文名稱即可設為量子航行目的地。詳見 <a href="flight-quantum.html">④ 星圖與量子航行</a>。</li>
             </ul>
         </section>
@@ -272,7 +272,7 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 2000);
-    const HOME = { pos: new THREE.Vector3(0, 78, 88), target: new THREE.Vector3(0, 0, 0) };
+    const HOME = { pos: new THREE.Vector3(-8, 105, 118), target: new THREE.Vector3(0, 0, 0) };
     camera.position.copy(HOME.pos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
