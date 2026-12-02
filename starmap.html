@@ -355,26 +355,50 @@
             g.moveTo(-42, 26); g.lineTo(42, 26);
             g.stroke();
         } else if (type === 'station' || type === 'lagrange') {
-            // 太空站：圓環 + 中心艙 + 四根輻條 + 對接臂
-            backdrop(56);
-            circle(40);
-            circle(12, true);
+            // 太空站：直立主軸（上塔、下尖）＋ 斜放的斷開外環 ＋ 中央六角艙 ＋ 左右兩支對接臂
+            backdrop(58);
+            g.lineWidth = 5.5;
+            const tilt = -0.28;
+            const ring = (from, to) => { g.beginPath(); g.ellipse(0, 4, 52, 20, tilt, from, to); g.stroke(); };
+            // 外環後半（在主軸後面）
+            ring(Math.PI * 1.08, Math.PI * 1.42);
+            ring(Math.PI * 1.55, Math.PI * 1.95);
+            // 主軸：上方塔樓
             g.beginPath();
-            for (let i = 0; i < 4; i++) {
-                const a = i * Math.PI / 2 + Math.PI / 4;
-                g.moveTo(Math.cos(a) * 14, Math.sin(a) * 14);
-                g.lineTo(Math.cos(a) * 40, Math.sin(a) * 40);
-            }
-            g.moveTo(0, -40); g.lineTo(0, -54);
-            g.moveTo(0, 40); g.lineTo(0, 54);
+            g.moveTo(-8, -14); g.lineTo(-8, -44); g.lineTo(-2, -56); g.lineTo(8, -50); g.lineTo(8, -14);
             g.stroke();
-            if (type === 'lagrange') {
-                // L 點休息站：外加菱形框
-                g.beginPath();
-                g.moveTo(0, -60); g.lineTo(60, 0); g.lineTo(0, 60); g.lineTo(-60, 0); g.closePath();
-                g.lineWidth = 4;
-                g.stroke();
+            // 主軸：下方尖端
+            g.beginPath();
+            g.moveTo(-6, 18); g.lineTo(-6, 44); g.lineTo(0, 60); g.lineTo(6, 44); g.lineTo(6, 18);
+            g.stroke();
+            // 下方兩個引擎艙
+            g.beginPath();
+            g.moveTo(-18, 34); g.lineTo(-8, 34);
+            g.moveTo(8, 34); g.lineTo(18, 34);
+            g.stroke();
+            // 左右對接臂與末端平台
+            g.beginPath();
+            g.moveTo(-14, 4); g.lineTo(-30, 8);
+            g.moveTo(14, 4); g.lineTo(28, 0);
+            g.stroke();
+            g.beginPath();
+            g.rect(-42, 4, 12, 9);
+            g.rect(28, -6, 12, 9);
+            g.stroke();
+            // 中央六角艙（先填底色蓋住主軸，再描邊）
+            g.beginPath();
+            for (let i = 0; i < 6; i++) {
+                const a = i * Math.PI / 3;
+                const x = Math.cos(a) * 15, y = Math.sin(a) * 13 + 2;
+                i ? g.lineTo(x, y) : g.moveTo(x, y);
             }
+            g.closePath();
+            g.save(); g.shadowBlur = 0; g.fillStyle = '#050b14'; g.fill(); g.restore();
+            g.stroke();
+            g.save(); g.lineWidth = 4; g.beginPath(); g.moveTo(-7, 2); g.lineTo(7, 2); g.stroke(); g.restore();
+            // 外環前半（在主軸前面，留一個缺口）
+            ring(Math.PI * 0.02, Math.PI * 0.42);
+            ring(Math.PI * 0.55, Math.PI * 0.95);
         } else if (type === 'outlaw-station') {
             // 非法太空站：不規則岩石外框 + 中心艙 + 警示驚嘆號
             backdrop(56);
@@ -414,7 +438,7 @@
         }
         return iconCache[type];
     }
-    const ICON_SIZE = { city: 0.05, station: 0.045, 'outlaw-station': 0.045, lagrange: 0.034, gateway: 0.055 };
+    const ICON_SIZE = { city: 0.05, station: 0.055, 'outlaw-station': 0.045, lagrange: 0.04, gateway: 0.055 };
     function markerMesh(type) {
         const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
             map: iconTexture(type), sizeAttenuation: false, depthTest: false, transparent: true
