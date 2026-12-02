@@ -22,7 +22,8 @@
     "name": "Pyro",
     "type": "star",
     "color": "#ff8a4c",
-    "desc": "Pyro 星系的恆星，一顆正處於長期耀發期的 K 型「耀星」。Pyro 沒有政府、沒有 UEE 法律保護，各幫派（Rough & Ready、Citizens for Prosperity、XenoThreat、Headhunters）割據。隨時可能遭到玩家或 NPC 攻擊。"
+    "desc": "Pyro 星系的恆星，一顆正處於長期耀發期的 K 型「耀星」。Pyro 沒有政府、沒有 UEE 法律保護，各幫派（Rough & Ready、Citizens for Prosperity、XenoThreat、Headhunters）割據。隨時可能遭到玩家或 NPC 攻擊。",
+    "zh": "派羅"
   },
   "bodies": [
     {
@@ -48,9 +49,11 @@
           "name": "PYAM-FARSTAT-1-3",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Pyro I 的 L3 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "廢棄採礦站"
         }
-      ]
+      ],
+      "zh": "派羅 I"
     },
     {
       "id": "pyam-exhang",
@@ -59,7 +62,8 @@
       "orbit_gm": 3.5,
       "angle": 225,
       "color": "#8a8f9c",
-      "desc": "Pyrotechnic Amalgamated 的行政機庫（Executive Hangar）小行星基地，位在 Pyro 恆星西南方附近（本圖位置為估計值）。要用從 Checkmate、Orbituary、Ruin Station 取得的電路板／鑰匙卡開門，並且要等機庫計時燈號變綠才能進入。"
+      "desc": "Pyrotechnic Amalgamated 的行政機庫（Executive Hangar）小行星基地，位在 Pyro 恆星西南方附近（本圖位置為估計值）。要用從 Checkmate、Orbituary、Ruin Station 取得的電路板／鑰匙卡開門，並且要等機庫計時燈號變綠才能進入。",
+      "zh": "交換站"
     },
     {
       "id": "akiro",
@@ -71,7 +75,8 @@
       "desc": "Pyro I 的 L3 附近、被燒焦的小行星群（導航標記為 Pyro cluster alpha）。大部分不值錢，但偶爾有稀有礦物，飛船採礦熱門點。",
       "mine": [
         "Akiro Cluster"
-      ]
+      ],
+      "zh": "阿基羅星團"
     },
     {
       "id": "monox",
@@ -104,9 +109,11 @@
             "shops",
             "medical"
           ],
-          "alias": "PYAM-FARSTAT-2-4"
+          "alias": "PYAM-FARSTAT-2-4",
+          "zh": "將軍站"
         }
-      ]
+      ],
+      "zh": "莫諾克斯"
     },
     {
       "id": "bloom",
@@ -137,7 +144,8 @@
             "shops",
             "medical",
             "cargo"
-          ]
+          ],
+          "zh": "軌道墓園站"
         }
       ],
       "lagrange": [
@@ -154,7 +162,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "星光服務站"
         },
         {
           "id": "patch-city",
@@ -169,7 +178,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "補丁城"
         },
         {
           "id": "pyr3-l4",
@@ -177,7 +187,8 @@
           "name": "PYAM-SUPVISR-3-4",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Bloom 的 L4 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "主管基地"
         },
         {
           "id": "pyr3-l5",
@@ -185,9 +196,11 @@
           "name": "PYAM-FARSTAT-3-5",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Bloom 的 L5 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "廢棄採礦站"
         }
-      ]
+      ],
+      "zh": "布魯姆"
     },
     {
       "id": "pyro-4",
@@ -205,7 +218,8 @@
       ],
       "moons": [],
       "locations": [],
-      "lagrange": []
+      "lagrange": [],
+      "zh": "派羅 IV"
     },
     {
       "id": "pyro-5",
@@ -228,7 +242,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-a (Ignis)"
-          ]
+          ],
+          "zh": "伊格尼斯"
         },
         {
           "id": "vatra",
@@ -239,7 +254,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-b (Vatra)"
-          ]
+          ],
+          "zh": "瓦特拉"
         },
         {
           "id": "adir",
@@ -250,7 +266,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-c (Adir)"
-          ]
+          ],
+          "zh": "阿迪爾"
         },
         {
           "id": "fairo",
@@ -261,7 +278,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-d (Fairo)"
-          ]
+          ],
+          "zh": "費羅"
         },
         {
           "id": "fuego",
@@ -272,7 +290,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-e (Fuego)"
-          ]
+          ],
+          "zh": "弗埃戈"
         },
         {
           "id": "vuur",
@@ -283,7 +302,8 @@
           "desc": "Pyro V 的衛星。",
           "mine": [
             "Pyro V-f (Vuur)"
-          ]
+          ],
+          "zh": "沃爾"
         }
       ],
       "locations": [],
@@ -294,7 +314,8 @@
           "name": "PYAM-FARSTAT-5-1",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Pyro V 的 L1 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "廢棄採礦站"
         },
         {
           "id": "gaslight",
@@ -309,7 +330,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "煤氣燈站"
         },
         {
           "id": "pyr5-l3",
@@ -317,7 +339,8 @@
           "name": "PYAM-FARSTAT-5-3",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Pyro V 的 L3 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "廢棄採礦站"
         },
         {
           "id": "rods-fuel",
@@ -333,7 +356,8 @@
             "shops",
             "medical"
           ],
-          "alias": "PYAM-FARSTAT-5-4"
+          "alias": "PYAM-FARSTAT-5-4",
+          "zh": "羅德燃料補給站"
         },
         {
           "id": "rats-nest",
@@ -348,9 +372,11 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "鼠窩站"
         }
-      ]
+      ],
+      "zh": "派羅 V"
     },
     {
       "id": "terminus",
@@ -382,7 +408,8 @@
             "medical",
             "hangar",
             "cargo"
-          ]
+          ],
+          "zh": "廢墟站"
         }
       ],
       "lagrange": [
@@ -392,7 +419,8 @@
           "name": "PYAM-FARSTAT-6-2",
           "operator": "廢棄（Pyrotechnic Amalgamated）",
           "desc": "Terminus 的 L2 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
-          "services": []
+          "services": [],
+          "zh": "廢棄採礦站"
         },
         {
           "id": "endgame",
@@ -407,7 +435,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "終局站"
         },
         {
           "id": "dudley",
@@ -422,7 +451,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "達德利父女站"
         },
         {
           "id": "megumi",
@@ -437,9 +467,11 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "zh": "惠加油站"
         }
-      ]
+      ],
+      "zh": "終點"
     }
   ],
   "gateways": [
@@ -458,7 +490,8 @@
         "rearm",
         "shops",
         "medical"
-      ]
+      ],
+      "zh": "斯坦頓星門"
     },
     {
       "id": "nyx-gateway-pyro",
@@ -476,7 +509,8 @@
         "shops",
         "medical"
       ],
-      "map": "nyx"
+      "map": "nyx",
+      "zh": "尼克斯星門"
     }
   ],
   "lagrange_info": "",

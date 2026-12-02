@@ -22,7 +22,8 @@
     "name": "Nyx",
     "type": "star",
     "color": "#fff4e0",
-    "desc": "Nyx 星系的恆星，一顆 F 型主序矮星。Nyx 位在暗星雲邊緣，UEE 沒有宣稱主權，由 People's Alliance（人民聯盟）管理，近年 Vanduul 襲擊越來越多。"
+    "desc": "Nyx 星系的恆星，一顆 F 型主序矮星。Nyx 位在暗星雲邊緣，UEE 沒有宣稱主權，由 People's Alliance（人民聯盟）管理，近年 Vanduul 襲擊越來越多。",
+    "zh": "尼克斯"
   },
   "bodies": [
     {
@@ -38,7 +39,8 @@
       "desc": "被 Gold Horizon 挖空的無核星球，2954 年成為 Genesis Terraforming 的地球化候選。",
       "moons": [],
       "locations": [],
-      "lagrange": []
+      "lagrange": [],
+      "zh": "尼克斯 I"
     },
     {
       "id": "nyx-2",
@@ -53,7 +55,8 @@
       "desc": "高壓、酸性、富含二氧化碳雲層的大氣，不值得地球化。",
       "moons": [],
       "locations": [],
-      "lagrange": []
+      "lagrange": [],
+      "zh": "尼克斯 II"
     },
     {
       "id": "nyx-3",
@@ -68,7 +71,8 @@
       "desc": "冰巨星，沒有可呼吸的大氣，也沒有值錢的資源。",
       "moons": [],
       "locations": [],
-      "lagrange": []
+      "lagrange": [],
+      "zh": "尼克斯 III"
     },
     {
       "id": "glaciem",
@@ -80,7 +84,8 @@
       "desc": "密集小行星帶（Nyx belt alpha），Delamar 與 Levski 就在裡面。星雲加小行星很適合躲藏，Vanduul 走私者任務的廢棄 QV 物流站也在這裡。可以挖到 Savrilium。",
       "mine": [
         "Glaciem Ring"
-      ]
+      ],
+      "zh": "冰川環帶"
     },
     {
       "id": "delamar",
@@ -109,10 +114,12 @@
             "medical",
             "hangar",
             "cargo"
-          ]
+          ],
+          "zh": "列夫斯基"
         }
       ],
-      "lagrange": []
+      "lagrange": [],
+      "zh": "德拉馬"
     },
     {
       "id": "keeger",
@@ -124,7 +131,8 @@
       "desc": "Nyx 外圍的小行星帶（Nyx belt beta），人民聯盟服務站與 QV 碎石站都在這一圈附近。可以挖到 Savrilium。",
       "mine": [
         "Keeger Belt"
-      ]
+      ],
+      "zh": "基格小行星帶"
     }
   ],
   "gateways": [
@@ -143,7 +151,8 @@
         "rearm",
         "shops",
         "medical"
-      ]
+      ],
+      "zh": "斯坦頓星門"
     },
     {
       "id": "pyro-gateway-nyx",
@@ -160,7 +169,8 @@
         "rearm",
         "shops",
         "medical"
-      ]
+      ],
+      "zh": "派羅星門"
     }
   ],
   "lagrange_info": "",
@@ -180,7 +190,8 @@
       "orbit_gm": 15.5,
       "angle": 149,
       "desc": "Glaciem Ring 中的轉運中繼站。",
-      "short": "Hub Alpha"
+      "short": "Hub Alpha",
+      "zh": "冰川環帶中轉點 Alpha"
     },
     {
       "id": "glaciem-bravo",
@@ -189,7 +200,8 @@
       "orbit_gm": 15.5,
       "angle": 311,
       "desc": "Glaciem Ring 中的轉運中繼站。",
-      "short": "Hub Bravo"
+      "short": "Hub Bravo",
+      "zh": "冰川環帶中轉點 Bravo"
     },
     {
       "id": "glaciem-charlie",
@@ -198,7 +210,8 @@
       "orbit_gm": 15.5,
       "angle": 52,
       "desc": "Glaciem Ring 中的轉運中繼站。",
-      "short": "Hub Charlie"
+      "short": "Hub Charlie",
+      "zh": "冰川環帶中轉點 Charlie"
     },
     {
       "id": "pss-alpha",
@@ -216,7 +229,8 @@
         "shops",
         "medical"
       ],
-      "short": "PSS Alpha"
+      "short": "PSS Alpha",
+      "zh": "人民服務空間站 阿爾法"
     },
     {
       "id": "pss-delta",
@@ -234,7 +248,8 @@
         "shops",
         "medical"
       ],
-      "short": "PSS Delta"
+      "short": "PSS Delta",
+      "zh": "人民服務空間站 德爾塔"
     },
     {
       "id": "pss-theta",
@@ -252,7 +267,8 @@
         "shops",
         "medical"
       ],
-      "short": "PSS Theta"
+      "short": "PSS Theta",
+      "zh": "人民服務空間站 西塔"
     },
     {
       "id": "pss-lambda",
@@ -270,7 +286,8 @@
         "shops",
         "medical"
       ],
-      "short": "PSS Lambda"
+      "short": "PSS Lambda",
+      "zh": "人民服務空間站 拉姆達"
     },
     {
       "id": "brk-127",
@@ -283,7 +300,8 @@
         "Breaker Stations Large Geode",
         "Breaker Stations Interior"
       ],
-      "short": "BRK-127"
+      "short": "BRK-127",
+      "zh": "QV碎岩站 BRK-127"
     },
     {
       "id": "brk-204",
@@ -296,7 +314,8 @@
         "Breaker Stations Large Geode",
         "Breaker Stations Interior"
       ],
-      "short": "BRK-204"
+      "short": "BRK-204",
+      "zh": "QV碎岩站 BRK-204"
     },
     {
       "id": "brk-320",
@@ -309,7 +328,8 @@
         "Breaker Stations Large Geode",
         "Breaker Stations Interior"
       ],
-      "short": "BRK-320"
+      "short": "BRK-320",
+      "zh": "QV碎岩站 BRK-320"
     },
     {
       "id": "brk-425",
@@ -322,7 +342,8 @@
         "Breaker Stations Large Geode",
         "Breaker Stations Interior"
       ],
-      "short": "BRK-425"
+      "short": "BRK-425",
+      "zh": "QV碎岩站 BRK-425"
     },
     {
       "id": "brk-546",
@@ -335,7 +356,8 @@
         "Breaker Stations Large Geode",
         "Breaker Stations Interior"
       ],
-      "short": "BRK-546"
+      "short": "BRK-546",
+      "zh": "QV碎岩站 BRK-546"
     }
   ]
 }

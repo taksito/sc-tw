@@ -97,6 +97,13 @@
         .sm-label.planet { font-size: 14px; font-weight: 700; font-family: 'Orbitron', sans-serif; }
         .sm-label.lagrange { font-size: 11px; color: #cbd5e1; }
         .sm-label.gateway { font-weight: 700; }
+        /* 中文名在上、英文名在下 */
+        .sm-label { text-align: center; line-height: 1.2; }
+        .sm-label .zh, .sm-label .en { display: block; }
+        .sm-label .en { font-size: 0.8em; opacity: 0.75; font-weight: 400; }
+        .sm-item .en { display: block; font-size: 0.78em; opacity: 0.65; }
+        .sm-item .sm-icon { float: left; margin-top: 3px; }
+        .sm-info h3 .en { display: block; font-size: 0.6em; opacity: 0.7; font-weight: 400; margin-top: 2px; }
         .sm-label.city, .sm-label.station, .sm-label.outlaw-station, .sm-label.gateway, .sm-label.lagrange { margin-top: -14px; }
         .sm-icon { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
         .sm-icon.lg { width: 26px; height: 26px; vertical-align: -8px; margin-right: 8px; }
@@ -502,7 +509,12 @@
     function addObject(o) {
         const label = document.createElement('div');
         label.className = 'sm-label ' + o.type;
-        label.textContent = o.short || o.name;
+        o.zh = o.data && o.data.zh;
+        if (o.zh) {
+            label.innerHTML = `<span class="zh">${escapeHtml(o.zh)}</span><span class="en">${escapeHtml(o.short || o.name)}</span>`;
+        } else {
+            label.textContent = o.short || o.name;
+        }
         label.addEventListener('click', e => { e.stopPropagation(); select(o.id); });
         labelLayer.appendChild(label);
         o.label = label;
@@ -639,7 +651,7 @@
                 data: {
                     desc: l.desc || `${b.name} 的 ${l.point} 拉格朗日點。${data.lagrange_info}`,
                     services: l.services || data.lagrange_services,
-                    operator: l.operator, mine: l.mine, alias: l.alias
+                    operator: l.operator, mine: l.mine, alias: l.alias, zh: l.zh
                 },
                 path: [data.star.name, b.name + ' ' + l.point], pos: lp, mesh: mk, focusDist: 6, lagrange: true
             });
@@ -677,12 +689,18 @@
             img.alt = '';
             img.className = 'sm-icon';
             btn.appendChild(img);
-            btn.appendChild(document.createTextNode(o.name));
         } else {
-            btn.textContent = (o.type === 'moon' ? '🌙 ' : '🪐 ') + o.name;
+            btn.appendChild(document.createTextNode(o.type === 'moon' ? '🌙 ' : '🪐 '));
+        }
+        btn.appendChild(document.createTextNode(o.zh || o.name));
+        if (o.zh) {
+            const en = document.createElement('span');
+            en.className = 'en';
+            en.textContent = o.name;
+            btn.appendChild(en);
         }
         btn.dataset.id = o.id;
-        btn.dataset.search = (o.name + ' ' + (o.data.alias || '') + ' ' + (o.data.designation || '') + ' ' + TYPE_ZH[o.type] + ' ' + o.path.join(' ')).toLowerCase();
+        btn.dataset.search = (o.name + ' ' + (o.zh || '') + ' ' + (o.data.alias || '') + ' ' + (o.data.designation || '') + ' ' + TYPE_ZH[o.type] + ' ' + o.path.join(' ')).toLowerCase();
         btn.addEventListener('click', () => select(o.id));
         o.listBtn = btn;
         return btn;
@@ -906,7 +924,7 @@
         if (d.alias) extra.push('舊名：' + d.alias);
         if (o.type === 'planet' || o.type === 'gas-giant') extra.push(`衛星 ${d.moons.length} 顆`);
         let html = `<button type="button" class="sm-close" aria-label="關閉">×</button>
-            <h3>${escapeHtml(o.name)}</h3>
+            <h3>${o.zh ? `${escapeHtml(o.zh)}<span class="en">${escapeHtml(o.name)}</span>` : escapeHtml(o.name)}</h3>
             <div class="sm-type">${TYPE_ZH[o.type]}${extra.length ? '・' + escapeHtml(extra.join('・')) : ''}</div>
             <div class="sm-path">${escapeHtml(path)}</div>
             <p>${escapeHtml(d.desc || '')}</p>`;
