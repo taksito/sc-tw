@@ -1,0 +1,479 @@
+{
+  "_meta": {
+    "system": "Pyro",
+    "game_version": "4.10.x",
+    "note": "行星、L 點站與星門的方位對照遊戲內星圖（F2）截圖與 Wiki。Pyro 範圍很大，畫面距離用平方根壓縮（內側行星拉開、外側縮近），只看方位與先後順序。Pyro IV 的位置尚待確認。",
+    "home": [
+      -10,
+      125,
+      140
+    ],
+    "sources": [
+      {
+        "name": "Star Citizen Wiki：Pyro system",
+        "url": "https://starcitizen.tools/Pyro_system",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "scale": "sqrt"
+  },
+  "star": {
+    "id": "pyro",
+    "name": "Pyro",
+    "type": "star",
+    "color": "#ff8a4c",
+    "desc": "Pyro 星系的恆星，一顆正處於長期耀發期的 K 型「耀星」。Pyro 沒有政府、沒有 UEE 法律保護，各幫派（Rough & Ready、Citizens for Prosperity、XenoThreat、Headhunters）割據。隨時可能遭到玩家或 NPC 攻擊。"
+  },
+  "bodies": [
+    {
+      "id": "pyro-1",
+      "name": "Pyro I",
+      "designation": "Pyro I",
+      "type": "planet",
+      "orbit_gm": 5.3,
+      "angle": 185,
+      "radius_km": 300,
+      "color": "#d9824b",
+      "corp": "無政府",
+      "desc": "最靠近恆星的行星，極熱、高壓大氣，常有風暴與閃電。",
+      "mine": [
+        "Pyro I"
+      ],
+      "moons": [],
+      "locations": [],
+      "lagrange": [
+        {
+          "id": "pyr1-l3",
+          "point": "L3",
+          "name": "PYAM-FARSTAT-1-3",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Pyro I 的 L3 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        }
+      ]
+    },
+    {
+      "id": "akiro",
+      "name": "Akiro Cluster",
+      "type": "cluster",
+      "orbit_gm": 5.3,
+      "angle": 5,
+      "color": "#8a8f9c",
+      "desc": "Pyro I 的 L3 附近、被燒焦的小行星群（導航標記為 Pyro cluster alpha）。大部分不值錢，但偶爾有稀有礦物，飛船採礦熱門點。",
+      "mine": [
+        "Akiro Cluster"
+      ]
+    },
+    {
+      "id": "monox",
+      "name": "Monox",
+      "designation": "Pyro II",
+      "type": "planet",
+      "orbit_gm": 10.6,
+      "angle": 312,
+      "radius_km": 350,
+      "color": "#a58e78",
+      "corp": "無政府",
+      "desc": "沒有地核的岩石行星，大氣含一氧化碳有毒，地表滿是舊時代的採礦痕跡。有 Last Ditch、Ostler's Claim 等採礦站與交易站。",
+      "mine": [
+        "Pyro II (Monox)"
+      ],
+      "moons": [],
+      "locations": [],
+      "lagrange": [
+        {
+          "id": "checkmate",
+          "point": "L4",
+          "name": "Checkmate",
+          "operator": "Rough & Ready",
+          "desc": "Rough & Ready 的太空站，位於 Monox（Pyro II）的 L4 點。原本是給礦工的加油補給站，現在是幫派與不法之徒停留、加油、補給和娛樂的地方。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom",
+      "designation": "Pyro III",
+      "type": "planet",
+      "orbit_gm": 17.7,
+      "angle": 155,
+      "radius_km": 560,
+      "color": "#9fb7a2",
+      "corp": "無政府",
+      "desc": "有可呼吸氮氧大氣的冰冷行星，曾是 Pyro 的採礦中心，現在被佔地者與不法之徒佔據。",
+      "mine": [
+        "Pyro III (Bloom)"
+      ],
+      "moons": [],
+      "locations": [
+        {
+          "id": "orbituary",
+          "name": "Orbituary",
+          "type": "station",
+          "desc": "Rough & Ready 在 Bloom 軌道上的太空站。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "cargo"
+          ]
+        }
+      ],
+      "lagrange": [
+        {
+          "id": "starlight",
+          "point": "L1",
+          "name": "Starlight Service Station",
+          "operator": "Citizens for Prosperity",
+          "desc": "Citizens for Prosperity 經營的服務站，位於 Bloom（Pyro III）的 L1 點。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "patch-city",
+          "point": "L3",
+          "name": "Patch City",
+          "operator": "Rough & Ready",
+          "desc": "Rough & Ready 的太空站，位於 Bloom（Pyro III）的 L3 點。船壞了、量子燃料不夠或只想找個地方休息，都可以來這裡修理補給。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "pyr3-l4",
+          "point": "L4",
+          "name": "PYAM-SUPVISR-3-4",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Bloom 的 L4 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        },
+        {
+          "id": "pyr3-l5",
+          "point": "L5",
+          "name": "PYAM-FARSTAT-3-5",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Bloom 的 L5 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        }
+      ]
+    },
+    {
+      "id": "pyro-4",
+      "name": "Pyro IV",
+      "designation": "Pyro IV",
+      "type": "planet",
+      "orbit_gm": 28,
+      "angle": 40,
+      "radius_km": 300,
+      "color": "#8f7a6a",
+      "corp": "無政府",
+      "desc": "曾與大型天體相撞而偏離原本軌道的行星，預計最後會撞上 Pyro V 或碎成星環。（本圖位置為估計值）",
+      "mine": [
+        "Pyro IV"
+      ],
+      "moons": [],
+      "locations": [],
+      "lagrange": []
+    },
+    {
+      "id": "pyro-5",
+      "name": "Pyro V",
+      "designation": "Pyro V",
+      "type": "gas-giant",
+      "orbit_gm": 43,
+      "angle": 265,
+      "radius_km": 6000,
+      "color": "#d9a066",
+      "corp": "無政府",
+      "desc": "Pyro 最大的行星，氣態巨行星，大氣中的氫被拿來提煉燃料。有 6 顆衛星，L 點上有 Gaslight、Rod's Fuel、Rat's Nest 等太空站。",
+      "moons": [
+        {
+          "id": "ignis",
+          "name": "Ignis",
+          "designation": "Pyro 5a",
+          "radius_km": 200,
+          "color": "#c77a4a",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-a (Ignis)"
+          ]
+        },
+        {
+          "id": "vatra",
+          "name": "Vatra",
+          "designation": "Pyro 5b",
+          "radius_km": 220,
+          "color": "#9c8b7a",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-b (Vatra)"
+          ]
+        },
+        {
+          "id": "adir",
+          "name": "Adir",
+          "designation": "Pyro 5c",
+          "radius_km": 180,
+          "color": "#b9c4cc",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-c (Adir)"
+          ]
+        },
+        {
+          "id": "fairo",
+          "name": "Fairo",
+          "designation": "Pyro 5d",
+          "radius_km": 240,
+          "color": "#a88f6e",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-d (Fairo)"
+          ]
+        },
+        {
+          "id": "fuego",
+          "name": "Fuego",
+          "designation": "Pyro 5e",
+          "radius_km": 200,
+          "color": "#c96a3f",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-e (Fuego)"
+          ]
+        },
+        {
+          "id": "vuur",
+          "name": "Vuur",
+          "designation": "Pyro 5f",
+          "radius_km": 190,
+          "color": "#8a7f78",
+          "desc": "Pyro V 的衛星。",
+          "mine": [
+            "Pyro V-f (Vuur)"
+          ]
+        }
+      ],
+      "locations": [],
+      "lagrange": [
+        {
+          "id": "pyr5-l1",
+          "point": "L1",
+          "name": "PYAM-FARSTAT-5-1",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Pyro V 的 L1 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        },
+        {
+          "id": "gaslight",
+          "point": "L2",
+          "name": "Gaslight",
+          "operator": "Rough & Ready",
+          "desc": "Rough & Ready 的太空站，位於 Pyro V 的 L2 點。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "pyr5-l3",
+          "point": "L3",
+          "name": "PYAM-FARSTAT-5-3",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Pyro V 的 L3 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        },
+        {
+          "id": "rods-fuel",
+          "point": "L4",
+          "name": "Rod's Fuel 'N Supplies",
+          "operator": "Citizens for Prosperity",
+          "desc": "位於 Pyro V 的 L4 點的加油補給站（原 PYAM-FARSTAT-5-4）。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "rats-nest",
+          "point": "L5",
+          "name": "Rat's Nest",
+          "operator": "Rough & Ready",
+          "desc": "Rough & Ready 的太空站，位於 Pyro V 的 L5 點。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminus",
+      "name": "Terminus",
+      "designation": "Pyro VI",
+      "type": "planet",
+      "orbit_gm": 68.3,
+      "angle": 132.7,
+      "radius_km": 285,
+      "color": "#c9b8a8",
+      "corp": "無政府",
+      "desc": "最外圍的行星，寒冷、甲烷大氣，風暴時氣溫低於 -120°C，幾乎不適合人居住。有農場、打撈場與交易站（Canard View、Rough Landing 等）。",
+      "mine": [
+        "Pyro VI (Terminus)"
+      ],
+      "moons": [],
+      "locations": [
+        {
+          "id": "ruin-station",
+          "name": "Ruin Station",
+          "type": "outlaw-station",
+          "desc": "Terminus 軌道上的大型太空站，2947 年被 XenoThreat 佔領，是 Pyro 唯一有長住居民的地方。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "hangar",
+            "cargo"
+          ]
+        }
+      ],
+      "lagrange": [
+        {
+          "id": "pyr6-l2",
+          "point": "L2",
+          "name": "PYAM-FARSTAT-6-2",
+          "operator": "廢棄（Pyrotechnic Amalgamated）",
+          "desc": "Terminus 的 L2 點上一座廢棄的 Pyrotechnic Amalgamated 太空站。沒有服務，常有敵對 NPC 或玩家，適合打撈與地面戰任務。",
+          "services": []
+        },
+        {
+          "id": "endgame",
+          "point": "L3",
+          "name": "Endgame",
+          "operator": "Rough & Ready",
+          "desc": "Rough & Ready 的太空站，位於 Terminus（Pyro VI）的 L3 點。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "dudley",
+          "point": "L4",
+          "name": "Dudley & Daughters",
+          "operator": "Citizens for Prosperity",
+          "desc": "位於 Terminus（Pyro VI）的 L4 點。十多年來一直提供優質加油服務的老字號補給站。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        },
+        {
+          "id": "megumi",
+          "point": "L5",
+          "name": "Megumi Refueling",
+          "operator": "Rough & Ready",
+          "desc": "位於 Terminus（Pyro VI）的 L5 點的加油站。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical"
+          ]
+        }
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "id": "stanton-gateway",
+      "name": "Stanton Gateway",
+      "to": "Stanton",
+      "map": "stanton",
+      "orbit_gm": 52,
+      "angle": 51,
+      "desc": "Pyro 這一側的星門太空站，穿過星門回到 Stanton 星系（有法律保護）。",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ]
+    },
+    {
+      "id": "nyx-gateway-pyro",
+      "name": "Nyx Gateway",
+      "to": "Nyx",
+      "orbit_gm": 50,
+      "angle": 221,
+      "desc": "Pyro 這一側的星門太空站，穿過星門前往 Nyx 星系。",
+      "link": "nyx-intro.html",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ]
+    }
+  ],
+  "lagrange_info": "",
+  "lagrange_services": [
+    "landing",
+    "refuel",
+    "repair",
+    "rearm",
+    "shops",
+    "medical"
+  ]
+}
