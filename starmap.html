@@ -654,6 +654,15 @@
         addObject({ id: gw.id, name: gw.name, type: 'gateway', data: gw, path: [data.star.name], pos: gPos, mesh: mk, focusDist: 8, always: true });
     });
 
+    // 不屬於任何行星的獨立太空站（例如 Nyx 的服務站、碎石站）
+    (data.stations || []).forEach(st => {
+        const sPos = polar(R(st.orbit_gm), st.angle, 0.6);
+        const mk = markerMesh(st.type || 'station');
+        mk.position.copy(sPos);
+        scene.add(mk);
+        addObject({ id: st.id, name: st.name, short: st.short, type: st.type || 'station', data: st, path: [data.star.name], pos: sPos, mesh: mk, focusDist: 8 });
+    });
+
     // ---------- 清單 ----------
     const iconURLs = {};
     const iconURL = type => iconURLs[type] || (iconURLs[type] = drawIcon(type).toDataURL());
@@ -698,6 +707,7 @@
         group(`${b.designation} · ${TYPE_ZH[b.type]}`, items);
     });
     group('星門', data.gateways.map(g => [byId[g.id], 0]));
+    if (data.stations && data.stations.length) group('太空站', data.stations.map(st => [byId[st.id], 0]));
 
     // ---------- 礦物與資源（資料與「挖礦小幫手」相同：data/mining-4.10.2.json，來源 SCMDB 4.10.2） ----------
     const MINE_BY_NAME = {};
