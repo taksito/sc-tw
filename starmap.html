@@ -991,26 +991,43 @@
     resize();
 
     const v = new THREE.Vector3();
+    // 標籤：全部嘗試顯示，依重要度排序，和已顯示的標籤重疊才隱藏
+    const LABEL_RANK = { star: 1, planet: 2, 'gas-giant': 2, gateway: 3, city: 4, station: 4, 'outlaw-station': 4, belt: 5, lagrange: 6, moon: 7 };
     function updateLabels() {
         const w = stage.clientWidth, h = stage.clientHeight;
-        const camDist = camera.position.distanceTo(controls.target);
+        const cand = [];
         objects.forEach(o => {
             let visible = true;
             if (o.type === 'moon' && !show.moons) visible = false;
             if (o.lagrange && !show.lagrange) visible = false;
-            if (visible && !o.always && o !== selected && !oreHits.has(o.id)) {
-                // 細節標籤：鏡頭靠近該行星時才顯示
-                const near = o.group ? camera.position.distanceTo(byId[o.group].pos) < 22 : camDist < 45;
-                if (o.lagrange) visible = camera.position.distanceTo(o.pos) < 40;
-                else visible = near;
-            }
-            // 主城與軌道站圖示：拉遠時隱藏，避免全星系畫面擠在行星上
-            if (o.type === 'city' || o.type === 'station' || o.type === 'outlaw-station') o.mesh.visible = visible;
             v.copy(o.pos).project(camera);
-            if (!visible || v.z > 1) { o.label.style.display = 'none'; return; }
+            if (!visible || v.z > 1 || Math.abs(v.x) > 1.1 || Math.abs(v.y) > 1.1) {
+                o.label.style.display = 'none';
+                if (o.type === 'city' || o.type === 'station' || o.type === 'outlaw-station') o.mesh.visible = visible;
+                return;
+            }
+            const rank = o === selected ? 0 : oreHits.has(o.id) ? 0.5 : (LABEL_RANK[o.type] || 8);
+            // 同一層級裡，離鏡頭近的優先
+            cand.push({ o, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, rank: rank + v.z * 0.01 });
+        });
+        cand.sort((a, b) => a.rank - b.rank);
+        const boxes = [];
+        cand.forEach(c => {
+            const o = c.o;
+            if (!o.lw) {
+                o.label.style.display = '';
+                o.lw = o.label.offsetWidth; o.lh = o.label.offsetHeight;
+            }
+            const lift = (o.type === 'city' || o.type === 'station' || o.type === 'outlaw-station' || o.type === 'gateway' || o.type === 'lagrange') ? 14 : 6;
+            const box = [c.x - o.lw / 2 - 2, c.y - o.lh - lift - 1, c.x + o.lw / 2 + 2, c.y - lift + 1];
+            const clash = c.rank >= 1 && boxes.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+            // 主城、軌道站：名稱放得下才顯示圖示，避免全星系畫面蓋住行星
+            if (o.type === 'city' || o.type === 'station' || o.type === 'outlaw-station') o.mesh.visible = !clash;
+            if (clash) { o.label.style.display = 'none'; return; }
+            boxes.push(box);
             o.label.style.display = '';
-            o.label.style.left = ((v.x + 1) / 2 * w) + 'px';
-            o.label.style.top = ((1 - v.y) / 2 * h) + 'px';
+            o.label.style.left = c.x + 'px';
+            o.label.style.top = c.y + 'px';
         });
     }
 
