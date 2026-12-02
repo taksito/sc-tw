@@ -146,6 +146,18 @@
             border: 1px solid rgba(16, 185, 129, 0.4);
             color: #a7f3d0;
         }
+        .sm-chip.res { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.35); color: var(--text-main); }
+        .sm-chip.res b { color: var(--primary); font-weight: 600; }
+        .sm-chip.hit { background: rgba(0, 210, 255, 0.3); border-color: var(--primary); color: #fff; box-shadow: 0 0 8px rgba(0, 210, 255, 0.6); }
+        .sm-res { margin-top: 10px; border-top: 1px solid var(--glass-border); padding-top: 8px; }
+        .sm-res-h { font-weight: 700; color: var(--accent); font-size: 0.9rem; }
+        .sm-res-kind { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+        .sm-ore { border: 1px solid var(--primary); border-radius: 10px; padding: 8px; margin-bottom: 12px; background: rgba(0, 210, 255, 0.08); }
+        .sm-ore-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; font-size: 0.9rem; }
+        .sm-ore-count { color: var(--text-muted); font-size: 0.8rem; }
+        .sm-ore-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
+        .sm-ore-note a { color: var(--accent); }
+        .sm-label.hl { background: rgba(0, 210, 255, 0.35); color: #fff; box-shadow: 0 0 10px rgba(0, 210, 255, 0.8); }
         .sm-tip {
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -190,7 +202,8 @@
 
         <div class="sm-layout">
             <aside class="sm-list glass-panel" aria-label="地點清單">
-                <input type="search" class="sm-search" id="sm-search" placeholder="搜尋地點，例如 Lorville、L1" aria-label="搜尋地點">
+                <input type="search" class="sm-search" id="sm-search" placeholder="搜尋地點或礦物，例如 Lorville、Quantainium、鈦" aria-label="搜尋地點或礦物">
+                <div class="sm-ore" id="sm-ore" hidden></div>
                 <div id="sm-tree"></div>
             </aside>
 
@@ -216,6 +229,8 @@
                 <li><img data-icon="outlaw-station" class="sm-icon lg" alt="">非法太空站 GrimHEX。</li>
                 <li><img data-icon="lagrange" class="sm-icon lg" alt="">L 點休息站（Rest Stop），長途量子航行的中繼補給點。L3、L4、L5 和行星在同一圈軌道上（L4 在行星前方 60°、L5 在後方 60°、L3 在恆星另一側），L1 在行星內側、L2 在外側。</li>
                 <li><img data-icon="gateway" class="sm-icon lg" alt="">星門太空站，從這裡前往 Pyro、Nyx 或 Terra 星系。</li>
+                <li>點行星、衛星或 L 點，會列出可以挖到的礦物與資源（飛船、ROC、手持、採集）和出現機率。</li>
+                <li>搜尋框也可以打礦物名稱（例如 <code>Quantainium</code>、<code>鈦</code>）：有這種礦的行星會先亮起來，點那顆行星後，底下有礦的衛星與 L 點也會亮起來。</li>
                 <li>在遊戲裡按 <strong>F2</strong> 打開星圖，搜尋同樣的英文名稱即可設為量子航行目的地。詳見 <a href="flight-quantum.html">④ 星圖與量子航行</a>。</li>
             </ul>
         </section>
@@ -259,7 +274,10 @@
     const infoBox = document.getElementById('sm-info');
     const tree = document.getElementById('sm-tree');
 
-    const data = await fetch('data/starmap-stanton.json').then(r => r.json());
+    const [data, miningData] = await Promise.all([
+        fetch('data/starmap-stanton.json').then(r => r.json()),
+        fetch('data/mining-4.10.2.json').then(r => r.json()).catch(() => [])
+    ]);
 
     // ---------- 場景 ----------
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -631,15 +649,180 @@
     });
     group('星門', data.gateways.map(g => [byId[g.id], 0]));
 
+    // ---------- 礦物與資源（資料與「挖礦小幫手」相同：data/mining-4.10.2.json，來源 SCMDB 4.10.2） ----------
+    const MINE_BY_NAME = {};
+    miningData.filter(d => d.s === 'Stanton').forEach(d => { MINE_BY_NAME[d.n] = d; });
+    // 星圖地點 → 挖礦資料。L 點對應的是該 L 點附近的小行星區（對照挖礦小幫手）
+    const MINE_SRC = {
+        hurston: ['Hurston'], microtech: ['microTech'], 'aaron-halo': ['Aaron Halo'],
+        arial: ['Arial'], aberdeen: ['Aberdeen'], magda: ['Magda'], ita: ['Ita'],
+        cellin: ['Cellin'], daymar: ['Daymar'], yela: ['Yela', 'Yela Asteroid Belt'],
+        lyria: ['Lyria'], wala: ['Wala'], calliope: ['Calliope'], clio: ['Clio'], euterpe: ['Euterpe'],
+        'hur-l1': ['Lagrange A'], 'hur-l2': ['Lagrange F'], 'hur-l3': ['Lagrange E'], 'hur-l4': ['Lagrange A'], 'hur-l5': ['Lagrange C'],
+        'cru-l1': ['Lagrange E'], 'cru-l4': ['Lagrange B'], 'cru-l5': ['Lagrange D'],
+        'arc-l1': ['Lagrange F'], 'arc-l2': ['Lagrange F'], 'arc-l3': ['Lagrange D'], 'arc-l4': ['Lagrange F'], 'arc-l5': ['Lagrange B'],
+        'mic-l1': ['Lagrange C'], 'mic-l2': ['Lagrange C'], 'mic-l3': ['Lagrange B'], 'mic-l4': ['Lagrange D'], 'mic-l5': ['Lagrange C']
+    };
+    const SRC_LABEL = { 'Yela Asteroid Belt': 'Yela 小行星帶' };
+    const KIND_ZH = { ship: '🚀 飛船採礦', roc: '🚜 ROC 地面車', fps: '⛏️ 手持採礦', harv: '🌿 採集' };
+    const ORE_ZH = {
+        Quantainium: '量子礦', Beryl: '綠柱石', Gold: '金', Titanium: '鈦', Tungsten: '鎢', Tin: '錫',
+        Quartz: '石英', Corundum: '剛玉', Copper: '銅', Silicon: '矽', Iron: '鐵', Aluminium: '鋁', Ice: '冰'
+    };
+    const RARE = { Quantainium: '傳說', Stileron: '傳說', Savrilium: '傳說', Ouratite: '史詩', Riccite: '史詩', Lindinium: '史詩',
+        Beryl: '稀有', Taranite: '稀有', Borase: '稀有', Gold: '稀有', Bexalite: '稀有' };
+    const cleanName = n => n.replace(/ \((Ore|Raw)\)$/, '').replace(/^Plant /, '').replace(/^Scrap /, '')
+        .replace('GoldenMedmon', 'Golden Medmon').replace('HeartoftheWoods', 'Heart of the Woods').replace('SunsetBerry', 'Sunset Berry');
+
+    // 每個地點的資源：{ src: 資料名稱, kind, name, pct }
+    const resources = {};
+    Object.entries(MINE_SRC).forEach(([id, srcs]) => {
+        const list = [];
+        srcs.forEach(src => {
+            const d = MINE_BY_NAME[src];
+            if (!d) return;
+            ['ship', 'roc', 'fps', 'harv'].forEach(kind => (d[kind] || []).forEach(([n, pct]) => list.push({ src, kind, name: cleanName(n), pct })));
+        });
+        if (list.length) resources[id] = list;
+    });
+    const ALL_RES = [...new Set(Object.values(resources).flat().map(r => r.name))];
+
+    // 行星 → 底下的衛星與 L 點
+    const children = {};
+    const parentOf = {};
+    data.bodies.forEach(b => {
+        if (b.type === 'belt') return;
+        children[b.id] = b.moons.map(m => m.id).concat((b.lagrange || []).map(l => l.id));
+        children[b.id].forEach(c => { parentOf[c] = b.id; });
+    });
+
+    // 搜尋礦物：英文開頭相符，或中文名稱包含
+    function matchOres(q) {
+        if (q.length < 2 && !/[\u4e00-\u9fff]/.test(q)) return [];
+        return ALL_RES.filter(n => n.toLowerCase().startsWith(q) || (ORE_ZH[n] && ORE_ZH[n].includes(q)));
+    }
+
+    let oreQuery = [];            // 目前搜尋到的礦物名稱
+    let oreHits = new Set();      // 有這些礦物的地點 id
+    const hasOre = id => (resources[id] || []).some(r => oreQuery.includes(r.name));
+    const systemHasOre = id => hasOre(id) || (children[id] || []).some(hasOre);
+
+    // 亮起來的光圈
+    const haloTex = (() => {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const g = c.getContext('2d');
+        const grd = g.createRadialGradient(64, 64, 30, 64, 64, 64);
+        grd.addColorStop(0, 'rgba(0,210,255,0)');
+        grd.addColorStop(0.55, 'rgba(0,210,255,0.9)');
+        grd.addColorStop(0.7, 'rgba(180,240,255,1)');
+        grd.addColorStop(1, 'rgba(0,210,255,0)');
+        g.fillStyle = grd;
+        g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+    })();
+    objects.forEach(o => {
+        if (!resources[o.id] && !children[o.id]) return;
+        const r = o.mesh.geometry && o.mesh.geometry.parameters && o.mesh.geometry.parameters.radius;
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+        const size = o.type === 'lagrange' ? 1.6 : o.type === 'belt' ? 2.4 : (r || 0.3) * 3.2;
+        halo.scale.set(size, size, 1);
+        halo.position.copy(o.pos);
+        halo.visible = false;
+        scene.add(halo);
+        o.halo = halo;
+    });
+
+    function focusPlanet() {
+        if (!selected) return null;
+        return children[selected.id] ? selected.id : parentOf[selected.id] || null;
+    }
+    // 第一層：行星（或小行星帶）亮起；點了行星之後：它底下有礦的衛星、L 點也亮起
+    function refreshHighlight() {
+        oreHits = new Set();
+        if (oreQuery.length) {
+            const fp = focusPlanet();
+            objects.forEach(o => {
+                if (children[o.id] ? systemHasOre(o.id) : (o.type === 'belt' && hasOre(o.id))) oreHits.add(o.id);
+                else if (parentOf[o.id] && parentOf[o.id] === fp && hasOre(o.id)) oreHits.add(o.id);
+            });
+        }
+        objects.forEach(o => {
+            const on = oreHits.has(o.id);
+            o.label.classList.toggle('hl', on);
+            if (o.halo) o.halo.visible = on;
+        });
+    }
+
+    const oreBox = document.getElementById('sm-ore');
+    function renderOreBox() {
+        if (!oreQuery.length) { oreBox.hidden = true; return; }
+        const rows = [];
+        Object.keys(children).forEach(pid => {
+            const hits = [pid].concat(children[pid]).filter(hasOre);
+            if (hits.length) rows.push([pid, hits]);
+        });
+        if (hasOre('aaron-halo')) rows.push(['aaron-halo', ['aaron-halo']]);
+        const title = oreQuery.map(n => n + (ORE_ZH[n] ? `（${ORE_ZH[n]}）` : '')).join('、');
+        oreBox.innerHTML = `<div class="sm-ore-title">⛏️ ${escapeHtml(title)}</div>` + (rows.length
+            ? rows.map(([pid, hits]) => `<button type="button" class="sm-item" data-id="${pid}"><strong>${escapeHtml(byId[pid].name)}</strong> <span class="sm-ore-count">${hits.length} 處</span></button>`).join('')
+              + '<div class="sm-ore-note">點行星後，底下有這種礦的衛星與 L 點會亮起來。</div>'
+            : '<div class="sm-ore-note">Stanton 沒有這種資源。</div>');
+        oreBox.hidden = false;
+        oreBox.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => select(b.dataset.id)));
+    }
+
     document.getElementById('sm-search').addEventListener('input', e => {
         const q = e.target.value.trim().toLowerCase();
+        oreQuery = matchOres(q);
         tree.querySelectorAll('.sm-item').forEach(btn => {
-            btn.classList.toggle('hidden', q && !btn.dataset.search.includes(q));
+            const byName = btn.dataset.search.includes(q);
+            const byOre = oreQuery.length && (hasOre(btn.dataset.id) || (children[btn.dataset.id] && systemHasOre(btn.dataset.id)));
+            btn.classList.toggle('hidden', !!q && !byName && !byOre);
         });
         tree.querySelectorAll('.sm-group').forEach(g => {
             g.style.display = g.querySelector('.sm-item:not(.hidden)') ? '' : 'none';
         });
+        renderOreBox();
+        refreshHighlight();
+        if (selected) showInfo(selected);
     });
+
+    function resourceHtml(o) {
+        const own = resources[o.id];
+        let html = '';
+        if (own) {
+            const isL = o.type === 'lagrange';
+            const srcs = [...new Set(own.map(r => r.src))];
+            srcs.forEach((src, i) => {
+                const title = isL ? '附近小行星可採礦物' : i === 0 ? '可採礦物與資源' : `${SRC_LABEL[src] || src}可採礦物`;
+                html += `<div class="sm-res"><div class="sm-res-h">${title}</div>`;
+                ['ship', 'roc', 'fps', 'harv'].forEach(kind => {
+                    const rows = own.filter(r => r.src === src && r.kind === kind).sort((a, b) => b.pct - a.pct);
+                    if (!rows.length) return;
+                    html += `<div class="sm-res-kind">${KIND_ZH[kind]}</div><div class="sm-chips">` + rows.map(r => {
+                        const hit = oreQuery.includes(r.name);
+                        const zh = ORE_ZH[r.name] ? ` ${ORE_ZH[r.name]}` : '';
+                        const rare = RARE[r.name] && kind === 'ship' ? ` ★${RARE[r.name]}` : '';
+                        return `<span class="sm-chip res${hit ? ' hit' : ''}">${escapeHtml(r.name)}${zh}${rare} <b>${r.pct}%</b></span>`;
+                    }).join('') + '</div>';
+                });
+                html += '</div>';
+            });
+        }
+        if (children[o.id]) {
+            // 行星：列出系統內（衛星、L 點）可以挖到的飛船礦物
+            const sub = children[o.id].filter(id => resources[id]);
+            if (sub.length) {
+                const names = [...new Set(sub.flatMap(id => resources[id].filter(r => r.kind === 'ship').map(r => r.name)))].sort();
+                html += `<div class="sm-res"><div class="sm-res-h">${own ? '衛星與 L 點還有' : '這顆行星本身不能採礦，衛星與 L 點可以挖到'}</div><div class="sm-chips">`
+                    + names.map(n => `<span class="sm-chip res${oreQuery.includes(n) ? ' hit' : ''}">${escapeHtml(n)}${ORE_ZH[n] ? ' ' + ORE_ZH[n] : ''}</span>`).join('')
+                    + '</div><div class="sm-ore-note">點衛星或 L 點看各自的出現機率。</div></div>';
+            }
+        }
+        if (html) html += '<div class="sm-ore-note">資料：SCMDB 4.10.2，百分比為該類別內的出現機率，改版後可能變動。詳見 <a href="mining-helper.html">挖礦小幫手</a>。</div>';
+        return html;
+    }
 
     // ---------- 選取與飛行 ----------
     let selected = null;
@@ -674,6 +857,7 @@
             <p>${escapeHtml(d.desc || '')}</p>`;
         if (chips) html += `<div class="sm-chips">${chips}</div>`;
         if (d.link) html += `<p><a href="${d.link}">→ 看 ${escapeHtml(d.to)} 星系介紹</a></p>`;
+        html += resourceHtml(o);
         if (o.type !== 'star' && o.type !== 'belt') {
             html += `<div class="sm-tip">遊戲內按 <strong>F2</strong> 開星圖，搜尋 <code>${escapeHtml(o.name)}</code> 設為目的地後量子航行。</div>`;
         }
@@ -689,6 +873,7 @@
         }
         selected = null;
         infoBox.hidden = true;
+        refreshHighlight();
     }
 
     function select(id) {
@@ -710,6 +895,7 @@
         if (o.type === 'moon' && !document.getElementById('sm-toggle-moons').checked) {
             document.getElementById('sm-toggle-moons').click();
         }
+        refreshHighlight();
         showInfo(o);
         flyTo(o.pos, o.focusDist);
         history.replaceState(null, '', '#' + id);
@@ -768,7 +954,7 @@
             let visible = true;
             if (o.type === 'moon' && !show.moons) visible = false;
             if (o.lagrange && !show.lagrange) visible = false;
-            if (visible && !o.always && o !== selected) {
+            if (visible && !o.always && o !== selected && !oreHits.has(o.id)) {
                 // 細節標籤：鏡頭靠近該行星時才顯示
                 const near = o.group ? camera.position.distanceTo(byId[o.group].pos) < 22 : camDist < 45;
                 if (o.lagrange) visible = camera.position.distanceTo(o.pos) < 40;
@@ -795,6 +981,10 @@
             camera.position.lerpVectors(flight.fromPos, flight.toPos, k);
             controls.target.lerpVectors(flight.fromTarget, flight.toTarget, k);
             if (flight.t >= 1) flight = null;
+        }
+        if (oreHits.size) {
+            const k = 0.55 + 0.45 * Math.sin(now / 260);
+            objects.forEach(o => { if (o.halo && o.halo.visible) o.halo.material.opacity = k; });
         }
         controls.update();
         renderer.render(scene, camera);
