@@ -1,7 +1,109 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-01 14:12",
+ "updated": "2026-12-02 11:45",
  "items": [
+  {
+   "id": "21312",
+   "title": "December 2026 Subscriber Promotions",
+   "title_zh": "2026 年 12 月訂閱者專屬福利與促銷",
+   "summary": "12 月訂閱者可免費試飛 Hornet（大黃蜂）Mk II 系列，並能領取充滿童趣的玩具槍與迷你搖搖車專屬特典。",
+   "tag": "促銷",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21312-December-2026-Subscriber-Promotions",
+   "date": "2026-12-02",
+   "time": 1796146739,
+   "image": "https://robertsspaceindustries.com/i/c743c461542cbe74ea96fade2a53e5faa7322038/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResk6HfiqXRQiDeaNiNpiYuYU4sLuxKS9Adk)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "本月飛船：Anvil Hornet（大黃蜂）Mk II 系列",
+     "items": [
+      "為了讓大家在年末的戰火中盡情冒險，本月全體訂閱者皆可駕駛 Anvil 升級款制空戰鬥機 Hornet（大黃蜂）Mk II 系列。",
+      "Anvil F7C Hornet（大黃蜂）Mk II：與軍方主力制空戰鬥機採用同款平台打造，是平民能獲得最接近海軍軍規戰鬥機的機種，兼具強大火力與耐久度。",
+      "Anvil F7C-M Super Hornet（大黃蜂）Mk II：以標準 Mk II 機體為基礎升級，增設了副駕駛專用砲塔，配備更多武器與飛彈，能發揮更強的壓制力以對抗帝國重大威脅。"
+     ]
+    },
+    {
+     "h": "12 月訂閱者專屬特典（Flair）",
+     "items": [
+      "Sakura Sun WowBlast Desperado「F7C」玩具手槍：色彩鮮艷的塑膠玩具槍，可發射泡棉飛鏢，採用 Anvil 經典 Hornet（大黃蜂）戰機配色。Centurion 階級訂閱者可直接獲得。",
+      "Hornet（大黃蜂）搖搖車（Kiddie Ride）：等比例微縮戰機外觀的兒童投幣搖搖車，讓你在毫無危險的情況下享受駕駛樂趣。Imperator 階級訂閱者可同時獲得搖搖車與上述玩具手槍。",
+      "F7C Hornet（大黃蜂）Play Kit：內含玩具手槍與搖搖車，全體訂閱者皆可在訂閱者商店加購此組合包。",
+      "凡於 2026 年 12 月 8 日 20:00 UTC 前維持訂閱即可獲得本月特典；特典在享有三個月獨佔期後，未來目標是開放於遊戲內取得。"
+     ]
+    },
+    {
+     "h": "訂閱者商店福利與周邊折扣",
+     "items": [
+      "實體周邊商店常駐折扣：Centurion 訂閱者享 9 折（10% off），Imperator 訂閱者享 85 折（15% off）。",
+      "訂閱者專屬商店提供自 2014 年以來的歷代所有特典物品，供訂閱者補齊收藏或送禮給非訂閱者好友。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Sakura Sun WowBlast Desperado ‘F7C’ Toy Pistol",
+     "type": "裝備",
+     "note": "12 月 Centurion 與 Imperator 階級訂閱者專屬特典"
+    },
+    {
+     "name": "Hornet Kiddie Ride",
+     "type": "周邊",
+     "note": "12 月 Imperator 階級訂閱者專屬特典微縮搖搖車"
+    },
+    {
+     "name": "F7C Hornet Play Kit",
+     "type": "組合包",
+     "note": "內含玩具手槍與搖搖車，限訂閱者於專屬商店購買"
+    },
+    {
+     "name": "Anvil F7C Hornet Mk II",
+     "type": "船",
+     "note": "12 月訂閱者本月免費試飛船艦"
+    },
+    {
+     "name": "Anvil F7C-M Super Hornet Mk II",
+     "type": "船",
+     "note": "12 月訂閱者本月免費試飛船艦"
+    }
+   ],
+   "official": [
+    "https://robertsspaceindustries.com/store/pledge/browse/merchandise",
+    "https://robertsspaceindustries.com/store/pledge/browse/extras/subscribers-store",
+    "https://robertsspaceindustries.com/pledge/subscriptions"
+   ],
+   "links": [
+    {
+     "label": "📖 Anvil F7C Hornet Mk II（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Anvil+F7C+Hornet+Mk+II"
+    },
+    {
+     "label": "📖 Anvil F7C-M Super Hornet Mk II（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Anvil+F7C-M+Super+Hornet+Mk+II"
+    },
+    {
+     "label": "👕 官方周邊商品",
+     "url": "https://robertsspaceindustries.com/store/pledge/browse/merchandise"
+    },
+    {
+     "label": "🛒 官方商店：飛船",
+     "url": "https://robertsspaceindustries.com/store/pledge/browse/extras/subscribers-store"
+    },
+    {
+     "label": "⭐ 訂閱會員",
+     "url": "https://robertsspaceindustries.com/pledge/subscriptions"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21467",
    "title": "This Week in Star Citizen - November 2, 2026",
@@ -122,6 +224,81 @@
    "promo": [],
    "official": [],
    "links": [],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21448",
+   "title": "Q&A: IAE 2956 New Ships",
+   "title_zh": "IAE 2956 新飛船問答彙整",
+   "summary": "彙整 IAE 2956 登場新船隻（Galaxy、Liberator、Marauder、Hyūn 等）的官方問答與開發細節。",
+   "tag": "新船",
+   "link": "https://robertsspaceindustries.com/comm-link/engineering/21448-Q-A-IAE-2956-New-Ships",
+   "date": "2026-11-25",
+   "time": 1795577939,
+   "image": "https://robertsspaceindustries.com/i/ce45e95b704ba8ace135028519be9c45de59524a/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResidhkUPNYdGVDeqAEZ8uyaeBeDkNodDgdc)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "RSI Galaxy 運作與設計細節",
+     "items": [
+      "駕駛預設控制 3 座遙控砲塔（共 6 個 S5 通用武器掛點），前下層甲板的兩名砲手可接管側邊砲塔以擴大火力覆蓋範圍。",
+      "配備雙 S3 護盾產生器，整體防禦力高於多數同級民用船，但不及 RSI 同尺寸軍用艦艇。",
+      "飛行體感符合次主力艦（Sub-Capital）的重型操控感，尺寸略大於 Perseus（英仙座）。",
+      "內部佈局優化：遙控砲塔座前移以清理通道，艦橋重新設計符合 RSI 家族風格，下層甲板整合了起落架周圍的工程區。",
+      "設有專用貨艙區及 MedGel 罐收納架。",
+      "飛船必須安裝模組，未購買專用模組者將預設配備封閉船體的「基礎模組（Base Module）」。",
+      "基礎模組無升降梯至地面，需利用牽引光束（Tractor Beam）或創意思維載運載具。",
+      "後方機庫具備維修、再補給與加油功能，並擁有 64 SCU 貨物網格。",
+      "未來計劃推出基地建設（Base Building）、製造（Fabrication）與精煉（Refinery）模組。"
+     ]
+    },
+    {
+     "h": "Skylark 與 Anvil Liberator 特性",
+     "items": [
+      "Skylark 擁有比其他艇載機（Snub）更高的護盾與血量，但犧牲了部分機動性。",
+      "Liberator 目前維修、加油與再補給功能限於內部車庫，官方正加緊開發擴展至所有甲板與停機坪的方案。",
+      "作為次主力艦，Liberator 耐久度優於 Drake Ironclad（鐵甲），護盾可保護範圍內的載具（但無法擋下穿透護盾的實體彈藥）。",
+      "武裝配有 S3 飛彈、連動 2x S3 遙控砲塔、獨立 2x S5 人工砲塔、額外 2x S3 遙控砲塔及可自訂的點防禦塔（PDT）。",
+      "前後車庫門開啟時會排空大氣，關閉內部艙門可確保維生系統正常；前甲板傾斜時車輛會自動啟動重力鎖定（Grav-lock）。"
+     ]
+    },
+    {
+     "h": "Drake Marauder 戰鬥機定位",
+     "items": [
+      "Marauder 採用傳統戰鬥機操縱風格，犧牲直線速度以換取轉向靈敏度，與 Buccaneer 做出區隔。",
+      "具備大量駕駛導向的火力掛點，代價是機身耐久度與平均機動性。",
+      "火力超過 Gladius（短劍）的兩倍，但最大總彈藥量較少。"
+     ]
+    },
+    {
+     "h": "Gatac Hyūn 雙功能作業船",
+     "items": [
+      "Hyūn 在 Xi'an 語中代表「部分、角色、功能」，傳承 Gatac 家族的重力配置與設計語彙。",
+      "預設裝備 1 個 S1 Arbor 採礦頭與 2 個 S2 Baler 回收頭（附 S1 Abrade 刮刀模組），以及專屬不可更換的 8 SCU 採礦艙。",
+      "同時兼具採礦與回收功能，刮削速度快但效率較低，且整體容量有限。",
+      "通用貨物網格主要用於存放回收箱，採礦產出僅會自動進入 4 個專用採礦箱埠。",
+      "可透過單獨切換或按「M」鍵切換作業模式，具備 40 SCU 回收緩衝區。",
+      "生活區與作業區物理隔離，內部配有床鋪、廁所、淋浴間與食物製造機等設施。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [
+    {
+     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
+     "url": "news.html#limited-ships"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
    "full": true,
    "detailed": true
   },
@@ -1539,124 +1716,6 @@
     {
      "label": "🆕 2026 新船時間表",
      "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21348",
-   "title": "Anvil Liberator - Load Up Your Loadout",
-   "title_zh": "Anvil Liberator：整裝出發，滿載啟航",
-   "summary": "介紹 Anvil 軍規長程運輸艦 Liberator，具備甲板停機坪與內部載具艙，能運送飛船並提供整補。",
-   "tag": "新船",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21348-Anvil-Liberator",
-   "date": "2026-11-16",
-   "time": 1794758430,
-   "image": "https://robertsspaceindustries.com/i/1eb214161e078cee07c68f0647142fd371a15d84/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskN4rbLbQZWUR4mvx7DtBFKi3o4BMLYbmY)/source.jpg",
-   "sections": [
-    {
-     "h": "任務從甲板展開",
-     "items": [
-      "藉由 Anvil 最新以任務為導向的艦艇，讓你的艦隊航程跨越整個宇宙。",
-      "將戰鬥機、採礦船、打撈船或任何日常作業所需的船艦裝載至甲板上。",
-      "Liberator 負責進行長途躍遷，讓你的艦艇保留補給物資，抵達目的地時隨時可立即投入作業。"
-     ]
-    },
-    {
-     "h": "行動基地：起降停機坪",
-     "items": [
-      "這艘航艦能讓你的選擇發揮最大價值：透過三個外部停機坪將火力、工業與商業能力投送到任何需要之處，內部還能容納兩輛地面載具。",
-      "雙層露天佈局讓你在整備飛船準備升空的同時，地面載具也能維持隨時出動的狀態。"
-     ]
-    },
-    {
-     "h": "邊境航行的燃料：極限航程",
-     "items": [
-      "配備 S3 尺寸的量子引擎（Quantum Drive）帶著你的各類載具穿梭各星系，讓戰機在巡邏時節省燃料，工業船隻抵達新邊境時能立即開工。"
-     ]
-    },
-    {
-     "h": "備足物資，長效駐留：維修、加油與重新裝彈",
-     "items": [
-      "在寬敞的專屬貨艙中攜帶燃料、備用零件與彈藥，讓停機坪與機庫艙保持淨空供載具使用。",
-      "手頭備有充足補給可用於加油、維修與補給彈藥，使艦員在兩次補給返航之間能有更多時間停留在艦上作業。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Anvil Liberator",
-     "type": "船",
-     "note": "軍規長程運輸載具艦，設有三處外部停機坪與內部載具空間"
-    },
-    {
-     "name": "Liberator Paint (Black and copper)",
-     "type": "塗裝",
-     "note": "僅限 Chairman's Club（禮賓部）會員購買"
-    }
-   ],
-   "official": [
-    "https://iae2956.com",
-    "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-   ],
-   "links": [
-    {
-     "label": "🚀 Anvil Liberator（本站介紹）",
-     "url": "ships/anvil-liberator.html"
-    },
-    {
-     "label": "🎪 IAE 2956 官方活動頁",
-     "url": "https://iae2956.com"
-    },
-    {
-     "label": "🎨 官方商店：飛船塗裝",
-     "url": "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21411",
-   "title": "IAE 2956 Origin Jumpworks",
-   "title_zh": "IAE 2956：Origin Jumpworks",
-   "summary": "介紹 IAE 期間展示的 Origin Jumpworks 奢華高科技艦船特色與品牌定位。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21411-IAE-2956-Origin-Jumpworks",
-   "date": "2026-11-14",
-   "time": 1794670287,
-   "image": "https://robertsspaceindustries.com/i/089ce91b99a6c1e004d5f83361ec81e8939087c7/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskqk5FF3gjmQ8QEya378g7uLLyqAdZR9N6)/source.jpg",
-   "sections": [
-    {
-     "h": "Origin Jumpworks",
-     "items": [
-      "深受追求極致奢華與各方面完美工藝的飛行員青睞，Origin Jumpworks 持續在性能與精準度之間打造完美平衡。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
     }
    ],
    "full": true,
