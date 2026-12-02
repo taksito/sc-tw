@@ -25,7 +25,7 @@
         { "id": "ita", "name": "Ita", "designation": "Stanton 1d", "radius_km": 325, "color": "#7c8a6e", "desc": "多岩地形的衛星，適合手持採礦與 ROC 採礦。" }
       ],
       "locations": [
-        { "id": "lorville", "name": "Lorville", "type": "city", "icon": "lorville", "desc": "Hurston 的主城，新手出生點之一。從市區搭電車到 Teasa 太空港取船。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
+        { "id": "lorville", "name": "Lorville", "type": "city", "desc": "Hurston 的主城，新手出生點之一。從市區搭電車到 Teasa 太空港取船。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
         { "id": "everus-harbor", "name": "Everus Harbor", "type": "station", "desc": "Hurston 的軌道太空站，離開 Lorville 後最近的補給點。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] }
       ],
       "lagrange": [
@@ -72,7 +72,7 @@
         { "id": "wala", "name": "Wala", "designation": "Stanton 3b", "radius_km": 283, "color": "#a89e8f", "desc": "岩石衛星，有 ArcCorp 的採礦區與物流設施。" }
       ],
       "locations": [
-        { "id": "area18", "name": "Area18", "type": "city", "icon": "area18", "desc": "ArcCorp 的主城，新手出生點之一，商店最多。從 Riker 太空港出發。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
+        { "id": "area18", "name": "Area18", "type": "city", "desc": "ArcCorp 的主城，新手出生點之一，商店最多。從 Riker 太空港出發。", "services": ["landing","hangar","refuel","repair","rearm","shops","medical","cargo"] },
         { "id": "baijini", "name": "Baijini Point", "type": "station", "desc": "ArcCorp 的軌道太空站。", "services": ["landing","refuel","repair","rearm","shops","medical","cargo"] }
       ],
       "lagrange": [
