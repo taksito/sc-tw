@@ -97,6 +97,7 @@ class ComponentManager {
                             <li><a href="${prefix}flight-controls.html">• ③ 操作與儀表板</a></li>
                             <li><a href="${prefix}flight-quantum.html">• ④ 星圖與量子航行</a></li>
                             <li><a href="${prefix}quantum-common-locations.html" class="sub-sub">↳ 常用量子地點</a></li>
+                            <li><a href="${prefix}starmap.html" class="sub-sub">↳ 3D 星系圖</a></li>
                             <li><a href="${prefix}flight-landing.html">• ⑤ 降落</a></li>
                             <li><a href="${prefix}initialflight.html">• ⑥ 實戰練習</a></li>
                         </ul>
@@ -146,6 +147,7 @@ class ComponentManager {
                         </div>
                         <ul class="submenu">
                             <li><a href="${prefix}stanton-intro.html">• Stanton 星系</a></li>
+                            <li><a href="${prefix}starmap.html" class="sub-sub">↳ 3D 星系圖</a></li>
                             <li><a href="${prefix}pyro-intro.html">• Pyro 星系</a></li>
                             <li><a href="${prefix}pyro-cz.html" class="sub-sub">↳ 爭奪區攻略 (CZ)</a></li>
                             <li><a href="${prefix}nyx-intro.html">• Nyx 星系</a></li>
