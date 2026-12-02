@@ -211,6 +211,7 @@
             <nav class="sm-tabs" aria-label="選擇星系">
                 <a href="starmap.html" data-sys="stanton">Stanton</a>
                 <a href="starmap.html?sys=pyro" data-sys="pyro">Pyro</a>
+                <a href="starmap.html?sys=nyx" data-sys="nyx">Nyx</a>
             </nav>
             <p>拖曳旋轉、滾輪縮放，點選行星、衛星或太空站，就能看到它在哪裡、屬於哪顆星球，以及有哪些服務。</p>
             <p id="sm-note" style="font-size:0.9rem;color:var(--text-muted);margin-top:8px;">📍 行星、L 點休息站與星門的方位對照遊戲內星圖（F2），軌道距離為近似值。行星與衛星的大小、衛星的位置為了方便閱讀有放大調整。</p>
@@ -276,7 +277,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     const TYPE_ZH = {
-        star: '恆星', planet: '行星', 'gas-giant': '氣態巨行星', moon: '衛星',
+        star: '恆星', planet: '行星', planetoid: '大型小行星', 'gas-giant': '氣態巨行星', moon: '衛星',
         city: '主城', station: '軌道太空站', 'outlaw-station': '非法太空站',
         lagrange: 'L 點休息站', belt: '小行星帶', gateway: '星門太空站'
     };
@@ -291,7 +292,7 @@
     const tree = document.getElementById('sm-tree');
 
     // 星系：starmap.html（Stanton）或 starmap.html?sys=pyro
-    const SYS = new URLSearchParams(location.search).get('sys') === 'pyro' ? 'pyro' : 'stanton';
+    const SYS = ['pyro', 'nyx'].includes(new URLSearchParams(location.search).get('sys')) ? new URLSearchParams(location.search).get('sys') : 'stanton';
     document.querySelectorAll('.sm-tabs a').forEach(a => a.classList.toggle('active', a.dataset.sys === SYS));
     const [data, miningData] = await Promise.all([
         fetch(`data/starmap-${SYS}.json`).then(r => r.json()),
@@ -308,7 +309,7 @@
     const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 2000);
     const HOME = { pos: new THREE.Vector3(...(data._meta.home || [-8, 105, 118])), target: new THREE.Vector3(0, 0, 0) };
     document.getElementById('sm-sysname').textContent = data._meta.system;
-    if (SYS !== 'stanton') document.getElementById('sm-note').textContent = '📍 ' + data._meta.note + ' ⚠️ Pyro 沒有法律保護，任何地方都可能被攻擊。';
+    if (SYS !== 'stanton') document.getElementById('sm-note').textContent = '📍 ' + data._meta.note + (SYS === 'pyro' ? ' ⚠️ Pyro 沒有法律保護，任何地方都可能被攻擊。' : '');
     document.title = `3D 星系圖：${data._meta.system} - Star Citizen 繁體中文指南`;
     const srcLink = document.getElementById('sm-src-link');
     if (srcLink && data._meta.sources && data._meta.sources[0]) srcLink.href = data._meta.sources[0].url;
@@ -524,7 +525,7 @@
     }
 
     // 軌道距離換算成畫面距離：Pyro 範圍很大（5～68 Gm），用平方根壓縮，內側行星才不會擠在一起
-    const R = gm => data._meta.scale === 'sqrt' ? Math.sqrt(gm) * 8.3 : gm;
+    const R = gm => data._meta.scale === 'sqrt' ? Math.sqrt(gm) * (data._meta.scale_k || 8.3) : gm;
     const planetSize = km => 0.35 + 0.35 * Math.sqrt(km / 1000);
 
     data.bodies.forEach(b => {
@@ -557,7 +558,7 @@
             const belt = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8a8f9c, size: 0.08 }));
             scene.add(belt);
             const hit = new THREE.Mesh(new THREE.SphereGeometry(0.6), new THREE.MeshBasicMaterial({ visible: false }));
-            const pos = polar(R(b.orbit_gm), 300);
+            const pos = polar(R(b.orbit_gm), b.angle ?? 300);
             hit.position.copy(pos);
             scene.add(hit);
             addObject({ id: b.id, name: b.name, type: 'belt', data: b, path: [data.star.name], pos, mesh: hit, focusDist: 14, always: true });
@@ -638,7 +639,7 @@
                 data: {
                     desc: l.desc || `${b.name} 的 ${l.point} 拉格朗日點。${data.lagrange_info}`,
                     services: l.services || data.lagrange_services,
-                    operator: l.operator, mine: l.mine
+                    operator: l.operator, mine: l.mine, alias: l.alias
                 },
                 path: [data.star.name, b.name + ' ' + l.point], pos: lp, mesh: mk, focusDist: 6, lagrange: true
             });
@@ -672,7 +673,7 @@
             btn.textContent = (o.type === 'moon' ? '🌙 ' : '🪐 ') + o.name;
         }
         btn.dataset.id = o.id;
-        btn.dataset.search = (o.name + ' ' + (o.data.designation || '') + ' ' + TYPE_ZH[o.type] + ' ' + o.path.join(' ')).toLowerCase();
+        btn.dataset.search = (o.name + ' ' + (o.data.alias || '') + ' ' + (o.data.designation || '') + ' ' + TYPE_ZH[o.type] + ' ' + o.path.join(' ')).toLowerCase();
         btn.addEventListener('click', () => select(o.id));
         o.listBtn = btn;
         return btn;
@@ -705,7 +706,7 @@
     // 每個地點對應的挖礦資料名稱寫在星系資料檔的 mine 欄位（L 點對應的是附近的小行星區）
     const MINE_SRC = {};
     objects.forEach(o => { if (o.data && o.data.mine) MINE_SRC[o.id] = o.data.mine; });
-    const SRC_LABEL = { 'Yela Asteroid Belt': 'Yela 小行星帶' };
+    const SRC_LABEL = { 'Yela Asteroid Belt': 'Yela 小行星帶', 'Breaker Stations Large Geode': '碎石站：大型晶洞', 'Breaker Stations Interior': '碎石站：站內（估計值）' };
     const KIND_ZH = { ship: '🚀 飛船採礦', roc: '🚜 ROC 地面車', fps: '⛏️ 手持採礦', harv: '🌿 採集' };
     const ORE_ZH = {
         Quantainium: '量子礦', Beryl: '綠柱石', Gold: '金', Titanium: '鈦', Tungsten: '鎢', Tin: '錫',
@@ -892,6 +893,7 @@
         if (d.designation) extra.push(d.designation);
         if (d.corp) extra.push((SYS === 'stanton' ? '管理企業：' : '管轄：') + d.corp);
         if (d.operator) extra.push('營運：' + d.operator);
+        if (d.alias) extra.push('舊名：' + d.alias);
         if (o.type === 'planet' || o.type === 'gas-giant') extra.push(`衛星 ${d.moons.length} 顆`);
         let html = `<button type="button" class="sm-close" aria-label="關閉">×</button>
             <h3>${escapeHtml(o.name)}</h3>
@@ -992,7 +994,7 @@
 
     const v = new THREE.Vector3();
     // 標籤：全部嘗試顯示，依重要度排序，和已顯示的標籤重疊才隱藏
-    const LABEL_RANK = { star: 1, planet: 2, 'gas-giant': 2, gateway: 3, city: 4, station: 4, 'outlaw-station': 4, belt: 5, lagrange: 6, moon: 7 };
+    const LABEL_RANK = { star: 1, planet: 2, 'gas-giant': 2, planetoid: 2, gateway: 3, city: 4, station: 4, 'outlaw-station': 4, belt: 5, lagrange: 6, moon: 7 };
     function updateLabels() {
         const w = stage.clientWidth, h = stage.clientHeight;
         const cand = [];

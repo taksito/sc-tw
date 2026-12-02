@@ -1,0 +1,178 @@
+{
+  "_meta": {
+    "system": "Nyx",
+    "game_version": "4.10.x",
+    "scale": "sqrt",
+    "scale_k": 1.75,
+    "home": [
+      -10,
+      125,
+      140
+    ],
+    "note": "Nyx 的行星距離與方位目前是估計值（Wiki 只有 Glaciem Ring 約 8 AU），之後會對照遊戲內星圖修正。Nyx 範圍很大，畫面距離用平方根壓縮。",
+    "sources": [
+      {
+        "name": "Star Citizen Wiki：Nyx system",
+        "url": "https://starcitizen.tools/Nyx_system",
+        "license": "CC BY-SA 4.0"
+      }
+    ]
+  },
+  "star": {
+    "id": "nyx",
+    "name": "Nyx",
+    "type": "star",
+    "color": "#fff4e0",
+    "desc": "Nyx 星系的恆星，一顆 F 型主序矮星。Nyx 位在暗星雲邊緣，UEE 沒有宣稱主權，由 People's Alliance（人民聯盟）管理，近年 Vanduul 襲擊越來越多。"
+  },
+  "bodies": [
+    {
+      "id": "nyx-1",
+      "name": "Nyx I",
+      "designation": "Nyx I",
+      "type": "planet",
+      "orbit_gm": 134.6,
+      "angle": 30,
+      "radius_km": 400,
+      "color": "#8c8a86",
+      "corp": "People's Alliance",
+      "desc": "被 Gold Horizon 挖空的無核星球，2954 年成為 Genesis Terraforming 的地球化候選。",
+      "moons": [],
+      "locations": [],
+      "lagrange": []
+    },
+    {
+      "id": "nyx-2",
+      "name": "Nyx II",
+      "designation": "Nyx II",
+      "type": "planet",
+      "orbit_gm": 299.2,
+      "angle": 160,
+      "radius_km": 600,
+      "color": "#c9b56a",
+      "corp": "People's Alliance",
+      "desc": "高壓、酸性、富含二氧化碳雲層的大氣，不值得地球化。",
+      "moons": [],
+      "locations": [],
+      "lagrange": []
+    },
+    {
+      "id": "nyx-3",
+      "name": "Nyx III",
+      "designation": "Nyx III",
+      "type": "gas-giant",
+      "orbit_gm": 748.0,
+      "angle": 280,
+      "radius_km": 3000,
+      "color": "#9fc3d6",
+      "corp": "People's Alliance",
+      "desc": "冰巨星，沒有可呼吸的大氣，也沒有值錢的資源。",
+      "moons": [],
+      "locations": [],
+      "lagrange": []
+    },
+    {
+      "id": "glaciem",
+      "name": "Glaciem Ring",
+      "type": "belt",
+      "orbit_gm": 1196.8,
+      "angle": 200,
+      "color": "#a8b4c4",
+      "desc": "約 8 AU 外的密集小行星帶（Nyx belt alpha），Delamar 與 Levski 就在裡面。星雲加小行星很適合躲藏，Vanduul 走私者任務的廢棄 QV 物流站也在這裡。可以挖到 Savrilium。",
+      "mine": [
+        "Glaciem Ring"
+      ]
+    },
+    {
+      "id": "delamar",
+      "name": "Delamar",
+      "designation": "Glaciem Ring",
+      "type": "planetoid",
+      "orbit_gm": 1196.8,
+      "angle": 115,
+      "radius_km": 150,
+      "color": "#8d8378",
+      "corp": "People's Alliance",
+      "desc": "嚴格說不是行星，而是 Glaciem 小行星帶深處的大型小行星。People's Alliance 總部 Levski 就建在裡面。",
+      "moons": [],
+      "locations": [
+        {
+          "id": "levski",
+          "name": "Levski",
+          "type": "city",
+          "desc": "建在 Delamar 小行星裡的自由城鎮，People's Alliance 總部，也是 Nyx 人口最多的地方。有 Teach's Ship Shop（可買 Hermes 等船）、Grand Barter Bazaar 大市集、精煉甲板、Mercy Hospital（可設重生點）。",
+          "services": [
+            "landing",
+            "refuel",
+            "repair",
+            "rearm",
+            "shops",
+            "medical",
+            "hangar",
+            "cargo"
+          ]
+        }
+      ],
+      "lagrange": []
+    },
+    {
+      "id": "keeger",
+      "name": "Keeger Belt",
+      "type": "belt",
+      "orbit_gm": 1570.8,
+      "angle": 20,
+      "color": "#8a8f9c",
+      "desc": "星系邊緣的小行星帶（Nyx belt beta），有 People's Alliance 的服務站（Station Alpha、Delta、Theta、Lambda）與 QV Breaker 碎石站（碎石機啟動任務）。可以挖到 Savrilium。",
+      "mine": [
+        "Keeger Belt",
+        "Breaker Stations Large Geode",
+        "Breaker Stations Interior"
+      ]
+    }
+  ],
+  "gateways": [
+    {
+      "id": "stanton-gateway-nyx",
+      "name": "Stanton Gateway",
+      "to": "Stanton",
+      "map": "stanton",
+      "orbit_gm": 1421.2,
+      "angle": 330,
+      "desc": "Nyx 這一側的星門太空站，穿過星門前往 Stanton 星系。（位置為估計值）",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ]
+    },
+    {
+      "id": "pyro-gateway-nyx",
+      "name": "Pyro Gateway",
+      "to": "Pyro",
+      "map": "pyro",
+      "orbit_gm": 1421.2,
+      "angle": 240,
+      "desc": "Nyx 這一側的星門太空站，穿過星門前往 Pyro 星系。（位置為估計值）",
+      "services": [
+        "landing",
+        "refuel",
+        "repair",
+        "rearm",
+        "shops",
+        "medical"
+      ]
+    }
+  ],
+  "lagrange_info": "",
+  "lagrange_services": [
+    "landing",
+    "refuel",
+    "repair",
+    "rearm",
+    "shops",
+    "medical"
+  ]
+}

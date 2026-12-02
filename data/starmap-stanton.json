@@ -570,7 +570,8 @@
         "rearm",
         "shops",
         "medical"
-      ]
+      ],
+      "map": "nyx"
     },
     {
       "id": "terra-gateway",

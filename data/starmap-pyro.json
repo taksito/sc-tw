@@ -53,6 +53,15 @@
       ]
     },
     {
+      "id": "pyam-exhang",
+      "name": "PYAM-EXHANG-0-1",
+      "type": "cluster",
+      "orbit_gm": 3.5,
+      "angle": 225,
+      "color": "#8a8f9c",
+      "desc": "Pyrotechnic Amalgamated 的行政機庫（Executive Hangar）小行星基地，位在 Pyro 恆星西南方附近（本圖位置為估計值）。要用從 Checkmate、Orbituary、Ruin Station 取得的電路板／鑰匙卡開門，並且要等機庫計時燈號變綠才能進入。"
+    },
+    {
       "id": "akiro",
       "name": "Akiro Cluster",
       "type": "cluster",
@@ -86,7 +95,7 @@
           "point": "L4",
           "name": "Checkmate",
           "operator": "Rough & Ready",
-          "desc": "Rough & Ready 的太空站，位於 Monox（Pyro II）的 L4 點。原本是給礦工的加油補給站，現在是幫派與不法之徒停留、加油、補給和娛樂的地方。",
+          "desc": "Rough & Ready 的太空站，位於 Monox（Pyro II）的 L4 點。原本是給礦工的加油補給站，現在是幫派與不法之徒停留、加油、補給和娛樂的地方。原本是 Pyrotechnic Amalgamated 的 PYAM-FARSTAT-2-4。",
           "services": [
             "landing",
             "refuel",
@@ -94,7 +103,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "alias": "PYAM-FARSTAT-2-4"
         }
       ]
     },
@@ -322,7 +332,8 @@
             "rearm",
             "shops",
             "medical"
-          ]
+          ],
+          "alias": "PYAM-FARSTAT-5-4"
         },
         {
           "id": "rats-nest",
@@ -464,7 +475,8 @@
         "rearm",
         "shops",
         "medical"
-      ]
+      ],
+      "map": "nyx"
     }
   ],
   "lagrange_info": "",
