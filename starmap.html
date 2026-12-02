@@ -83,11 +83,11 @@
         }
         .sm-label:hover, .sm-label.active { background: rgba(0, 210, 255, 0.25); color: #fff; }
         .sm-label.planet { font-size: 14px; font-weight: 700; font-family: 'Orbitron', sans-serif; }
-        .sm-label.lagrange { color: #a5b4fc; font-size: 11px; }
-        .sm-label.gateway { color: #fbbf24; font-weight: 700; }
-        .sm-label.city { color: #6ee7b7; }
-        .sm-label.station, .sm-label.outlaw-station { color: #7dd3fc; }
-        .sm-label.outlaw-station { color: #fca5a5; }
+        .sm-label.lagrange { font-size: 11px; color: #cbd5e1; }
+        .sm-label.gateway { font-weight: 700; }
+        .sm-label.city, .sm-label.station, .sm-label.outlaw-station, .sm-label.gateway, .sm-label.lagrange { margin-top: -14px; }
+        .sm-icon { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
+        .sm-icon.lg { width: 26px; height: 26px; vertical-align: -8px; margin-right: 8px; }
 
         .sm-toolbar {
             position: absolute;
@@ -211,10 +211,11 @@
         <section class="content-section glass-panel" style="margin-top:24px;">
             <h2 class="text-gradient">怎麼看這張圖</h2>
             <ul class="location-list">
-                <li><strong style="color:#6ee7b7;">綠色</strong>：主城（Lorville、Area18、New Babbage、Orison），新手出生點。</li>
-                <li><strong style="color:#7dd3fc;">藍色</strong>：行星軌道太空站；<strong style="color:#fca5a5;">紅色</strong>：非法太空站 GrimHEX。</li>
-                <li><strong style="color:#a5b4fc;">紫色</strong>：L 點休息站（Rest Stop），長途量子航行的中繼補給點。L3、L4、L5 和行星在同一圈軌道上（L4 在行星前方 60°、L5 在後方 60°、L3 在恆星另一側），L1 在行星內側、L2 在外側。</li>
-                <li><strong style="color:#fbbf24;">金色</strong>：星門太空站，從這裡前往 Pyro、Nyx 或 Terra 星系。</li>
+                <li><img data-icon="city" class="sm-icon lg" alt="">主城（Lorville、Area18、New Babbage、Orison），新手出生點。</li>
+                <li><img data-icon="station" class="sm-icon lg" alt="">行星軌道太空站（Everus Harbor、Seraphim、Baijini Point、Port Tressler）。</li>
+                <li><img data-icon="outlaw-station" class="sm-icon lg" alt="">非法太空站 GrimHEX。</li>
+                <li><img data-icon="lagrange" class="sm-icon lg" alt="">L 點休息站（Rest Stop），長途量子航行的中繼補給點。L3、L4、L5 和行星在同一圈軌道上（L4 在行星前方 60°、L5 在後方 60°、L3 在恆星另一側），L1 在行星內側、L2 在外側。</li>
+                <li><img data-icon="gateway" class="sm-icon lg" alt="">星門太空站，從這裡前往 Pyro、Nyx 或 Terra 星系。</li>
                 <li>在遊戲裡按 <strong>F2</strong> 打開星圖，搜尋同樣的英文名稱即可設為量子航行目的地。詳見 <a href="flight-quantum.html">④ 星圖與量子航行</a>。</li>
             </ul>
         </section>
@@ -251,10 +252,6 @@
     const SERVICE_ZH = {
         landing: '可降落', hangar: '機庫 / 出生點', refuel: '加油', repair: '維修',
         rearm: '補彈', shops: '商店', medical: '醫療', cargo: '貨運中心'
-    };
-    const MARKER_COLOR = {
-        city: 0x6ee7b7, station: 0x7dd3fc, 'outlaw-station': 0xfca5a5,
-        lagrange: 0xa5b4fc, gateway: 0xfbbf24
     };
 
     const stage = document.getElementById('sm-stage');
@@ -326,12 +323,106 @@
         return line;
     }
 
-    function markerMesh(type, size = 0.22) {
-        const geo = type === 'gateway'
-            ? new THREE.TorusGeometry(size * 2.2, size * 0.5, 12, 32)
-            : new THREE.OctahedronGeometry(size);
-        const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: MARKER_COLOR[type] || 0xffffff }));
-        return mesh;
+    // ---------- 圖示：白色線條，風格接近遊戲內星圖 ----------
+    function drawIcon(type) {
+        const c = document.createElement('canvas');
+        c.width = c.height = 128;
+        const g = c.getContext('2d');
+        g.translate(64, 64);
+        g.strokeStyle = '#ffffff';
+        g.fillStyle = '#ffffff';
+        g.lineWidth = 7;
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+        g.shadowColor = 'rgba(120, 200, 255, 0.9)';
+        g.shadowBlur = 10;
+        const circle = (r, fill) => { g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); fill ? g.fill() : g.stroke(); };
+        const backdrop = r => { g.save(); g.shadowBlur = 0; g.fillStyle = 'rgba(5, 11, 20, 0.75)'; circle(r, true); g.restore(); };
+
+        if (type === 'city') {
+            // 外框圓 + 城市天際線
+            backdrop(56);
+            circle(52);
+            g.beginPath();
+            g.moveTo(-34, 26);
+            g.lineTo(-34, -2); g.lineTo(-20, -2); g.lineTo(-20, 26);
+            g.moveTo(-14, 26);
+            g.lineTo(-14, -30); g.lineTo(2, -38); g.lineTo(2, 26);
+            g.moveTo(8, 26);
+            g.lineTo(8, -14); g.lineTo(22, -14); g.lineTo(22, 26);
+            g.moveTo(28, 26);
+            g.lineTo(28, 4); g.lineTo(36, 4); g.lineTo(36, 26);
+            g.moveTo(-42, 26); g.lineTo(42, 26);
+            g.stroke();
+        } else if (type === 'station' || type === 'lagrange') {
+            // 太空站：圓環 + 中心艙 + 四根輻條 + 對接臂
+            backdrop(56);
+            circle(40);
+            circle(12, true);
+            g.beginPath();
+            for (let i = 0; i < 4; i++) {
+                const a = i * Math.PI / 2 + Math.PI / 4;
+                g.moveTo(Math.cos(a) * 14, Math.sin(a) * 14);
+                g.lineTo(Math.cos(a) * 40, Math.sin(a) * 40);
+            }
+            g.moveTo(0, -40); g.lineTo(0, -54);
+            g.moveTo(0, 40); g.lineTo(0, 54);
+            g.stroke();
+            if (type === 'lagrange') {
+                // L 點休息站：外加菱形框
+                g.beginPath();
+                g.moveTo(0, -60); g.lineTo(60, 0); g.lineTo(0, 60); g.lineTo(-60, 0); g.closePath();
+                g.lineWidth = 4;
+                g.stroke();
+            }
+        } else if (type === 'outlaw-station') {
+            // 非法太空站：不規則岩石外框 + 中心艙 + 警示驚嘆號
+            backdrop(56);
+            g.beginPath();
+            const pts = [[0, -50], [34, -36], [50, -4], [40, 34], [6, 50], [-32, 40], [-50, 6], [-38, -32]];
+            pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+            g.closePath();
+            g.stroke();
+            g.beginPath();
+            g.moveTo(0, -26); g.lineTo(0, 8);
+            g.stroke();
+            g.beginPath(); g.arc(0, 24, 5, 0, Math.PI * 2); g.fill();
+        } else if (type === 'gateway') {
+            // 星門：雙層圓環 + 漩渦
+            backdrop(60);
+            circle(54);
+            g.lineWidth = 4;
+            circle(42);
+            g.lineWidth = 6;
+            for (let i = 0; i < 3; i++) {
+                const a = i * Math.PI * 2 / 3;
+                g.beginPath();
+                g.arc(0, 0, 26, a, a + Math.PI / 1.8);
+                g.stroke();
+            }
+            circle(6, true);
+        }
+        return c;
+    }
+
+    const iconCache = {};
+    function iconTexture(type) {
+        if (!iconCache[type]) {
+            const tex = new THREE.CanvasTexture(drawIcon(type));
+            tex.colorSpace = THREE.SRGBColorSpace;
+            iconCache[type] = tex;
+        }
+        return iconCache[type];
+    }
+    const ICON_SIZE = { city: 0.05, station: 0.045, 'outlaw-station': 0.045, lagrange: 0.034, gateway: 0.055 };
+    function markerMesh(type) {
+        const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: iconTexture(type), sizeAttenuation: false, depthTest: false, transparent: true
+        }));
+        const k = ICON_SIZE[type] || 0.04;
+        sprite.scale.set(k, k, 1);
+        sprite.renderOrder = 10;
+        return sprite;
     }
 
     // ---------- 物件與標籤 ----------
@@ -435,7 +526,7 @@
             } else {
                 lPos = pPos.clone().add(polar(r + 0.7, 200, 0.2));
             }
-            const mk = markerMesh(loc.type, loc.type === 'city' ? 0.12 : 0.14);
+            const mk = markerMesh(loc.type);
             mk.position.copy(lPos);
             scene.add(mk);
             const parentName = loc.parent ? byId[loc.parent].name : null;
@@ -452,7 +543,7 @@
         };
         (b.lagrange || []).forEach(l => {
             const lp = lagrangePos[l.point];
-            const mk = markerMesh('lagrange', 0.45);
+            const mk = markerMesh('lagrange');
             mk.position.copy(lp);
             scene.add(mk);
             addObject({
@@ -465,19 +556,30 @@
 
     data.gateways.forEach(gw => {
         const gPos = polar(gw.orbit_gm, gw.angle, 1.5);
-        const mk = markerMesh('gateway', 0.6);
+        const mk = markerMesh('gateway');
         mk.position.copy(gPos);
-        mk.lookAt(0, 0, 0);
         scene.add(mk);
         addObject({ id: gw.id, name: gw.name, type: 'gateway', data: gw, path: [data.star.name], pos: gPos, mesh: mk, focusDist: 8, always: true });
     });
 
     // ---------- 清單 ----------
+    const iconURLs = {};
+    const iconURL = type => iconURLs[type] || (iconURLs[type] = drawIcon(type).toDataURL());
+    document.querySelectorAll('[data-icon]').forEach(img => { img.src = iconURL(img.dataset.icon); });
     function listButton(o, level) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'sm-item' + (level ? ' lvl2' : '');
-        btn.textContent = (o.type === 'city' ? '🏙️ ' : o.type === 'moon' ? '🌙 ' : o.type === 'lagrange' ? '◆ ' : o.type === 'gateway' ? '🌀 ' : o.type === 'station' || o.type === 'outlaw-station' ? '🛰️ ' : '🪐 ') + o.name;
+        if (ICON_SIZE[o.type]) {
+            const img = document.createElement('img');
+            img.src = iconURL(o.type);
+            img.alt = '';
+            img.className = 'sm-icon';
+            btn.appendChild(img);
+            btn.appendChild(document.createTextNode(o.name));
+        } else {
+            btn.textContent = (o.type === 'moon' ? '🌙 ' : '🪐 ') + o.name;
+        }
         btn.dataset.id = o.id;
         btn.dataset.search = (o.name + ' ' + (o.data.designation || '') + ' ' + TYPE_ZH[o.type] + ' ' + o.path.join(' ')).toLowerCase();
         btn.addEventListener('click', () => select(o.id));
@@ -648,6 +750,8 @@
                 if (o.lagrange) visible = camera.position.distanceTo(o.pos) < 40;
                 else visible = near;
             }
+            // 主城與軌道站圖示：拉遠時隱藏，避免全星系畫面擠在行星上
+            if (o.type === 'city' || o.type === 'station' || o.type === 'outlaw-station') o.mesh.visible = visible;
             v.copy(o.pos).project(camera);
             if (!visible || v.z > 1) { o.label.style.display = 'none'; return; }
             o.label.style.display = '';
@@ -668,13 +772,6 @@
             controls.target.lerpVectors(flight.fromTarget, flight.toTarget, k);
             if (flight.t >= 1) flight = null;
         }
-        objects.forEach(o => {
-            if (o.type === 'lagrange' || o.type === 'station' || o.type === 'outlaw-station') o.mesh.rotation.y += dt;
-            // L 點與星門標記：遠看放大、近看縮小，避免擋住畫面
-            if (o.type === 'lagrange' || o.type === 'gateway') {
-                o.mesh.scale.setScalar(THREE.MathUtils.clamp(camera.position.distanceTo(o.pos) / 80, 0.25, 1.3));
-            }
-        });
         controls.update();
         renderer.render(scene, camera);
         updateLabels();
