@@ -1,7 +1,48 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-02 11:45",
+ "updated": "2026-12-03 11:23",
  "items": [
+  {
+   "id": "21469",
+   "title": "Roadmap Roundup - December 2, 2026",
+   "title_zh": "路線圖更新總結 - 2026 年 12 月 2 日",
+   "summary": "彙整 Alpha 5.0 與 5.1 最新開發動向，包含 Wikelo 飛船獎勵、科學公會任務及多款武器重製資訊。",
+   "tag": "開發進度",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21469-Roadmap-Roundup-December-2-2026",
+   "date": "2026-12-03",
+   "time": 1796249482,
+   "image": "https://robertsspaceindustries.com/i/ef51f8242cbf2b96c2c17c8b93ac9ec635b472b7/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResee9oKGGkX6kdnAueTV94PcLkJ7k4GTbJe)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "Alpha 5.0",
+     "items": [
+      "新增 Wikelo 飛船獎勵：Aegis Tiburon（配有獨特基礎塗裝與升級組件，作為完成 Wikelo's Emporium 新合約的獎勵，狀態已設為「已確定」）。",
+      "新增 Wikelo 飛船獎勵：Drake Pitbull（配有獨特基礎塗裝與升級組件，作為完成 Wikelo's Emporium 新合約的獎勵）。",
+      "新增 Wikelo 飛船獎勵：Drake Ironclad（鐵甲）（配有獨特基礎塗裝與升級組件，作為完成 Wikelo's Emporium 新合約的獎勵）。",
+      "新增 Wikelo 飛船獎勵：Drake Ironclad Assault（鐵甲）（配有獨特基礎塗裝與升級組件，作為完成 Wikelo's Emporium 新合約的獎勵）。",
+      "新增 Wikelo 飛船獎勵：MISC Starlite（配有獨特基礎塗裝與升級組件，作為完成 Wikelo's Emporium 新合約的獎勵）。",
+      "爭奪區：新增 Origin M80 行政飛船，作為解鎖行政機庫並完成爭奪區的獎勵。"
+     ]
+    },
+    {
+     "h": "Alpha 5.1",
+     "items": [
+      "科學公會任務包：實裝全新科學公會任務，讓玩家能在多個地點進行科學研究、回收珍貴數據、測試實驗裝備並支援研究行動（狀態設為「暫定」）。",
+      "Associated Science & Development 霰彈槍：實裝來自 ASD 的全新霰彈槍，具備兩種基於熱能的射擊模式（隨著熱量累積可增加彈丸數量或提升精準度），並可與 ASD 步槍共用電池。",
+      "Joker Engineering 醫療手槍：實裝來自 Joker Engineering 的 JOKR 手槍，這款獨特副武器可超溫加熱醫療膠造成傷害，同時能使用現有醫療罐進行自我治療。",
+      "Hurston Dynamics 雷射連發槍美術重製（S1-3）：更新 Size 1 至 3 尺寸雷射連發槍的視覺風格與幾何模型。",
+      "Gallenson Tactical Systems 彈道加農砲美術重製（S1-3）：更新 Size 1 至 3 尺寸彈道加農砲的視覺風格與幾何模型。",
+      "Behring 雷射加農砲美術重製（S4-6）：更新 Size 4 至 6 尺寸雷射加農砲的視覺風格與幾何模型。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21312",
    "title": "December 2026 Subscriber Promotions",
@@ -1661,57 +1702,6 @@
     {
      "label": "🚀 Anvil Liberator（本站介紹）",
      "url": "ships/anvil-liberator.html"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21410",
-   "title": "IAE 2956 Anvil Aerospace",
-   "title_zh": "IAE 2956：Anvil Aerospace 與 Liberator 運輸艦",
-   "summary": "介紹 Anvil Aerospace 推出的軍規長程露天運輸艦 Liberator，為小型船艦提供遠程投送能力。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21410-IAE-2956-Anvil-Aerospace",
-   "date": "2026-11-16",
-   "time": 1794758430,
-   "image": "https://robertsspaceindustries.com/i/96124669b269b11b675acca04d862f5f2ca68746/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseNTGAXs12YwEh5WBumusP6chJdCu7o7bC)/source.jpg",
-   "sections": [
-    {
-     "h": "Anvil Aerospace 與 Liberator",
-     "items": [
-      "作為軍事製造業的巨頭，Anvil Aerospace 始終追求超越極限，今年隆重呈現其長程露天運輸艦 Liberator。",
-      "賦予小型船艦如同軍用航艦般的續航範圍，同時為接下來的任務保留寶貴的補給儲備。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Anvil Liberator",
-     "type": "船",
-     "note": "軍規長程露天運輸艦"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "🚀 Anvil Liberator（本站介紹）",
-     "url": "ships/anvil-liberator.html"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
     },
     {
      "label": "🆕 2026 新船時間表",
