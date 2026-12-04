@@ -1,7 +1,82 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-03 11:23",
+ "updated": "2026-12-04 12:51",
  "items": [
+  {
+   "id": "21470",
+   "title": "Twitch Drops: Luminalia 2956",
+   "title_zh": "Twitch 掉寶活動：Luminalia 2956",
+   "summary": "觀看或訂閱 Twitch 指定實況即可免費獲得節慶毛衣與 Banu 特製小刀，快綁定帳號領取遊戲獎勵！",
+   "tag": "活動",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21470-Twitch-Drops-Luminalia-2956",
+   "date": "2026-12-04",
+   "time": 1796323799,
+   "image": "https://robertsspaceindustries.com/i/1e9c6994bc112518f15db3cd1e6716a2e8357338/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskpXNZgLSo9oc6rQyjWHvu3cmBjg6gm86S)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "活動簡介與獎勵內容",
+     "items": [
+      "節慶季節來臨，12 月 10 日至 1 月 2 日期間將舉辦節慶 Twitch 掉寶（Twitch Drops）活動。",
+      "觀看任何啟用掉寶的《Star Citizen》實況滿 2 小時，即可解鎖「Piconalia Sweater」毛衣。",
+      "觀看滿 4 小時，可解鎖並將「Good Gift Sweater」毛衣加入您的衣櫃。",
+      "在活動期間訂閱參與活動的實況主，可解鎖「Myondo Knife」——一把由 Banu 工藝打造、具備弧形設計、細緻鍛造紋理與鑲嵌寶石柄頭的獨特刀刃。"
+     ]
+    },
+    {
+     "h": "活動時間與參與規則",
+     "items": [
+      "本次掉寶活動期間為 2026 年 12 月 10 日至 2027 年 1 月 2 日。",
+      "觀看時數獎勵：觀看任何標記有「Drops Enabled（已啟用掉寶）」的《Star Citizen》直播達到指定時間即可解鎖。",
+      "訂閱獎勵：在創作者直播《Star Citizen》期間，購買新的定期訂閱或贈送訂閱給參與活動的內容創作者。可透過聊天室旁的掉寶面板確認訂閱進度。",
+      "請注意：Prime 訂閱、現有訂閱的自動續訂以及訂閱代幣（sub tokens）均不計入訂閱獎勵資格。",
+      "達成條件後，請在 Twitch 的掉寶庫存頁面點擊「領取（Claim）」，物品將在不久後發送至您的 RSI 機棚（Hangar）。",
+      "任何於 12 月 10 日起選擇加入 Twitch 掉寶活動的社群實況主，其觀眾皆可透過觀看獲得獎勵。"
+     ]
+    },
+    {
+     "h": "如何綁定 Twitch 與 RSI 帳號",
+     "items": [
+      "登入 RSI 官方網站，進入帳號控制台（Account Dashboard）。",
+      "點擊設定（Settings），然後選擇「已連結帳號（Linked Accounts）」。",
+      "在已連結帳號設定中，點選 Twitch 按鈕，頁面將跳轉至 Twitch 登入畫面。",
+      "登入您的 Twitch 帳號並在提示出現時授權連線。",
+      "完成綁定後，即可開始觀看啟用掉寶的實況並賺取獎勵。"
+     ]
+    },
+    {
+     "h": "常見問題（FAQ）",
+     "items": [
+      "不需要 Amazon Luna 或 Prime Gaming，只要使用綁定 RSI 帳號的一般 Twitch 帳號即可參加。",
+      "您可以隨時在 RSI 帳號設定的「已連結帳號」中解除 Twitch 帳號綁定，並隨時重複流程重新連結。",
+      "每個 RSI 帳號只能綁定一個 Twitch 帳號，反之亦然。若要連接其他帳號，必須先解除先前的綁定。",
+      "若獎勵未入庫，請先確認：綁定了正確的帳號、使用已綁定的 Twitch 帳號觀看或訂閱、已在 Twitch 上點擊領取，並登入了正確的 RSI 帳號。",
+      "若 Twitch 顯示已解鎖但在遊戲中遲遲未出現，請聯繫玩家客服（Player Support）尋求協助。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Piconalia Sweater",
+     "type": "裝備",
+     "note": "觀看啟用掉寶的實況滿 2 小時即可免費解鎖的節慶毛衣"
+    },
+    {
+     "name": "Good Gift Sweater",
+     "type": "裝備",
+     "note": "觀看啟用掉寶的實況滿 4 小時即可免費解鎖的節慶毛衣"
+    },
+    {
+     "name": "Myondo Knife",
+     "type": "裝備",
+     "note": "活動期間訂閱或贈訂參與活動的實況主即可解鎖的 Banu 工藝小刀"
+    }
+   ],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21469",
    "title": "Roadmap Roundup - December 2, 2026",
@@ -1665,47 +1740,6 @@
     {
      "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
      "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21452",
-   "title": "Star Citizen | Behind the Ships: Anvil Liberator",
-   "title_zh": "Star Citizen｜艦船幕後：Anvil Liberator",
-   "summary": "介紹 Anvil Liberator 運輸載具艦的設計與在宇宙中的後勤運輸定位。",
-   "tag": "影片",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21452-Star-Citizen-Behind-The-Ships-Anvil-Liberator",
-   "date": "2026-11-16",
-   "time": 1794758910,
-   "image": "https://robertsspaceindustries.com/i/a538b4db1c9a566c44dc3dd8c4f84dbf6674c41b/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjBFHVSVsFr8VWx8QBL3P8bDjB9LXSMMVG)/source.jpg",
-   "sections": [
-    {
-     "h": "Anvil Liberator 艦船介紹",
-     "items": [
-      "整裝待發，一起了解 Liberator 為宇宙帶來了什麼，以及你的艦隊能為 Liberator 裝載些什麼。",
-      "它被稱為後勤強權絕非浪得虛名。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Anvil Liberator",
-     "type": "船",
-     "note": "大型後勤運輸載具艦"
-    }
-   ],
-   "official": [],
-   "links": [
-    {
-     "label": "🚀 Anvil Liberator（本站介紹）",
-     "url": "ships/anvil-liberator.html"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
     }
    ],
    "full": true,
