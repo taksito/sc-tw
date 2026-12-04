@@ -1,7 +1,38 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-04 12:51",
+ "updated": "2026-12-05 06:46",
  "items": [
+  {
+   "id": "21478",
+   "title": "Behind the Ships - Ground Vehicles in Alpha 5.0",
+   "title_zh": "艦船幕後：Alpha 5.0 地面載具改進",
+   "summary": "介紹 Alpha 5.0 中針對地面載具進行的各項體驗升級與未來改進計畫。",
+   "tag": "影片",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21478-Behind-The-Ships",
+   "date": "2026-12-04",
+   "time": 1796399101,
+   "image": "https://robertsspaceindustries.com/i/0818491477236b62ba0eda9b1b7b700202771177/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskkBozEkBNyfFwMeMk3xgrBefcwhEvJvkW)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "地面載具的未來發展",
+     "items": [
+      "地面載具在宇宙中扮演著重要角色，但以往並未完全發揮出其潛力。",
+      "深入了解 Alpha 5.0 中所採取的下一步計畫，全面改善所有玩家的地面行駛體驗。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [
+    {
+     "label": "📡 PTU 更新追蹤台",
+     "url": "ptu-tracker.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21470",
    "title": "Twitch Drops: Luminalia 2956",
@@ -1688,43 +1719,6 @@
      "items": [
       "Tumbril Land Systems 的地面載具陣容持續為所有執行行星突擊任務的人員提供強力支援。",
       "無論你需要防空平台、堅固的沙丘越野車、速度機器還是重型裝甲戰鬥坦克，Tumbril 都能全方位滿足你的地面作戰需求。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21409",
-   "title": "IAE 2956 Crusader Industries",
-   "title_zh": "IAE 2956 Crusader Industries 品牌展出",
-   "summary": "介紹 IAE 期間 Crusader Industries 的品牌精神與造船理念。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21409-IAE-2956-Crusader-Industries",
-   "date": "2026-11-16",
-   "time": 1794844370,
-   "image": "https://robertsspaceindustries.com/i/e9ad90b657a73a9d6ee240172a05a2e02c7d22d0/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskCsoRDPPhCJeuzSLZ3sAoeZ79RoTj7aGE)/source.jpg",
-   "sections": [
-    {
-     "h": "Crusader Industries",
-     "items": [
-      "大膽的工程技術與極具辨識度的美學風格，使 Crusader Industries 成為工業與民用領域的進步燈塔。",
-      "憑藉雄心勃勃的設計理念與對各層面創新的堅持，Crusader 持續引領著現代造船業的未來。"
      ]
     }
    ],
