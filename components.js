@@ -70,6 +70,7 @@ class ComponentManager {
                 <ul class="sidebar-nav">
                     <li><a href="${prefix}index.html">🏠 首頁</a></li>
                     <li><a href="${prefix}about-sc.html">🌌 星際公民是什麼？</a></li>
+                    <li><a href="${prefix}starter.html">🗺️ 新手帶路</a></li>
                     <li><a href="${prefix}faq.html">❓ 新手常見問題</a></li>
                     <li><a href="${prefix}blog.html">📝 塔克 Blog</a></li>
                     <li><a href="${prefix}ctinput1.html">⌨️ 中文化與輸入</a></li>
