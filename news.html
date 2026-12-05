@@ -41,15 +41,35 @@
         .nw-card { border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,0.03); }
         .nw-card h4 { margin: 0 0 2px; color: var(--primary); font-size: 1.05rem; }
         .nw-card .zh { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+        .vd-card { border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(0,0,0,0.3); margin-bottom: 14px; overflow: hidden; }
+        .vd-card summary { list-style: none; cursor: pointer; padding: 14px; display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: start; }
+        .vd-card summary::-webkit-details-marker { display: none; }
+        .vd-card[open] summary { border-bottom: 1px solid var(--glass-border); background: rgba(0,210,255,0.05); }
+        .vd-card summary img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+        .vd-card h3 { font-size: 1.05rem; margin: 6px 0 4px; color: var(--text-main); }
+        .vd-body { padding: 4px 20px 18px; }
+        .vd-body h4 { font-size: 1rem; margin: 16px 0 8px; color: var(--accent); }
+        .vd-body ul { list-style: disc; margin-left: 20px !important; }
+        .vd-body li { margin-bottom: 6px !important; }
+        a.vd-card { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 14px; color: inherit; text-decoration: none; }
+        a.vd-card:hover { border-color: var(--primary); }
+        a.vd-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+        @media (max-width: 560px) { .vd-card summary, a.vd-card { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <main>
         <section class="hero glass-panel">
             <h1>📰 <span class="text-gradient">官方最新消息展望台</span></h1>
-            <p style="margin-top: 15px;">CIG 官方公布的活動、展覽與重大消息。下方是最新的官方公告（完整中文翻譯在 <a href="official-news.html">官方消息追蹤台</a>）。已經結束的活動（例如 IAE 2956）整理在 <a href="archive.html">過往資料</a>。</p>
+            <p style="margin-top: 15px;">CIG 官方公布的活動、展覽與重大消息，以及官方 YouTube 新影片的中文重點。下方是最新的官方公告（完整中文翻譯在 <a href="official-news.html">官方消息追蹤台</a>）。已經結束的活動（例如 IAE 2956）整理在 <a href="archive.html">過往資料</a>。</p>
         </section>
 
+
+        <section class="content-section glass-panel" id="videos">
+            <h2 class="text-gradient">🎬 官方影片重點</h2>
+            <p class="feed-meta" id="vd-updated">Star Citizen 官方 YouTube 頻道的新影片，每 3 小時自動檢查，整理成中文重點。點卡片展開。</p>
+            <div id="vd-list"><p class="feed-meta">讀取中…</p></div>
+        </section>
 
         <section class="content-section glass-panel nw-article" id="alpha5-ground-vehicles">
             <div><span class="nw-tag">官方影片</span><span class="nw-tag">Alpha 5.0</span><span class="nw-date">2026-12-05</span></div>
@@ -141,6 +161,42 @@
         </div>
     </main>
     <script src="data/news.js?v=20261118" onerror="window.SC_NEWS=null"></script>
+    <script src="data/videos.js?v=20261205" onerror="window.SC_VIDEOS=null"></script>
+    <script>
+        (function () {
+            var box = document.getElementById('vd-list'), d = window.SC_VIDEOS;
+            if (!d || !d.items || !d.items.length) { box.innerHTML = '<p class="feed-meta">目前還沒有資料，第一次自動更新完成後就會出現。</p>'; return; }
+            if (d.updated) document.getElementById('vd-updated').textContent = '最後更新：' + d.updated + '（台灣時間）・每 3 小時自動檢查 Star Citizen 官方 YouTube 頻道，整理成中文重點，點卡片展開。';
+            function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+            var now = Date.now() / 1000, html = '';
+            d.items.forEach(function (it, i) {
+                var isNew = now - (it.time || 0) < 3 * 86400;
+                var top = '<div class="feed-meta">' + (isNew ? '<span class="feed-tag" style="border-color:#ef4444;color:#ef4444">NEW</span>' : '') + '<span class="feed-tag">' + esc(it.tag || '影片') + '</span>' + esc(it.date) + '</div>';
+                var title = it.status === 'done' ? (it.title_zh || it.title) : it.title;
+                var head = '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" decoding="async"><div>' + top + '<h3>' + esc(title) + '</h3>' +
+                    (it.summary ? '<p style="margin:0;font-size:.92rem;color:var(--text-muted)">' + esc(it.summary) + '</p>' : '') +
+                    '<div class="feed-en">' + esc(it.title) + '</div></div>';
+                if (it.manual) { html += '<a class="vd-card" href="' + esc(it.manual) + '">' + head + '</a>'; return; }
+                var body = '';
+                if (it.status !== 'done') body += '<p class="feed-meta">⏳ 中文重點整理中，下一次自動更新後就會出現。</p>';
+                else {
+                    if (it.lead) body += '<p style="margin-top:12px">' + esc(it.lead) + '</p>';
+                    (it.sections || []).forEach(function (s) { body += '<h4>' + esc(s.h) + '</h4><ul>' + s.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; });
+                    if (it.note) body += '<div class="nw-note"><strong>⚠️ 要注意</strong>：' + esc(it.note) + '</div>';
+                }
+                body += '<div class="nw-video" data-v="' + esc(it.id) + '"></div>';
+                body += '<p class="feed-meta" style="margin-top:12px">📺 官方影片：<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>・中文重點由 AI 看影片整理，可能有不精確的地方，請以官方影片為準。</p>';
+                html += '<details class="vd-card"><summary>' + head + '</summary><div class="vd-body">' + body + '</div></details>';
+            });
+            box.innerHTML = html;
+            // 展開時才載入影片播放器
+            box.addEventListener('toggle', function (e) {
+                var c = e.target; if (!c.open) return;
+                var v = c.querySelector('.nw-video[data-v]');
+                if (v && !v.firstChild) v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-v') + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+            }, true);
+        })();
+    </script>
     <script>
         (function () {
             var box = document.getElementById('feed');

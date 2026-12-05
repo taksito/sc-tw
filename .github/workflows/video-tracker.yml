@@ -1,0 +1,62 @@
+name: 官方影片追蹤
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # 每 3 小時檢查一次（UTC）
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/video_update.py'
+      - '.github/workflows/video-tracker.yml'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: '只測試抓清單與整理最新一部，不寫入網站'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-tracker
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 測試
+        if: ${{ inputs.test }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/video_update.py --test
+
+      - name: 檢查新影片並整理重點
+        if: ${{ !inputs.test }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/video_update.py
+
+      - name: 提交更新
+        if: ${{ !inputs.test }}
+        run: |
+          git add data/videos.json data/videos.js 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "沒有新影片"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "官方影片：自動整理新影片重點"
+          git pull --rebase origin main
+          git push
