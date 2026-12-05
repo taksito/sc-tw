@@ -54,6 +54,19 @@
             color: var(--text-muted);
             font-size: 0.92rem;
         }
+        .home-news { padding: 18px 26px; margin-bottom: 40px; }
+        .hn-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+        .hn-head h2 { font-size: 1.2rem; margin: 0; }
+        .hn-more { font-size: 0.9rem; white-space: nowrap; }
+        .hn-list { list-style: none; margin: 0 !important; padding: 0; }
+        .hn-list li { margin: 0 !important; border-top: 1px solid rgba(56,189,248,0.12); }
+        .hn-list li:first-child { border-top: 0; }
+        .hn-list a { display: flex; align-items: baseline; gap: 12px; padding: 9px 2px; color: var(--text-main); text-decoration: none; }
+        .hn-list a:hover .hn-title { color: var(--primary); }
+        .hn-date { flex: none; font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--accent); }
+        .hn-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hn-new { flex: none; background: #ef4444; color: #fff; font-size: 0.7rem; padding: 0 8px; border-radius: 20px; font-weight: 700; }
+        .hn-wait { color: var(--text-muted); font-size: 0.92rem; padding: 6px 0; }
     </style>
 </head>
 <body>
@@ -66,6 +79,14 @@
                 <a href="about-sc.html" class="btn" style="background: transparent; border: 1px solid var(--primary);">星際公民是什麼？</a>
                 <a href="journey.html" class="btn">開始你的旅程</a>
             </div>
+        </section>
+
+        <section class="glass-panel home-news" id="home-news">
+            <div class="hn-head">
+                <h2 class="text-gradient">📢 最新官方公告</h2>
+                <a href="news.html" class="hn-more">更多消息 →</a>
+            </div>
+            <ul class="hn-list" id="hn-list"><li class="hn-wait">讀取中…</li></ul>
         </section>
 
         <section class="glass-panel" id="newbie-path" style="padding: 30px; margin-bottom: 40px;">
@@ -249,6 +270,20 @@
         </section>
     </main>
 
+    <script src="data/news.js?v=20261205" onerror="window.SC_NEWS=null"></script>
+    <script>
+        // 首頁只顯示最新兩則官方公告標題（data/news.js 由「官方最新消息」Action 每 3 小時自動更新）
+        (function () {
+            var box = document.getElementById('hn-list'), d = window.SC_NEWS;
+            if (!d || !d.items || !d.items.length) { document.getElementById('home-news').hidden = true; return; }
+            function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+            var now = Date.now() / 1000;
+            box.innerHTML = d.items.slice().sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 2).map(function (it) {
+                return '<li><a href="official-news.html#n' + esc(it.id) + '"><span class="hn-date">' + esc((it.date || '').slice(5).replace('-', '/')) + '</span>' +
+                    '<span class="hn-title">' + esc(it.title_zh || it.title) + '</span>' + (now - (it.time || 0) < 3 * 86400 ? '<span class="hn-new">NEW</span>' : '') + '</a></li>';
+            }).join('');
+        })();
+    </script>
     <script src="components.js?v=20261202b"></script>
 </body>
 </html>
