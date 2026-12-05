@@ -30,6 +30,17 @@
         .feed-en { font-size: 0.78rem; color: var(--text-muted); opacity: .75; margin-top: 4px; }
         .feed-more { margin-top: 10px; }
         @media (max-width: 560px) { .feed-item { grid-template-columns: 1fr; } }
+        .nw-article h3 { font-size: 1.12rem; margin: 22px 0 10px; color: var(--accent); }
+        .nw-article ul { list-style: disc; margin-left: 22px !important; }
+        .nw-article li { margin-bottom: 7px !important; }
+        .nw-lead { font-size: 1.02rem; line-height: 1.8; }
+        .nw-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--glass-border); margin: 16px 0 6px; }
+        .nw-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .nw-note { margin-top: 16px; padding: 12px 16px; border-radius: 10px; background: rgba(245,158,11,0.08); border-left: 3px solid var(--warning); }
+        .nw-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+        .nw-card { border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,0.03); }
+        .nw-card h4 { margin: 0 0 2px; color: var(--primary); font-size: 1.05rem; }
+        .nw-card .zh { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -39,6 +50,68 @@
             <p style="margin-top: 15px;">CIG 官方公布的活動、展覽與重大消息。下方是最新的官方公告（完整中文翻譯在 <a href="official-news.html">官方消息追蹤台</a>）。已經結束的活動（例如 IAE 2956）整理在 <a href="archive.html">過往資料</a>。</p>
         </section>
 
+
+        <section class="content-section glass-panel nw-article" id="alpha5-ground-vehicles">
+            <div><span class="nw-tag">官方影片</span><span class="nw-tag">Alpha 5.0</span><span class="nw-date">2026-12-05</span></div>
+            <h2 class="text-gradient" style="margin-top:10px;">🚙 Alpha 5.0 地面載具大翻修：全車重新調校，新增 Greycat MFC 與 Anvil Auxilia</h2>
+            <p class="nw-lead">CIG 在官方影片〈Behind the Ships: Ground Vehicles in Alpha 5.0〉說明了 5.0 對地面載具的改動。開發團隊直言，地面載具一直「沒有發揮應有的潛力」：在星球上空快速飛過，和實際開車貼近地表、看著植物與生物從身邊經過，是完全不同的體驗。5.0 除了把所有地面載具重新調校，也替新星球 Nyx I（尼克斯 I）準備了兩台新車。</p>
+            <div class="nw-video"><iframe src="https://www.youtube-nocookie.com/embed/78nAhnbLvns" title="Star Citizen | Behind the Ships: Ground Vehicles in Alpha 5.0" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+            <h3>一、所有地面載具重新調校</h3>
+            <ul>
+                <li><strong>車重變輕</strong>：整體質量調低一些，並修正部分車款的重量配置，開起來更順手。</li>
+                <li><strong>懸吊變硬</strong>：路面回饋更明確，過地形不再軟趴趴。</li>
+                <li><strong>低速更穩、抓地力更高</strong>：比較不會像以前那樣一直打滑。</li>
+                <li><strong>動力收斂</strong>：團隊認為不是賽車的車就不該有「無限馬力」，整體駕駛感更擬真。</li>
+            </ul>
+
+            <h3>二、地形系統一起改：小石頭直接壓過去</h3>
+            <ul>
+                <li><strong>新的岩石散佈系統</strong>（Planet Tech）：石頭和地面物件改依照真實規則分佈，不再是隨機灑在地表，比較容易看出哪裡好開、哪裡該繞路。</li>
+                <li><strong>小碎石不再撞飛車子</strong>：高速行駛時看不清楚的小石頭，現在可以直接輾過去，不會再出現莫名其妙的物理彈飛；大石頭還是會撞到。</li>
+                <li>地點系統（StarKit Tech）也配合調整，讓載具在各種地點更好用。</li>
+            </ul>
+
+            <h3>三、地面載具終於「有理由」開出來</h3>
+            <ul>
+                <li>在植被很密的生態區，船很可能找不到地方降落在任務點旁邊，這時就要停遠一點、改開車過去。</li>
+                <li>有<strong>防空火力</strong>的爭奪區更是如此：建議把船停在防空射程外，再開車進場。</li>
+                <li>團隊也承認還不完美，撞到物件時仍有一些怪問題，會繼續修；不過內部和 PTU 測試的結果不錯。</li>
+            </ul>
+
+            <h3>四、兩台新載具</h3>
+            <div class="nw-cards">
+                <div class="nw-card">
+                    <h4>Greycat MFC</h4>
+                    <div class="zh">灰貓工業 MFC（Mobile Fabrication Center，移動製造中心）</div>
+                    <ul>
+                        <li>MTC、MDC 同底盤的第三台，車尾多了一台<strong>物品製造機</strong>。</li>
+                        <li>可以在任務現場直接<strong>製造或拆解物品</strong>；之後還會有必須當場製造、錯過就沒機會的任務。</li>
+                        <li>操控和 MTC、MDC 很像：四輪驅動、耐操可靠，用料實在但不廉價。</li>
+                        <li>塗裝和 MTC、MDC <strong>互通</strong>。三兄弟分工：MDC 負責防守、MTC 運兵、MFC 製造。</li>
+                    </ul>
+                </div>
+                <div class="nw-card">
+                    <h4>Anvil Auxilia</h4>
+                    <div class="zh">鐵砧航太 Auxilia（HM6 底盤的新成員）</div>
+                    <ul>
+                        <li>HM6 系列原本叫 <strong>Atlas 系列</strong>，因為和 Argo 的 ATLS 動力外骨骼撞名，改名為 HM6；整個系列的塗裝也因此互通。</li>
+                        <li>其他 HM6 偏攻擊（武器、飛彈、運兵），Auxilia 走<strong>後勤支援</strong>：配備<strong>二級醫療床</strong>和物品製造機。</li>
+                        <li>是<strong>第一台有二級醫療床的地面載具</strong>（以前地面只有 Ursa Medivac 的三級醫療床），開到地表就能長時間駐紮。</li>
+                        <li>車身巨大、輪胎很大，看起來就很有壓迫感。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="nw-note">
+                <strong>⚠️ 要注意</strong>：官方提醒，錄影當時 Nyx I 上能生成載具的地點<strong>非常少</strong>，大多要自己用船把車運下去，記得準備能載車的船。
+            </div>
+
+            <h3>五、彩蛋：未來的新載具</h3>
+            <p>影片最後，開發者秀了一張還要很久才會推出的載具概念圖，嘴上說是「一台小傢伙」，但背景其實停著一台大傢伙。</p>
+
+            <p class="feed-meta" style="margin-top:18px;">📺 資料來源：Star Citizen 官方 YouTube〈<a href="https://www.youtube.com/watch?v=78nAhnbLvns" target="_blank" rel="noopener">Behind the Ships: Ground Vehicles in Alpha 5.0</a>〉（2026-12-04 發布），站長依影片內容整理翻譯。載具名稱、功能以遊戲實際上線為準。</p>
+        </section>
 
         <section class="content-section glass-panel" id="auto-news" style="content-visibility: visible;">
             <h2 class="text-gradient">📡 最新官方公告</h2>
