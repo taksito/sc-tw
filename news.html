@@ -41,6 +41,9 @@
         .nw-card { border: 1px solid var(--glass-border); border-radius: 12px; padding: 14px 16px; background: rgba(255,255,255,0.03); }
         .nw-card h4 { margin: 0 0 2px; color: var(--primary); font-size: 1.05rem; }
         .nw-card .zh { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; }
+        .on-filter { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 14px; }
+        .on-filter button { background:transparent; border:1px solid var(--glass-border); color:var(--text-muted); padding:5px 14px; border-radius:20px; cursor:pointer; font-size:0.9rem; }
+        .on-filter button.active { border-color:var(--primary); color:var(--primary); background:rgba(0,210,255,0.08); }
         .vd-card { border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(0,0,0,0.3); margin-bottom: 14px; overflow: hidden; }
         .vd-card summary { list-style: none; cursor: pointer; padding: 14px; display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: start; }
         .vd-card summary::-webkit-details-marker { display: none; }
@@ -61,14 +64,16 @@
     <main>
         <section class="hero glass-panel">
             <h1>📰 <span class="text-gradient">官方最新消息展望台</span></h1>
-            <p style="margin-top: 15px;">CIG 官方公布的活動、展覽與重大消息，以及官方 YouTube 新影片的中文重點。下方是最新的官方公告（完整中文翻譯在 <a href="official-news.html">官方消息追蹤台</a>）。已經結束的活動（例如 IAE 2956）整理在 <a href="archive.html">過往資料</a>。</p>
+            <p style="margin-top: 15px;">CIG 官方公布的活動、展覽與重大消息，以及官方 YouTube 新影片的中文重點。下方「最新消息」把官方公告和官方影片依日期排在一起（公告完整中文翻譯在 <a href="official-news.html">官方消息追蹤台</a>）。已經結束的活動（例如 IAE 2956）整理在 <a href="archive.html">過往資料</a>。</p>
         </section>
 
 
-        <section class="content-section glass-panel" id="videos">
-            <h2 class="text-gradient">🎬 官方影片重點</h2>
-            <p class="feed-meta" id="vd-updated">Star Citizen 官方 YouTube 頻道的新影片，每 3 小時自動檢查，整理成中文重點。點卡片展開。</p>
-            <div id="vd-list"><p class="feed-meta">讀取中…</p></div>
+        <section class="content-section glass-panel" id="timeline" style="content-visibility: visible;">
+            <h2 class="text-gradient">🛰️ 最新消息</h2>
+            <p class="feed-meta" id="tl-updated">RSI 官方公告與官方 YouTube 影片，依日期由新到舊排列，每 3 小時自動更新並翻成中文。</p>
+            <div class="on-filter" id="tl-filter"></div>
+            <div id="tl-list"><p class="feed-meta">讀取中…</p></div>
+            <div class="feed-more"><a class="btn" href="official-news.html" style="background: transparent; border: 1px solid var(--primary);">🛰️ 看全部官方公告（官方消息追蹤台）→</a></div>
         </section>
 
         <section class="content-section glass-panel nw-article" id="alpha5-ground-vehicles">
@@ -133,13 +138,6 @@
             <p class="feed-meta" style="margin-top:18px;">📺 資料來源：Star Citizen 官方 YouTube〈<a href="https://www.youtube.com/watch?v=78nAhnbLvns" target="_blank" rel="noopener">Behind the Ships: Ground Vehicles in Alpha 5.0</a>〉（2026-12-04 發布），站長依影片內容整理翻譯。載具名稱、功能以遊戲實際上線為準。</p>
         </section>
 
-        <section class="content-section glass-panel" id="auto-news" style="content-visibility: visible;">
-            <h2 class="text-gradient">📡 最新官方公告</h2>
-            <p class="feed-meta" id="feed-updated">RSI 官方 Comm-Link 的新文章，每 3 小時自動抓取並翻成中文，點標題看完整中文翻譯。</p>
-            <div class="feed" id="feed"><p class="feed-meta">讀取中…</p></div>
-            <div class="feed-more"><a class="btn" href="official-news.html" style="background: transparent; border: 1px solid var(--primary);">🛰️ 看全部官方消息（官方消息追蹤台）→</a></div>
-        </section>
-
         <section class="content-section glass-panel">
             <h2 class="text-gradient">🔭 之後的消息</h2>
             <p>官方有新的活動或重大公告，會陸續整理到這一頁。改版與 PTU 測試內容請看：</p>
@@ -164,58 +162,58 @@
     <script src="data/videos.js?v=20261205" onerror="window.SC_VIDEOS=null"></script>
     <script>
         (function () {
-            var box = document.getElementById('vd-list'), d = window.SC_VIDEOS;
-            if (!d || !d.items || !d.items.length) { box.innerHTML = '<p class="feed-meta">目前還沒有資料，第一次自動更新完成後就會出現。</p>'; return; }
-            if (d.updated) document.getElementById('vd-updated').textContent = '最後更新：' + d.updated + '（台灣時間）・每 3 小時自動檢查 Star Citizen 官方 YouTube 頻道，整理成中文重點，點卡片展開。';
+            var box = document.getElementById('tl-list'), filt = document.getElementById('tl-filter');
+            var N = window.SC_NEWS, V = window.SC_VIDEOS, items = [];
             function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
-            var now = Date.now() / 1000, html = '';
-            d.items.forEach(function (it, i) {
-                var isNew = now - (it.time || 0) < 3 * 86400;
-                var top = '<div class="feed-meta">' + (isNew ? '<span class="feed-tag" style="border-color:#ef4444;color:#ef4444">NEW</span>' : '') + '<span class="feed-tag">' + esc(it.tag || '影片') + '</span>' + esc(it.date) + '</div>';
-                var title = it.status === 'done' ? (it.title_zh || it.title) : it.title;
-                var head = '<img src="' + esc(it.thumb) + '" alt="" loading="lazy" decoding="async"><div>' + top + '<h3>' + esc(title) + '</h3>' +
-                    (it.summary ? '<p style="margin:0;font-size:.92rem;color:var(--text-muted)">' + esc(it.summary) + '</p>' : '') +
-                    '<div class="feed-en">' + esc(it.title) + '</div></div>';
-                if (it.manual) { html += '<a class="vd-card" href="' + esc(it.manual) + '">' + head + '</a>'; return; }
+            // 同一部影片官方常會再發一篇 Comm-Link，標題一樣的只留影片那則
+            function norm(t) { return String(t || '').replace(/^Star Citizen\s*\|\s*/i, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+            var vids = {};
+            (V && V.items || []).forEach(function (it) { vids[norm(it.title)] = 1; items.push({kind: 'video', time: it.time || 0, it: it}); });
+            (N && N.items || []).forEach(function (it) { if (!vids[norm(it.title)]) items.push({kind: 'news', time: it.time || 0, it: it}); });
+            if (!items.length) { box.innerHTML = '<p class="feed-meta">目前還沒有資料，第一次自動更新完成後就會出現。</p>'; return; }
+            items.sort(function (a, b) { return b.time - a.time; });   // 依日期由新到舊
+            var ups = [N && N.updated, V && V.updated].filter(Boolean).sort();
+            if (ups.length) document.getElementById('tl-updated').textContent = '最後更新：' + ups[ups.length - 1] + '（台灣時間）・RSI 官方公告與官方 YouTube 影片，依日期由新到舊排列，每 3 小時自動更新並翻成中文。';
+            var SHOW = 12, now = Date.now() / 1000, html = '';
+            items.slice(0, SHOW).forEach(function (x) {
+                var it = x.it, isNew = now - x.time < 3 * 86400, video = x.kind === 'video';
+                var badge = video ? '<span class="feed-tag" style="border-color:#f43f5e;color:#f43f5e">🎬 官方影片</span>' : '<span class="feed-tag">📄 官方公告</span>';
+                var top = '<div class="feed-meta">' + (isNew ? '<span class="feed-tag" style="border-color:#ef4444;color:#ef4444">NEW</span>' : '') + badge +
+                    (it.tag ? '<span class="feed-tag" style="border-color:var(--glass-border);color:var(--text-muted)">' + esc(it.tag) + '</span>' : '') + esc(it.date) +
+                    (!video && it.promo && it.promo.length ? '　🛒 有販售內容' : '') + '</div>';
+                var title = video ? (it.status === 'done' ? (it.title_zh || it.title) : it.title) : it.title_zh;
+                var img = video ? it.thumb : it.image;
+                var head = (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()">' : '') + '<div>' + top + '<h3>' + esc(title) + '</h3>' +
+                    (it.summary ? '<p style="margin:0;font-size:.92rem;color:var(--text-muted)">' + esc(it.summary) + '</p>' : '') + '<div class="feed-en">' + esc(it.title) + '</div></div>';
+                var attr = ' data-k="' + x.kind + '"';
+                if (!video) { html += '<a class="vd-card"' + attr + ' href="official-news.html#n' + esc(it.id) + '">' + head + '</a>'; return; }
+                if (it.manual) { html += '<a class="vd-card"' + attr + ' href="' + esc(it.manual) + '">' + head + '</a>'; return; }
                 var body = '';
                 if (it.status !== 'done') body += '<p class="feed-meta">⏳ 中文重點整理中，下一次自動更新後就會出現。</p>';
                 else {
                     if (it.lead) body += '<p style="margin-top:12px">' + esc(it.lead) + '</p>';
-                    (it.sections || []).forEach(function (s) { body += '<h4>' + esc(s.h) + '</h4><ul>' + s.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; });
+                    (it.sections || []).forEach(function (s) { body += '<h4>' + esc(s.h) + '</h4><ul>' + s.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; });
                     if (it.note) body += '<div class="nw-note"><strong>⚠️ 要注意</strong>：' + esc(it.note) + '</div>';
                 }
                 body += '<div class="nw-video" data-v="' + esc(it.id) + '"></div>';
                 body += '<p class="feed-meta" style="margin-top:12px">📺 官方影片：<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + ' ↗</a>・中文重點由 AI 看影片整理，可能有不精確的地方，請以官方影片為準。</p>';
-                html += '<details class="vd-card"><summary>' + head + '</summary><div class="vd-body">' + body + '</div></details>';
+                html += '<details class="vd-card"' + attr + '><summary>' + head + '</summary><div class="vd-body">' + body + '</div></details>';
             });
             box.innerHTML = html;
-            // 展開時才載入影片播放器
+            // 篩選：全部／官方公告／官方影片
+            var opts = [['all', '全部'], ['news', '📄 官方公告'], ['video', '🎬 官方影片']];
+            filt.innerHTML = opts.map(function (o, i) { return '<button type="button"' + (i ? '' : ' class="active"') + ' data-f="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+            filt.addEventListener('click', function (e) {
+                var b = e.target.closest('button'); if (!b) return;
+                filt.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === b); });
+                box.querySelectorAll('.vd-card').forEach(function (c) { c.hidden = !(b.dataset.f === 'all' || c.dataset.k === b.dataset.f); });
+            });
+            // 展開影片時才載入播放器
             box.addEventListener('toggle', function (e) {
                 var c = e.target; if (!c.open) return;
                 var v = c.querySelector('.nw-video[data-v]');
                 if (v && !v.firstChild) v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v.getAttribute('data-v') + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
             }, true);
-        })();
-    </script>
-    <script>
-        (function () {
-            var box = document.getElementById('feed');
-            var d = window.SC_NEWS;
-            if (!d || !d.items || !d.items.length) {
-                box.innerHTML = '<p class="feed-meta">目前還沒有資料，第一次自動更新完成後就會出現。</p>';
-                return;
-            }
-            if (d.updated) document.getElementById('feed-updated').textContent = '最後更新：' + d.updated + '（台灣時間）・每 3 小時自動抓取 RSI 官方 Comm-Link 並翻成中文，點標題看完整中文翻譯。';
-            function esc(t) { var e = document.createElement('div'); e.textContent = t || ''; return e.innerHTML; }
-            var SHOW = 5, html = '';
-            d.items.forEach(function (it, i) {
-                var img = it.image ? '<img src="' + esc(it.image) + '" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '';
-                if (i >= SHOW) return;
-                html += '<a class="feed-item' + (it.image ? '' : ' noimg') + '" href="official-news.html#n' + esc(it.id) + '">' + img +
-                    '<div><div class="feed-meta"><span class="feed-tag">' + esc(it.tag) + '</span>' + esc(it.date) + (it.promo && it.promo.length ? '　🛒 有販售內容' : '') + '</div>' +
-                    '<h3>' + esc(it.title_zh) + '</h3><p>' + esc(it.summary) + '</p><div class="feed-en">' + esc(it.title) + '</div></div></a>';
-            });
-            box.innerHTML = html;
         })();
     </script>
     <script src="components.js?v=20261202b"></script>
