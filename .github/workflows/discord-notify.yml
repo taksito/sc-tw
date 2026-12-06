@@ -1,0 +1,43 @@
+name: Discord 推播
+
+on:
+  workflow_run:
+    workflows: ['官方最新消息', '官方影片追蹤', 'PTU 更新追蹤台']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discord-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # 拿到追蹤台剛提交的最新資料
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 推播新消息到 Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL_PTU: ${{ secrets.DISCORD_WEBHOOK_URL_PTU }}
+        run: python scripts/discord_notify.py
+
+      - name: 記錄已推播的消息
+        run: |
+          git add data/discord-sent.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Discord 推播：記錄已推播的消息"
+          git pull --rebase origin main
+          git push
