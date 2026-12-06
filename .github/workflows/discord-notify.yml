@@ -30,6 +30,9 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_WEBHOOK_URL_PTU: ${{ secrets.DISCORD_WEBHOOK_URL_PTU }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          DISCORD_CHANNEL_ID_PTU: ${{ secrets.DISCORD_CHANNEL_ID_PTU }}
         run: python scripts/discord_notify.py
 
       - name: 記錄已推播的消息
