@@ -65,6 +65,10 @@
         .hn-list a:hover .hn-title { color: var(--primary); }
         .hn-date { flex: none; font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--accent); }
         .hn-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hn-cat { flex: none; font-size: 0.74rem; padding: 1px 9px; border-radius: 20px; border: 1px solid; white-space: nowrap; }
+        .hn-c-news { color: var(--primary); border-color: rgba(0,210,255,0.5); background: rgba(0,210,255,0.08); }
+        .hn-c-video { color: #fb7185; border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.08); }
+        .hn-c-ptu { color: #fbbf24; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
         .hn-new { flex: none; background: #ef4444; color: #fff; font-size: 0.7rem; padding: 0 8px; border-radius: 20px; font-weight: 700; }
         .hn-wait { color: var(--text-muted); font-size: 0.92rem; padding: 6px 0; }
     </style>
@@ -84,7 +88,7 @@
 
         <section class="glass-panel home-news" id="home-news">
             <div class="hn-head">
-                <h2 class="text-gradient">📢 最新官方公告</h2>
+                <h2 class="text-gradient">📢 最新官方消息</h2>
                 <a href="news.html" class="hn-more">更多消息 →</a>
             </div>
             <ul class="hn-list" id="hn-list"><li class="hn-wait">讀取中…</li></ul>
@@ -185,17 +189,35 @@
         </section>
     </main>
 
-    <script src="data/news.js?v=20261205" onerror="window.SC_NEWS=null"></script>
+    <script src="data/news.js?v=20261206" onerror="window.SC_NEWS=null"></script>
+    <script src="data/videos.js?v=20261206" onerror="window.SC_VIDEOS=null"></script>
+    <script src="data/ptu-notes.js?v=20261206" onerror="window.PTU_NOTES=null"></script>
     <script>
-        // 首頁顯示最新 10 則官方公告標題（data/news.js 由「官方最新消息」Action 每 3 小時自動更新）
+        // 首頁最新 10 則：官方公告＋官方影片＋PTU 公告，依時間由新到舊（三個檔案都由 GitHub Actions 自動更新）
         (function () {
-            var box = document.getElementById('hn-list'), d = window.SC_NEWS;
-            if (!d || !d.items || !d.items.length) { document.getElementById('home-news').hidden = true; return; }
+            var box = document.getElementById('hn-list'), N = window.SC_NEWS, V = window.SC_VIDEOS, P = window.PTU_NOTES, items = [];
             function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+            function norm(t) { return String(t || '').replace(/^Star Citizen\s*\|\s*/i, '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+            var vids = {};
+            (V && V.items || []).forEach(function (it) {
+                vids[norm(it.title)] = 1;
+                items.push({cat: 'video', time: +it.time || 0, date: it.date, title: it.status === 'done' ? (it.title_zh || it.title) : it.title, href: 'news.html#timeline'});
+            });
+            (N && N.items || []).forEach(function (it) {
+                if (vids[norm(it.title)]) return;   // 同一部影片的 Comm-Link 不重複列
+                items.push({cat: 'news', time: +it.time || 0, date: it.date, title: it.title_zh || it.title, href: 'official-news.html#n' + it.id});
+            });
+            (P && P.posts || []).forEach(function (it) {
+                items.push({cat: 'ptu', time: +it.time || 0, date: it.date, title: (it.version ? 'Alpha ' + it.version + ' ' + (it.kind || 'PTU') + '：' : '') + (it.highlight || it.title), href: 'ptu-tracker.html'});
+            });
+            if (!items.length) { document.getElementById('home-news').hidden = true; return; }
+            var CAT = {news: ['官方公告', 'hn-c-news'], video: ['官方影片', 'hn-c-video'], ptu: ['PTU 公告', 'hn-c-ptu']};
             var now = Date.now() / 1000;
-            box.innerHTML = d.items.slice().sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 10).map(function (it) {
-                return '<li><a href="official-news.html#n' + esc(it.id) + '"><span class="hn-date">' + esc((it.date || '').slice(5).replace('-', '/')) + '</span>' +
-                    '<span class="hn-title">' + esc(it.title_zh || it.title) + '</span>' + (now - (it.time || 0) < 3 * 86400 ? '<span class="hn-new">NEW</span>' : '') + '</a></li>';
+            items.sort(function (a, b) { return b.time - a.time; });
+            box.innerHTML = items.slice(0, 10).map(function (x) {
+                return '<li><a href="' + esc(x.href) + '"><span class="hn-date">' + esc((x.date || '').slice(5).replace('-', '/')) + '</span>' +
+                    '<span class="hn-cat ' + CAT[x.cat][1] + '">' + CAT[x.cat][0] + '</span>' +
+                    '<span class="hn-title">' + esc(x.title) + '</span>' + (now - x.time < 3 * 86400 ? '<span class="hn-new">NEW</span>' : '') + '</a></li>';
             }).join('');
         })();
     </script>
