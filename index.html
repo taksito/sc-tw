@@ -208,14 +208,16 @@
                 items.push({cat: 'news', time: +it.time || 0, date: it.date, title: it.title_zh || it.title, href: 'official-news.html#n' + it.id});
             });
             (P && P.posts || []).forEach(function (it) {
-                items.push({cat: 'ptu', time: +it.time || 0, date: it.date, title: (it.version ? 'Alpha ' + it.version + ' ' + (it.kind || 'PTU') + '：' : '') + (it.highlight || it.title), href: 'ptu-tracker.html'});
+                items.push({cat: 'ptu', time: +it.time || 0, date: it.date, title: (function (h) { return h && it.version && h.indexOf(it.version) < 0 ? 'Alpha ' + it.version + ' ' + (it.kind || 'PTU') + '：' + h : (h || it.title); })(it.highlight), href: 'ptu-tracker.html'});
             });
             if (!items.length) { document.getElementById('home-news').hidden = true; return; }
             var CAT = {news: ['官方公告', 'hn-c-news'], video: ['官方影片', 'hn-c-video'], ptu: ['PTU 公告', 'hn-c-ptu']};
+            // 日期一律用台灣時間（各來源的 date 欄位時區不一樣，用 time 換算才會和排序一致）
+            function twDate(x) { if (!x.time) return (x.date || '').slice(5).replace('-', '/'); var d = new Date((x.time + 8 * 3600) * 1000); return ('0' + (d.getUTCMonth() + 1)).slice(-2) + '/' + ('0' + d.getUTCDate()).slice(-2); }
             var now = Date.now() / 1000;
             items.sort(function (a, b) { return b.time - a.time; });
             box.innerHTML = items.slice(0, 10).map(function (x) {
-                return '<li><a href="' + esc(x.href) + '"><span class="hn-date">' + esc((x.date || '').slice(5).replace('-', '/')) + '</span>' +
+                return '<li><a href="' + esc(x.href) + '"><span class="hn-date">' + esc(twDate(x)) + '</span>' +
                     '<span class="hn-cat ' + CAT[x.cat][1] + '">' + CAT[x.cat][0] + '</span>' +
                     '<span class="hn-title">' + esc(x.title) + '</span>' + (now - x.time < 3 * 86400 ? '<span class="hn-new">NEW</span>' : '') + '</a></li>';
             }).join('');
