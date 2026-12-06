@@ -69,6 +69,22 @@
         .hn-c-news { color: var(--primary); border-color: rgba(0,210,255,0.5); background: rgba(0,210,255,0.08); }
         .hn-c-video { color: #fb7185; border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.08); }
         .hn-c-ptu { color: #fbbf24; border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
+        .site-search { padding: 18px 26px; margin-bottom: 40px; position: relative; z-index: 5; content-visibility: visible; }
+        .ss-label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .ss-box { position: relative; }
+        #ss-input { width: 100%; box-sizing: border-box; padding: 12px 16px; font-size: 1rem; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.35); color: var(--text-main); outline: none; }
+        #ss-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,210,255,0.15); }
+        .ss-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); list-style: none; margin: 0 !important; padding: 6px; background: rgba(8,14,28,0.97); border: 1px solid var(--glass-border); border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,0.5); max-height: 420px; overflow-y: auto; }
+        .ss-list li { margin: 0 !important; }
+        .ss-list a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text-main); text-decoration: none; }
+        .ss-list a.on, .ss-list a:hover { background: rgba(0,210,255,0.12); }
+        .ss-list b { display: block; font-size: 0.98rem; }
+        .ss-list small { display: block; color: var(--text-muted); font-size: 0.84rem; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ss-list mark { background: rgba(250,204,21,0.25); color: inherit; border-radius: 3px; }
+        .ss-empty { padding: 10px 12px; color: var(--text-muted); font-size: 0.92rem; }
+        .ss-hot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .ss-hot button { background: transparent; border: 1px solid var(--glass-border); color: var(--text-muted); border-radius: 20px; padding: 3px 12px; font-size: 0.85rem; cursor: pointer; }
+        .ss-hot button:hover { border-color: var(--primary); color: var(--primary); }
         .hn-new { flex: none; background: #ef4444; color: #fff; font-size: 0.7rem; padding: 0 8px; border-radius: 20px; font-weight: 700; }
         .hn-wait { color: var(--text-muted); font-size: 0.92rem; padding: 6px 0; }
     </style>
@@ -92,6 +108,15 @@
                 <a href="news.html" class="hn-more">更多消息 →</a>
             </div>
             <ul class="hn-list" id="hn-list"><li class="hn-wait">讀取中…</li></ul>
+        </section>
+
+        <section class="glass-panel site-search" id="site-search">
+            <label for="ss-input" class="ss-label">🔍 找攻略</label>
+            <div class="ss-box">
+                <input id="ss-input" type="search" placeholder="打關鍵字，例如：量子、挖礦、保險、Cutlass、Pyro…" autocomplete="off" spellcheck="false" aria-controls="ss-list" aria-autocomplete="list">
+                <ul id="ss-list" class="ss-list" role="listbox" hidden></ul>
+            </div>
+            <div class="ss-hot" id="ss-hot"></div>
         </section>
         <section class="glass-panel" style="padding: 30px; margin-bottom: 40px;">
             <h2 class="text-gradient" style="font-size: 1.5rem; margin-bottom: 15px;">🧭 本站定位</h2>
@@ -221,6 +246,81 @@
                     '<span class="hn-cat ' + CAT[x.cat][1] + '">' + CAT[x.cat][0] + '</span>' +
                     '<span class="hn-title">' + esc(x.title) + '</span>' + (now - x.time < 3 * 86400 ? '<span class="hn-new">NEW</span>' : '') + '</a></li>';
             }).join('');
+        })();
+    </script>
+    <script src="data/search-index.js?v=20261206" onerror="window.SC_SEARCH=null"></script>
+    <script>
+        // 全站搜尋：打關鍵字列出相關頁面（標題、說明、段落標題），Enter 直接前往第一個結果
+        (function () {
+            var input = document.getElementById('ss-input'), list = document.getElementById('ss-list'), hot = document.getElementById('ss-hot');
+            var PAGES = window.SC_SEARCH || [], cur = -1, res = [];
+            if (!PAGES.length) { document.getElementById('site-search').hidden = true; return; }
+            // 常見同義詞：打其中一個也會找另一個
+            var SYN = [['量子', 'qt', 'quantum'], ['挖礦', '採礦', 'mining', '礦'], ['貨運', '運貨', 'cargo', 'hauling'], ['加油', 'refuel', '燃料'], ['保險', 'insurance', 'lti'],
+                ['戰鬥', 'pvp', 'combat', '戰機'], ['買船', '購買', 'purchase', '商店'], ['中文', '語言包', '輸入'], ['新手', '入門', '開始'], ['pyro', '派羅'], ['nyx', '尼克斯'], ['stanton', '斯坦頓']];
+            function esc(t) { var e = document.createElement('div'); e.textContent = t == null ? '' : String(t); return e.innerHTML; }
+            function terms(q) {
+                var ws = q.toLowerCase().split(/\s+/).filter(Boolean);
+                return ws.map(function (w) { var g = SYN.find(function (s) { return s.some(function (x) { return x === w || (w.length > 1 && x.indexOf(w) === 0); }); }); return g ? [w].concat(g) : [w]; });
+            }
+            function search(q) {
+                var ts = terms(q); if (!ts.length) return [];
+                var out = [];
+                PAGES.forEach(function (p) {
+                    var score = 0, hit = null, T = p.t.toLowerCase(), D = (p.d + ' ' + p.k).toLowerCase(), U = p.u.toLowerCase();
+                    var all = ts.every(function (alts) {
+                        var best = 0;
+                        alts.forEach(function (w) {
+                            if (T.indexOf(w) >= 0) best = Math.max(best, T.indexOf(w) === 0 ? 12 : 9);
+                            if (U.indexOf(w) >= 0) best = Math.max(best, 5);
+                            if (D.indexOf(w) >= 0) best = Math.max(best, 4);
+                            p.h.forEach(function (h) { if (h[0].toLowerCase().indexOf(w) >= 0) { best = Math.max(best, 6); if (!hit) hit = h; } });
+                        });
+                        score += best; return best > 0;
+                    });
+                    if (all) out.push({p: p, s: score, h: hit});
+                });
+                return out.sort(function (a, b) { return b.s - a.s; }).slice(0, 8);
+            }
+            function mark(t, q) {
+                var s = esc(t);
+                q.toLowerCase().split(/\s+/).filter(Boolean).forEach(function (w) {
+                    s = s.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+                });
+                return s;
+            }
+            function href(r) { return r.p.u + (r.h && r.h[1] ? '#' + r.h[1] : ''); }
+            function render() {
+                var q = input.value.trim(); cur = -1;
+                if (!q) { list.hidden = true; return; }
+                res = search(q);
+                list.innerHTML = res.length ? res.map(function (r, i) {
+                    var sub = r.h && r.h[0] !== r.p.t ? '📍 ' + r.h[0] : r.p.d;
+                    return '<li role="option"><a href="' + esc(href(r)) + '" data-i="' + i + '"><b>' + mark(r.p.t, q) + '</b>' + (sub ? '<small>' + mark(sub, q) + '</small>' : '') + '</a></li>';
+                }).join('') : '<li class="ss-empty">找不到「' + esc(q) + '」，換個關鍵字試試，或到 <a href="faq.html">新手常見問題</a> 看看。</li>';
+                list.hidden = false;
+            }
+            function move(d) {
+                var a = list.querySelectorAll('a[data-i]'); if (!a.length) return;
+                cur = (cur + d + a.length) % a.length;
+                a.forEach(function (x, i) { x.classList.toggle('on', i === cur); });
+                a[cur].scrollIntoView({block: 'nearest'});
+            }
+            input.addEventListener('input', render);
+            input.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+                else if (e.key === 'Enter') { e.preventDefault(); if (!res.length) render(); var r = res[cur >= 0 ? cur : 0]; if (r) location.href = href(r); }
+                else if (e.key === 'Escape') { list.hidden = true; }
+            });
+            input.addEventListener('focus', function () { if (input.value.trim()) render(); });
+            document.addEventListener('click', function (e) { if (!e.target.closest('.ss-box')) list.hidden = true; });
+            // 熱門關鍵字
+            ['量子航行', '挖礦', '貨運', '保險', '買船', '中文輸入', 'Pyro', 'Wikelo'].forEach(function (w) {
+                var b = document.createElement('button'); b.type = 'button'; b.textContent = w;
+                b.onclick = function () { input.value = w; render(); input.focus(); };
+                hot.appendChild(b);
+            });
         })();
     </script>
     <script src="components.js?v=20261202b"></script>
