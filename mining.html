@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>挖礦 (Mining) - Star Citizen 繁體中文新手入門教學</title>
-    <meta name="description" content="Star Citizen 挖礦教學：手持採礦、ROC 地面採礦、Golem / Prospector / MOLE 飛船採礦流程、按鍵、雷射頭與模組、精煉與販售。">
+    <meta name="description" content="Star Citizen 挖礦教學（4.10.3）：手持採礦、ROC 地面採礦、Golem / Prospector / MOLE 飛船採礦流程、破碎技巧、礦石品質、雷射頭與模組、精煉、礦價與各礦種好礦點。">
     <link rel="stylesheet" href="styles.css?v=20261110b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,7 +217,8 @@
         <section class="hero glass-panel">
             <h1><span class="text-gradient">挖礦教學</span></h1>
             <p style="margin-top: 15px; line-height: 1.6;">從一把手持採礦槍，到開著採礦船在小行星帶裡找寶。挖礦是星際公民裡最「穩」的賺錢方式之一：不需要打架，節奏自己掌握，學會之後收入很可觀。</p>
-            <p style="margin-top: 10px; font-size: 0.9rem;">本頁內容以 Alpha 4.10 版本為準。遊戲經濟幾乎每個版本都會調整，價格請以遊戲內或 UEX 為準。</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">本頁內容以 Alpha 4.10.3 版本為準（2026 年 12 月更新）。遊戲經濟幾乎每個版本都會調整，價格請以遊戲內或 UEX 為準。</p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">快速跳到：<a href="#technique">破碎技巧</a>・<a href="#quality">礦石品質</a>・<a href="#locations">好礦點</a></p>
             <div style="margin-top: 20px;"><a href="mining-helper.html" class="btn">⛏️ 打開挖礦小幫手：查礦物機率、對照掃描訊號</a></div>
         </section>
 
@@ -285,8 +286,10 @@
 
             <h3 class="text-gradient sub">可以挖的礦石</h3>
             <ul style="list-style-type: disc;">
-                <li><strong>Hadanite</strong>（粉紅色）、<strong>Aphorite</strong>（紫色）、<strong>Dolivine</strong>（綠色）：最常見，在衛星地表與洞穴裡都找得到</li>
-                <li><strong>Janalite</strong>：較稀有、價值較高，常見於 microTech 及其衛星 (Calliope、Clio、Euterpe)、Lyria、Wala 等地</li>
+                <li><strong>Aphorite</strong>（紫色）、<strong>Dolivine</strong>（綠色）：最常見，microTech、Lyria、Wala、Euterpe 等地的洞穴裡大量出現</li>
+                <li><strong>Hadanite</strong>（粉紅色）：價值較高但現在出現率不高（約 6%），Hurston、Ita、Magda、Yela 等地找得到</li>
+                <li><strong>Janalite</strong>：最稀有（約 2%），在 microTech、Lyria、Wala、Euterpe 等地碰運氣</li>
+                <li><strong>Hathor 洞穴</strong>（Stanton）：可以挖到 <strong>Jaclium</strong>、<strong>Saldynium</strong>、<strong>Carinite</strong> 等 4.x 新增的礦物</li>
             </ul>
 
             <h3 class="text-gradient sub">操作步驟</h3>
@@ -352,6 +355,13 @@
                 <li><strong>Beradom</strong>：最容易，新手先練這個</li>
                 <li><strong>Glacosite</strong>：中等難度</li>
                 <li><strong>Feynmaline</strong>：較難，價值也較高</li>
+            </ul>
+            <p><strong>去哪裡挖：</strong>4.1 之後 ROC 的寶石分佈改過，舊攻略的地點不一定準。依 SCMDB 4.10 資料，Pyro 的衛星幾乎是「一顆衛星只出一種寶石」，目標很明確：</p>
+            <ul style="list-style-type: disc;">
+                <li><strong>Beradom</strong>：Pyro I、Pyro III (Bloom)、Fairo (Pyro V-d)；Stanton 的 Hurston 也很多</li>
+                <li><strong>Glacosite</strong>：Monox (Pyro II)、Adir、Vuur；Stanton 的 Euterpe 出現率約 88%</li>
+                <li><strong>Feynmaline</strong>：Pyro IV、Terminus (Pyro VI)、Ignis、Fuego</li>
+                <li><strong>Carinite</strong>：Stanton 的 Hathor 洞穴</li>
             </ul>
 
             <div class="tip warn">
@@ -477,6 +487,41 @@
             </div>
         </section>
 
+        <!-- 破碎技巧 -->
+        <section class="content-section glass-panel" id="technique">
+            <h2 class="text-gradient">🎯 破碎與抽取技巧</h2>
+            <p>學會基本流程之後，真正拉開收入差距的是這些小技巧。以下整理自多篇 4.x 版本的玩家攻略。</p>
+
+            <h3 class="text-gradient sub">掃描：先挑礦，再動手</h3>
+            <ul style="list-style-type: disc;">
+                <li><strong>用 Ping 訊號數字判斷礦種。</strong>每種礦石有固定的雷達訊號值，看數字就能猜出是什麼礦、有幾顆石頭，不用每顆都飛過去看。對照表請用 <a href="mining-helper.html">挖礦小幫手</a>。</li>
+                <li><strong>掃描角度先開大、再縮小。</strong>按 <kbd>V</kbd> 進掃描模式，先用最大角度找方向，再用滾輪縮窄光束鎖定目標。</li>
+                <li><strong>破碎完再 Ping 一次。</strong>可以一次看到所有碎片的成分和品質，只抽值錢的碎片。</li>
+                <li><strong>打不動就走。</strong>抗性太高、你的雷射推不進綠區的礦石，硬打只會浪費時間。附近通常還有別顆。</li>
+            </ul>
+
+            <h3 class="text-gradient sub">破碎：控制能量的訣竅</h3>
+            <ul style="list-style-type: disc;">
+                <li><strong>功率慢慢加。</strong>從低功率開始往上推，看能量條往綠區靠近時就停，不要一開始就開到 100%。</li>
+                <li><strong>距離決定威力。</strong>離礦石越近、雷射越集中；推不動時先靠近一點，太猛時往後退一點，比一直調功率還好控制。</li>
+                <li><strong>不穩定的礦用「點放」。</strong>能量條亂跳的礦石，改成短按、放開、再短按，讓能量一點一點進綠區，比一直按住穩很多。</li>
+                <li><strong>主動模組要算好時機。</strong>Surge、Stampede 這類主動模組有持續時間，等能量快進綠區再開，不要一開始就用掉。</li>
+                <li><strong>多人一起打。</strong>超大顆或超硬的礦石，可以兩台以上的採礦船同時對同一顆打雷射，能量會疊加。MOLE 的三支雷射也是同樣道理。</li>
+                <li><strong>快爆了就鬆手。</strong>能量條衝進紅區時，立刻放開雷射或把準心移開，比硬撐降功率更安全。</li>
+            </ul>
+
+            <h3 class="text-gradient sub">抽取：裝滿值錢的東西</h3>
+            <ul style="list-style-type: disc;">
+                <li>只抽<strong>紫色外框</strong>的碎片；靠近碎片抽取比較快。</li>
+                <li>碎片裡常混有<strong>惰性物質 (Inert Materials)</strong>，會佔貨艙空間但不值錢。優先抽高價礦比例高的碎片。</li>
+                <li>貨艙快滿時，剩下的空間留給下一顆高價礦，不要拿低價礦隨便塞滿。</li>
+            </ul>
+
+            <div class="tip warn">
+                ⚠️ <strong>道具放置的已知問題：</strong>4.10.2 時官方曾把「出艙 (EVA) 放置採礦道具」列為已知問題。如果道具放不上去，先看最新的 Issue Council 或改用其他方式降低抗性。
+            </div>
+        </section>
+
         <!-- 按鍵 -->
         <section class="content-section glass-panel">
             <h2 class="text-gradient">⌨️ 常用按鍵</h2>
@@ -490,7 +535,7 @@
                         <tr><td>進入 / 離開採礦模式</td><td><kbd>M</kbd></td></tr>
                         <tr><td>發射採礦雷射</td><td><kbd>左鍵</kbd></td></tr>
                         <tr><td>切換破碎 / 抽取雷射</td><td><kbd>右鍵</kbd></td></tr>
-                        <tr><td>增加 / 降低雷射功率</td><td><kbd>左 Alt</kbd> + <kbd>滾輪</kbd></td></tr>
+                        <tr><td>增加 / 降低雷射功率</td><td><kbd>滾輪</kbd>（採礦模式中）</td></tr>
                         <tr><td>切換雷射雲台 (Gimbal)</td><td><kbd>G</kbd></td></tr>
                         <tr><td>啟用主動模組 1 / 2 / 3</td><td><kbd>左 Alt</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td></tr>
                         <tr><td>拋棄貨物 (緊急時)</td><td><kbd>左 Alt</kbd> + <kbd>J</kbd></td></tr>
@@ -579,37 +624,81 @@
                         <tr><td><strong>Cormack Method</strong></td><td>快</td><td>中</td><td>低</td><td>趕時間、想馬上變現</td></tr>
                         <tr><td><strong>Dinyx Solventation</strong></td><td>很慢</td><td>低</td><td>高</td><td>下線前送出，隔天再來領</td></tr>
                         <tr><td><strong>Ferron Exchange</strong></td><td>慢</td><td>中</td><td>高</td><td>平衡選擇</td></tr>
+                        <tr><td><strong>Electrostarolysis</strong></td><td>中</td><td>中</td><td>中</td><td>不知道選什麼時的安全預設</td></tr>
+                        <tr><td><strong>Pyrometric Chromalysis</strong></td><td>慢</td><td>高</td><td>高</td><td>礦很值錢、不在乎精煉費</td></tr>
                     </tbody>
                 </table>
             </div>
             <div class="tip">
-                💡 <strong>小技巧：</strong>不同精煉站對不同礦物有加成或減成，同一批礦石在不同站點的報價可能差很多。下單前可以多比較幾個站，或用 <a href="https://regolith.rocks/" target="_blank">Regolith</a> 試算。
+                💡 <strong>小技巧：</strong>不同精煉站對不同礦物有加成或減成，同一批礦石在不同站點的報價可能差很多。下單前可以多比較幾個站，或用 <a href="https://regolith.rocks/" target="_blank">Regolith</a> 試算。例如 Levski (Nyx) 對 Quantainium 有約 +5% 的產出加成。
             </div>
+
+            <h3 class="text-gradient sub" id="quality">礦石品質 (Quality)</h3>
+            <p>從 <strong>4.7</strong> 開始，每份礦石都有一個 <strong>品質數值（最高 1000）</strong>，配合製作 (Crafting) 系統使用。4.8 之後品質改成固定的幾個等級，同一種礦在同一個等級的數值都一樣。</p>
+            <ul style="list-style-type: disc;">
+                <li><strong>掃描時就看得到品質。</strong>想拿去做裝備的話，挑高品質的礦打；單純賣錢的話，品質影響較小。</li>
+                <li><strong>品質會帶進精煉。</strong>精煉後的成品會保留品質。</li>
+                <li><strong>不要把高低品質混在同一張工單。</strong>同一種礦混在一起時，品質會被平均掉，少量的高品質礦會被大量低品質礦拉低。分開下單比較划算。</li>
+            </ul>
         </section>
 
         <!-- 礦石價值 -->
         <section class="content-section glass-panel">
             <h2 class="text-gradient">💎 哪些礦值得挖</h2>
-            <p>以下是精煉後的大致價值排序。實際價格每個版本都會變動，請以遊戲內或 <a href="https://uexcorp.space/" target="_blank">UEX</a> 的即時價格為準。</p>
+            <p>以下價值取自 SCMiner 整理的 <strong>4.10.3 遊戲資料基準價（aUEC / SCU，精煉後）</strong>，只是參考量級。實際收購價會隨站點與庫存浮動，賣之前請看遊戲內或 <a href="https://uexcorp.space/" target="_blank">UEX</a> 的即時價格。</p>
             <div class="tier-grid">
                 <div class="tier" style="border-color: rgba(239, 68, 68, 0.5);">
-                    <h4 style="color: #ef4444;">S 級：高風險高報酬</h4>
-                    <p class="ores">Quantanium（量子礦）</p>
-                    <p>價值最高，但非常不穩定，放在船上太久會劣化甚至爆炸。</p>
+                    <h4 style="color: #ef4444;">S 級：頂級高價（10 萬以上）</h4>
+                    <p class="ores">Quantainium ≈ 14.8 萬、Stileron ≈ 13.7 萬、Savrilium ≈ 11.9 萬</p>
+                    <p>出現率很低（多半只有 2%），而且抗性、不穩定度都很高，需要好的雷射頭和穩定模組。Quantainium 抽上船後約 15 分鐘內要送到精煉站，否則會爆炸。</p>
+                </div>
+                <div class="tier" style="border-color: rgba(168, 85, 247, 0.5);">
+                    <h4 style="color: #a855f7;">A 級：高價（4–7 萬）</h4>
+                    <p class="ores">Riccite ≈ 6.8 萬、Lindinium ≈ 4.7 萬、Ouratite ≈ 4.5 萬</p>
+                    <p>Riccite 在 Pyro、Lindinium 在 Nyx，風險較高；Ouratite 在 Stanton 的 Hurston、Aberdeen、Arial 一帶就有。</p>
                 </div>
                 <div class="tier" style="border-color: rgba(245, 158, 11, 0.5);">
-                    <h4 style="color: var(--warning);">A 級：主力目標</h4>
-                    <p class="ores">Diamond、Bexalite、Gold、Taranite、Laranite</p>
-                    <p>價值高又相對安全，新手的主要目標。</p>
+                    <h4 style="color: var(--warning);">B 級：主力目標（2–3 萬）</h4>
+                    <p class="ores">Bexalite、Gold、Borase、Taranite、Beryl</p>
+                    <p>出現率約 18%，數量多又相對好打，是新手最實在的目標。</p>
                 </div>
                 <div class="tier">
-                    <h4 style="color: var(--accent);">B 級：填貨艙用</h4>
-                    <p class="ores">Agricium、Titanium、Corundum 等</p>
-                    <p>到處都有、價值較低。貨艙快滿但還有空間時可以順手補。</p>
+                    <h4 style="color: var(--accent);">C 級：填貨艙用（1 萬以下）</h4>
+                    <p class="ores">Tungsten、Agricium、Laranite、Titanium、Torite、Corundum、Copper 等</p>
+                    <p>到處都有、價值較低。貨艙還有空間又找不到好礦時再補。注意 Laranite、Agricium 在現版本已經不值錢了，舊攻略常把它們列成高價礦。</p>
                 </div>
             </div>
             <div class="tip warn">
-                ⚠️ <strong>Quantanium 注意事項：</strong>挖之前就要先決定好送去哪個精煉站，抽完立刻出發、不要在礦區逗留。熟悉操作之前，先挖 A 級礦會比較穩。
+                ⚠️ <strong>Quantainium 注意事項：</strong>挖之前就要先決定好送去哪個精煉站，抽完立刻出發、不要在礦區逗留，飛太慢或放太久都會爆。熟悉操作之前，先挖 B 級礦會比較穩。
+            </div>
+        </section>
+
+        <!-- 好礦點 -->
+        <section class="content-section glass-panel" id="locations">
+            <h2 class="text-gradient">📍 各礦種好礦點（飛船採礦）</h2>
+            <p>下表依 <a href="mining-helper.html">挖礦小幫手</a> 使用的 SCMDB 4.10 資料整理，百分比是該礦在這個區域的出現機率。想看某個地點完整的礦物清單，請直接用小幫手查。</p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>礦種</th><th>出現率</th><th>Stanton</th><th>Pyro / Nyx</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Quantainium</strong></td><td>2%</td><td>Aaron Halo、Yela、Lyria、Wala、Aberdeen、Daymar、Cellin、microTech 等</td><td>—</td></tr>
+                        <tr><td><strong>Stileron</strong></td><td>2%</td><td>—</td><td>Pyro I、Monox、Bloom、Pyro IV、Terminus、Akiro Cluster</td></tr>
+                        <tr><td><strong>Savrilium</strong></td><td>100% / 2%</td><td>—</td><td>Nyx 的 Breaker Stations 大型晶洞（幾乎必出）；Keeger Belt、Glaciem Ring</td></tr>
+                        <tr><td><strong>Riccite</strong></td><td>10%</td><td>—</td><td>Ignis、Vatra、Adir、Terminus、Akiro Cluster</td></tr>
+                        <tr><td><strong>Lindinium</strong></td><td>10%</td><td>—</td><td>Nyx 的 Keeger Belt、Glaciem Ring</td></tr>
+                        <tr><td><strong>Ouratite</strong></td><td>10%</td><td>Hurston、Aberdeen、Arial、Yela 小行星帶</td><td>—</td></tr>
+                        <tr><td><strong>Bexalite</strong></td><td>18%</td><td>Lagrange E</td><td>Vuur、Pyro 小行星帶 (Warm 1)、Keeger Belt</td></tr>
+                        <tr><td><strong>Gold</strong></td><td>18%</td><td>Lagrange B</td><td>Ignis、Vatra、Terminus、Pyro IV</td></tr>
+                        <tr><td><strong>Borase</strong></td><td>18%</td><td>Lagrange A</td><td>Adir、Bloom、Pyro IV</td></tr>
+                        <tr><td><strong>Taranite</strong></td><td>18%</td><td>Yela、Cellin、Clio、Euterpe、Lagrange F</td><td>—</td></tr>
+                        <tr><td><strong>Beryl</strong></td><td>18%</td><td>Wala、Aaron Halo、Lagrange D</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip">
+                💡 <strong>新手推薦：</strong>在 Stanton 練習的話，<strong>Yela</strong>（Taranite、Quantainium、Agricium）和 <strong>Aaron Halo</strong> 小行星帶（Beryl、Quantainium）都離精煉站不遠，是很好的起點。Pyro 和 Nyx 礦比較值錢，但海盜也多，等熟悉之後再去。
             </div>
         </section>
 
@@ -636,6 +725,7 @@
                 <li><a href="https://uexcorp.space/" target="_blank"><strong>UEX</strong></a>：即時商品價格與收購地點</li>
                 <li><a href="https://scmdb.net/" target="_blank"><strong>SCMDB</strong></a>：查詢雷射頭、模組等裝備數值與購買地點</li>
                 <li><a href="https://finder.cstone.space/" target="_blank"><strong>Cornerstone Finder</strong></a>：查詢裝備在哪間店買得到</li>
+                <li><a href="https://scminer.rocks/" target="_blank"><strong>SCMiner</strong></a>：每種礦物的出現地點、雷達訊號值、精煉站加成</li>
             </ul>
             <p style="margin-top: 10px;">更多網站請看 <a href="resource.html">常用網路資源</a>。4.7 的碎石機活動請看 <a href="rockbreaker/rock-breaker.html">碎石機啟動</a>。</p>
         </section>
@@ -663,6 +753,13 @@
                 <li>Helix I 採礦雷射頭在商店終端機的展示：<a href="https://starcitizen.tools/File:Helix_I_-_Terminal_Display_-_3.10.2.png" target="_blank">Helix I - Terminal Display - 3.10.2.png</a></li>
                 <li>Sabir 採礦道具：<a href="https://starcitizen.tools/File:Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg" target="_blank">Sabir in-game cutout - Mesh BG SCT logo.jpg</a></li>
             </ol>
+            <h4 style="margin-top: 20px;">📚 內容參考</h4>
+            <ul style="list-style-type: disc;">
+                <li><a href="https://scminer.rocks/data/mineral-directory" target="_blank">SCMiner 礦物資料庫 (4.10.3)</a>、<a href="https://scminer.rocks/data/where-to-mine" target="_blank">Where to Mine</a></li>
+                <li><a href="https://scmdb.net/" target="_blank">SCMDB</a> 4.10.2 採礦分佈資料</li>
+                <li><a href="https://starcitizen.tools/Ore_quality" target="_blank">Star Citizen Wiki：Ore quality</a></li>
+                <li><a href="https://expcarry.com/star-citizen-mining-guide" target="_blank">EXPCarry Mining Guide (4.10.2)</a>、<a href="https://atlasreeve.com/guides/prospecting-mining/" target="_blank">AtlasReeve：Prospecting &amp; Mining</a>、<a href="https://timesaver.gg/blog/star-citizen-mining-guide-alpha-4-10-1" target="_blank">Timesaver Mining Guide (4.10.1)</a></li>
+            </ul>
             <p>以上圖片取自 <a href="https://starcitizen.tools/" target="_blank">Star Citizen Wiki (starcitizen.tools)</a>，遊戲畫面與相關素材版權歸 Cloud Imperium Games 所有，本站僅作非商業教學引用。</p>
         </section>
     </main>
