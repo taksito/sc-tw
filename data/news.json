@@ -1,7 +1,69 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-05 06:46",
+ "updated": "2026-12-08 19:24",
  "items": [
+  {
+   "id": "21481",
+   "title": "This Week in Star Citizen - December 7, 2026",
+   "title_zh": "《星際公民》本週動態 - 2026年12月7日",
+   "summary": "Alpha 5.0 PTU 已開放全員測試，本週四將迎來 Luminalia 節慶活動與 13 天禮物月曆，並同步公布本週行程與社群 MVP。",
+   "tag": "週報",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21481-This-Week-In-Star-Citizen",
+   "date": "2026-12-08",
+   "time": 1796685525,
+   "image": "https://robertsspaceindustries.com/i/99975fde49cd02400e44a5cb3cea6486a6044160/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjZjn9NCEgBFfpXHBuUAEe4Ptg8jYn21YA)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "Alpha 5.0 PTU 與節慶活動預告",
+     "items": [
+      "Alpha 5.0 PTU 目前已向所有波次開放測試，歡迎玩家前往體驗新內容。",
+      "一年一度的 Luminalia 節慶活動將於 12 月 10 日登場，包含 13 天每日解鎖禮物的月曆（每日 16:00 UTC 更新）。",
+      "節慶期間將舉辦社群競賽、節慶主題的 Arena Commander 模式，以及可獲取往年獎勵的 Twitch Drops 活動。"
+     ]
+    },
+    {
+     "h": "訂閱者權益與開發進度",
+     "items": [
+      "12 月訂閱者獎勵推出了 Hornet（大黃蜂）搖搖車玩具，吸引許多玩家在機庫擺放。",
+      "官方發布了最新的路線圖更新與總結（Roadmap Update and Roundup），分享 Alpha 5.0 之後的團隊開發規劃。"
+     ]
+    },
+    {
+     "h": "Daymar Rally 2957 耐力賽",
+     "items": [
+      "由 ATMO Esports 主辦的 Daymar Rally 2957 將於 1 月 23 日展開，考驗參賽者在 Daymar 惡劣地形上的極限。",
+      "活動報名目前仍持續開放中。"
+     ]
+    },
+    {
+     "h": "本週社群行程",
+     "items": [
+      "週二：公布 2026 年 12 月每月組合包資訊，包含深綠色季節主題的裝甲、武器與飛船塗裝。",
+      "週四：Luminalia 2956 節慶活動正式啟動，推出 13 天禮物月曆與 Twitch Drops。",
+      "週五：發送 RSI 每週電子報。"
+     ]
+    },
+    {
+     "h": "社群 MVP 與精彩創作",
+     "items": [
+      "本週 MVP 由 Wicked-Wookie 製作的《Scooter Sells Micro Hornet》獲選，內容圍繞著將回收到的 Hornet（大黃蜂）搖搖車進行販售的趣事。",
+      "本週精選玩家圖片包含 Draal_Iskaldur 的《Mirror Lake》、Marc-DC 的《Jurassic Nyx》等作品。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "December 2026 Monthly Bundle",
+     "type": "組合包",
+     "note": "包含深綠色季節主題的裝甲、武器與飛船塗裝"
+    }
+   ],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21478",
    "title": "Behind the Ships - Ground Vehicles in Alpha 5.0",
@@ -1697,43 +1759,6 @@
     {
      "label": "🆕 2026 新船時間表",
      "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21408",
-   "title": "IAE 2956 Tumbril Land Systems",
-   "title_zh": "IAE 2956：Tumbril Land Systems",
-   "summary": "介紹 Tumbril Land Systems 的各類地面載具陣容，涵蓋防空平台、沙丘越野車、極速載具與重裝戰車。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21408-IAE-2956-Tumbril-Land-Systems",
-   "date": "2026-11-16",
-   "time": 1794844370,
-   "image": "https://robertsspaceindustries.com/i/08e90cfeaab05b59b1eb58b4aaab1cad6c3a3ce8/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResivcrj6KGKrhv4Ln42MQZHYRtmrULYXXeE)/source.jpg",
-   "sections": [
-    {
-     "h": "Tumbril Land Systems",
-     "items": [
-      "Tumbril Land Systems 的地面載具陣容持續為所有執行行星突擊任務的人員提供強力支援。",
-      "無論你需要防空平台、堅固的沙丘越野車、速度機器還是重型裝甲戰鬥坦克，Tumbril 都能全方位滿足你的地面作戰需求。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
     }
    ],
    "full": true,
