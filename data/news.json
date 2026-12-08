@@ -1,7 +1,63 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-08 19:24",
+ "updated": "2026-12-09 07:48",
  "items": [
+  {
+   "id": "20943",
+   "title": "Monthly Store Bundle 2026",
+   "title_zh": "2026 每月商店組合包",
+   "summary": "介紹 2026 年推出的每月商店組合包，包含限定主題配色的裝甲、武器與飛船塗裝等內容。",
+   "tag": "促銷",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/20943-Monthly-Store-Bundle-2026",
+   "date": "2026-12-08",
+   "time": 1796744894,
+   "image": "https://robertsspaceindustries.com/i/331a832a6aa37bad6f4a2bb1115a40e81ecb1690/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjHtyBhE385cNHTCkkxwz6RHwHoBjAV7Sv)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "2026 年 12 月商店組合包：Derivation Bundle",
+     "items": [
+      "本月的 Derivation Bundle 採用深綠色搭配精緻金屬光澤的設計風格。",
+      "內容物包含 Quirinus Tech Palatino 裝甲、Kastak Arms Verdict 輕機槍，以及適用於 Aegis Sabre（軍刀）系列的同款塗裝。",
+      "商店組合包（原名補丁組合包，Patch Bundles）為限時販售的物品與外觀包，主打特定主題配色。",
+      "全新組合包於每個月的第二個星期二推出。",
+      "此組合包目前暫時延期，將於後續的更新補丁中交付發放。"
+     ]
+    },
+    {
+     "h": "2026 年度過往組合包一覽",
+     "items": [
+      "1 月：Shadow Gild",
+      "2 月：Heartthrob",
+      "3 月：Gideon",
+      "4 月：HighSec",
+      "5 月：Redline",
+      "6 月：Xy'kara",
+      "7 月：Goldsmith",
+      "8 月：SteelTek",
+      "9 月：Streamline",
+      "10 月：Runic",
+      "11 月：Epoque Geist"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Derivation Bundle",
+     "type": "組合包",
+     "note": "2026 年 12 月組合包，內含 Quirinus Tech Palatino 裝甲、Kastak Arms Verdict 輕機槍及 Aegis Sabre 系列塗裝，暫時延期交付"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21481",
    "title": "This Week in Star Citizen - December 7, 2026",
@@ -1644,121 +1700,6 @@
     {
      "label": "💰 CCU 現金購船指南",
      "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21454",
-   "title": "This Week in Star Citizen - November 16, 2026",
-   "title_zh": "Star Citizen 本週動態 - 2026 年 11 月 16 日",
-   "summary": "本週星际公民聚焦於正在進行的 IAE 2956 展覽，包含各大製造商的最新艦船登場、Alpha 4.10.3 更新與 Alpha 5.0 PTU 測試，以及本週的社群活動行程。",
-   "tag": "週報",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21454-This-Week-In-Star-Citizen",
-   "date": "2026-11-17",
-   "time": 1794867144,
-   "image": "https://robertsspaceindustries.com/i/18175a9258864a39775be8ff47a6d238a44161fc/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReska4bEeu26Vd5sUtWwH2e1zjZL7X7BCGaz)/source.jpg",
-   "sections": [
-    {
-     "h": "IAE 2956 熱烈展開",
-     "items": [
-      "Intergalactic Aerospace Expo 正在 New Babbage 熱烈舉行，展出超過 200 架免費試飛的飛船與地面載具。",
-      "RSI 推出了備受期待的 Galaxy 以及首次作為獨立飛船販售的 Skylark。",
-      "Anvil 帶來了 Liberator 的首次亮相，為艦隊指揮官提供更多戰術選擇。",
-      "Jax McCleary 與 Jimmy 回歸主持 Galactic Gear，深入介紹 Galaxy 與 Liberator。"
-     ]
-    },
-    {
-     "h": "版本更新與開發進度",
-     "items": [
-      "Alpha 4.10.3 已推出，為 Nyx 帶來全新的 Vanduul Incursion 任務合約以及多項修復與更新。",
-      "Alpha 5.0 持續在 PTU 的 Wave 1 進行測試，玩家正在探索 Nyx I 並測試全新的 Genesis 行星技術。"
-     ]
-    },
-    {
-     "h": "Bar Citizen 巴塞隆納站",
-     "items": [
-      "感謝上週六參加今年 Bar Citizen 世界巡迴最終站巴塞隆納站的 120 多位玩家。",
-      "特別感謝 CATCOM 組織協助籌辦此次活動。"
-     ]
-    },
-    {
-     "h": "本週活動行程預告",
-     "items": [
-      "週二：Drake Interplanetary 推出全新中型戰鬥機 Marauder，並有對應的 Galactic Gear 節目。",
-      "週三：發布最新 Roadmap Update 與 Roadmap Roundup。",
-      "週五：發布 RSI Weekly Newsletter。",
-      "週六：Gatac Hyūn 登場，這是第一艘兼具打撈與採礦功能的異星工業全功能飛船，並有專屬的 Behind the Ships 與 Galactic Gear 節目。"
-     ]
-    },
-    {
-     "h": "社群 MVP 與內容推薦",
-     "items": [
-      "MrKraken 製作了 Vanduul Incursion Guide，協助玩家了解 Nyx 的 Vanduul 入侵合約與獎勵。",
-      "精選社群 Hub 的圖片創作，包含 Whispers of the Wasteland、Tapestry of the Galaxy、Choose your Adventure 與 Adir Moon Exploration。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Galaxy",
-     "type": "船",
-     "note": "RSI 製造的艦船，於 IAE 期間首次推出"
-    },
-    {
-     "name": "Skylark",
-     "type": "船",
-     "note": "首次作為獨立飛船（standalone ship）販售"
-    },
-    {
-     "name": "Liberator",
-     "type": "船",
-     "note": "Anvil 製造的艦船，於 IAE 期間首次亮相"
-    },
-    {
-     "name": "Marauder",
-     "type": "船",
-     "note": "Drake Interplanetary 的全新中型戰鬥機"
-    },
-    {
-     "name": "Gatac Hyūn",
-     "type": "船",
-     "note": "第一艘兼具打撈與採礦功能的異星工業全功能飛船"
-    }
-   ],
-   "official": [
-    "https://iae2956.com/"
-   ],
-   "links": [
-    {
-     "label": "🚀 Galaxy（本站介紹）",
-     "url": "ships/rsi-galaxy.html"
-    },
-    {
-     "label": "📖 Skylark（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Skylark"
-    },
-    {
-     "label": "🚀 Liberator（本站介紹）",
-     "url": "ships/anvil-liberator.html"
-    },
-    {
-     "label": "📖 Marauder（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Marauder"
-    },
-    {
-     "label": "🚀 Gatac Hyūn（本站介紹）",
-     "url": "ships/gatac-hyun.html"
-    },
-    {
-     "label": "🎪 IAE 2956 官方活動頁",
-     "url": "https://iae2956.com/"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
     }
    ],
    "full": true,
