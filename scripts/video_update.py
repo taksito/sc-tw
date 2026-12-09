@@ -139,9 +139,27 @@ def save(data):
         f.write(';\n')
 
 
+def fetch_feed():
+    """YouTube 的 RSS 偶爾會回 404／500 或空白頁，多試幾次；還是不行就回 None，這輪先跳過。"""
+    last = None
+    for attempt in range(4):
+        try:
+            return parse_feed(http_get(FEED))
+        except Exception as e:
+            last = e
+            print(f'  feed attempt {attempt + 1} failed: {e!r}')
+            time.sleep(15 * (attempt + 1))
+    print(f'::warning::YouTube RSS 暫時抓不到，這輪先跳過：{last!r}')
+    return None
+
+
 def main():
     test = '--test' in sys.argv
-    feed = parse_feed(http_get(FEED))
+    feed = fetch_feed()
+    if feed is None:
+        if test:
+            sys.exit(1)
+        return
     print(f'feed: {len(feed)} videos')
     if test:
         if feed:
