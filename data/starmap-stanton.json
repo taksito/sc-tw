@@ -221,7 +221,7 @@
           "designation": "Stanton 2c",
           "radius_km": 313,
           "color": "#cfe3ef",
-          "desc": "冰岩衛星，周圍有小行星環，非法太空站 GrimHEX 就在附近。",
+          "desc": "冰岩衛星，周圍有小行星環，非法太空站六角灣（GrimHEX）就在附近。",
           "mine": [
             "Yela",
             "Yela Asteroid Belt"
@@ -277,7 +277,7 @@
             "shops",
             "medical"
           ],
-          "zh": "格林海克斯"
+          "zh": "六角灣"
         }
       ],
       "lagrange": [
