@@ -1,7 +1,63 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-09 07:48",
+ "updated": "2026-12-11 02:59",
  "items": [
+  {
+   "id": "21461",
+   "title": "Luminalia 2956 - Glow & Behold",
+   "title_zh": "2956 年光明節：光芒閃耀",
+   "summary": "介紹 2956 年光明節活動內容，包含連續 13 天免費每日禮物、社群攝影比賽、Twitch 掉寶毛衣與匕首，以及競技場指揮官限時模式。",
+   "tag": "活動",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21461-Luminalia-2956",
+   "date": "2026-12-10",
+   "time": 1796918290,
+   "image": "https://robertsspaceindustries.com/i/df437a98fc275faca58e46d93648aeb24c45df7f/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjqX5foozyRnjK8hYZKe3h871vfEtnNSCn)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "長燃不息，閃耀光芒",
+     "items": [
+      "每年十二月，儀式明燈的溫暖光芒將人類與 Banu 凝聚為一個 Souli。",
+      "全宇宙的居住單元與住所都裝點上紅綠色彩，彼此交換禮物，餐桌上也總是為新人保留一席之地。",
+      "無論是延續數千年的習俗還是我們共同創造的新傳統，光明節都是迎接親友的美好時光。"
+     ]
+    },
+    {
+     "h": "光明節 13 天每日好禮",
+     "items": [
+      "自 12 月 10 日起至 22 日，在倒數至全宇宙燈火通明的夜晚之際，每天都有全新禮物可供拆封。",
+      "每天於 UTC 時間 16:00 起返回活動頁面領取你的每日驚喜。"
+     ]
+    },
+    {
+     "h": "Tsikti Efanga 精神社群攝影比賽",
+     "items": [
+      "召集你的船員、點亮燈籠，捕捉光明節的溫暖魔力。",
+      "拍下溫馨的交換禮物畫面，展現最初 Banu Tsikti Efanga（發光節）的精髓。",
+      "分享至 Community Hub 即有機會贏取一艘可飛行的飛船好禮。"
+     ]
+    },
+    {
+     "h": "毛衣季節：Twitch Drops 掉寶",
+     "items": [
+      "觀看任何啟用掉寶的 Star Citizen 實況直播，觀看 2 小時即可獲得 Piconalia 毛衣，觀看 4 小時可獲得 Good Gift 毛衣。",
+      "訂閱指定的合作實況主還可解鎖 Banu 工藝打造的 Myondo 匕首。"
+     ]
+    },
+    {
+     "h": "點亮全場！Arena Commander",
+     "items": [
+      "節日也是歡聚並向對手傾瀉彈藥的時刻。",
+      "在 Arena Commander 中暢玩 Kill Collector 與 Gun Rush 模式，延續光明節混戰的狂歡傳統。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "20943",
    "title": "Monthly Store Bundle 2026",
@@ -1614,92 +1670,6 @@
     {
      "label": "🆕 2026 新船時間表",
      "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21345",
-   "title": "Drake Marauder - Welcome to the Gun Show",
-   "title_zh": "Drake Marauder：火力全開，重裝登場",
-   "summary": "介紹 Drake 全新中型戰鬥機 Marauder，具備 7 門武器掛載點與極致直線衝刺速度。",
-   "tag": "新船",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21345-Drake-Marauder",
-   "date": "2026-11-18",
-   "time": 1794931202,
-   "image": "https://robertsspaceindustries.com/i/012627a5410c1c929fd7bc78fc579d0edeb67886/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjCmdUez3smjGDB7kaDzPkWGYiXKiTLDgi)/source.jpg",
-   "sections": [
-    {
-     "h": "全副武裝，毫不留情",
-     "items": [
-      "七門武器，毫無保留。Drake 打造了一款中型戰鬥機，裝配了比目前市面上任何戰機都還要多的武器，並將所有火力全交由一名飛行員掌控。",
-      "握緊操縱桿，隨心所欲前往任何地方；如果有人敢擋路……嗯，你知道後果會如何。"
-     ]
-    },
-    {
-     "h": "對某些人來說是個噩兆：七門武器配置",
-     "items": [
-      "有人說火力過剩，Drake 則認為恰到好處。",
-      "擁有七個武器掛載點，隨你喜好自由配置。",
-      "如果有人還能撐著看清這些砲管，那就發射飛彈解決他們。"
-     ]
-    },
-    {
-     "h": "殺戮時刻：極限速度",
-     "items": [
-      "開啟推進加速，即可達到極少數中型戰機所能企及的直線速度。",
-      "Marauder 能在敵人反應過來之前迅速縮短距離。"
-     ]
-    },
-    {
-     "h": "塗裝選擇",
-     "items": [
-      "灰色搭配黃色高光",
-      "黑色搭配金色高光",
-      "黑黃配色",
-      "黑紅配色",
-      "金屬青綠色搭配黃色高光（禮賓部 Chairman's Club 會員限定）"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Drake Marauder",
-     "type": "船",
-     "note": "Drake 打造的中型戰鬥機，擁有七門武器掛點與高直線速度"
-    },
-    {
-     "name": "Marauder Paint",
-     "type": "塗裝",
-     "note": "包含灰黃、黑金、黑黃、黑紅，以及禮賓部（Chairman's Club）會員專屬的金屬青綠配黃色塗裝"
-    }
-   ],
-   "official": [
-    "https://iae2956.com",
-    "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-   ],
-   "links": [
-    {
-     "label": "📖 Drake Marauder（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Drake+Marauder"
-    },
-    {
-     "label": "🎪 IAE 2956 官方活動頁",
-     "url": "https://iae2956.com"
-    },
-    {
-     "label": "🎨 官方商店：飛船塗裝",
-     "url": "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
     }
    ],
    "full": true,
