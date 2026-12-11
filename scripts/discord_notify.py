@@ -3,6 +3,7 @@
 
 讀網站的三個資料檔（data/news.json、data/videos.json、data/ptu-notes.json），
 和 data/discord-sent.json 比對，只推還沒推過的。第一次執行只記錄目前的消息，不推播，避免洗版。
+加 --test 會發送最新一則（標題前加【測試】），不寫入記錄。
 
 環境變數（兩種擇一，都沒設定就直接跳過）：
   Webhook：
@@ -136,6 +137,18 @@ def main():
         print('沒有設定 Discord（DISCORD_BOT_TOKEN＋DISCORD_CHANNEL_ID 或 DISCORD_WEBHOOK_URL），跳過推播')
         return
     items = collect()
+    if '--test' in sys.argv:
+        # 測試：發送最新一則（不論是否推過），不寫入記錄
+        if not items:
+            print('沒有任何消息可以測試')
+            return
+        key, kind, t, embed = max(items, key=lambda x: x[2])
+        embed = dict(embed, title='【測試】' + str(embed.get('title', '')))
+        print(f'test push {key} {embed["title"]}')
+        if not post(ptu_t if kind == 'ptu' else main_t, embed, kind, t):
+            sys.exit('測試發送失敗，請檢查 Webhook 網址或 Bot 設定')
+        print('測試發送成功')
+        return
     try:
         with open(SENT, encoding='utf-8') as f:
             sent = json.load(f)

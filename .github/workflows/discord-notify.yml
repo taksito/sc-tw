@@ -5,6 +5,11 @@ on:
     workflows: ['官方最新消息', '官方影片追蹤', 'PTU 更新追蹤台']
     types: [completed]
   workflow_dispatch:
+    inputs:
+      test:
+        description: '測試：發送最新一則到 Discord，不寫入記錄'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,9 +38,10 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
           DISCORD_CHANNEL_ID_PTU: ${{ secrets.DISCORD_CHANNEL_ID_PTU }}
-        run: python scripts/discord_notify.py
+        run: python scripts/discord_notify.py ${{ inputs.test && '--test' || '' }}
 
       - name: 記錄已推播的消息
+        if: ${{ !inputs.test }}
         run: |
           git add data/discord-sent.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
