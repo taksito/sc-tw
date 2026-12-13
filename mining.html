@@ -580,7 +580,7 @@
         <!-- MOLE 配置 -->
         <section class="content-section glass-panel" id="mole">
             <h2 class="text-gradient">🛠️ MOLE 配置詳解</h2>
-            <p>Argo MOLE 有 <strong>3 座 S2 採礦砲塔</strong>、<strong>96 SCU</strong> 礦艙，最多 1 位駕駛加 3 位雷射手。它強的地方是<strong>三支不同的雷射頭可以同時打同一顆礦</strong>，互補彼此的缺點，所以配置的重點是「分工」，不是三支都裝一樣最強的。以下數值以 4.10.3 為準。</p>
+            <p>Argo MOLE 有 <strong>3 座 S2 採礦砲塔</strong>、<strong>96 SCU</strong> 礦艙（Prospector 的 3 倍）。本段<strong>以單人開 MOLE 為主</strong>：一個人一次只能坐一座砲塔，所以重點是「三座砲塔各自負責不同大小的礦」，再用道具補足只有一支雷射的不足。多人玩法放在最後當補充。以下數值以 4.10.3 為準。</p>
 
             <h3 class="text-gradient sub">先認識 S2 雷射頭</h3>
             <div class="table-wrap">
@@ -589,9 +589,9 @@
                         <tr><th>雷射頭</th><th>模組槽</th><th>抗性</th><th>不穩定度</th><th>綠區</th><th>在 MOLE 上的角色</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>Helix II</strong></td><td>3</td><td style="color: var(--success);">−30%</td><td>—</td><td style="color: #ef4444;">−40%</td><td>主力破碎。威力最大，但綠區窄、有效距離短，要靠近打</td></tr>
-                        <tr><td><strong>Hofstede-S2</strong></td><td>2</td><td style="color: var(--success);">−30%</td><td style="color: #ef4444;">+10%</td><td style="color: var(--success);">+60%</td><td>副破碎。降抗性又放寬綠區，最好用的第二支</td></tr>
-                        <tr><td><strong>Arbor MH2</strong></td><td>2</td><td style="color: #ef4444;">+25%</td><td style="color: var(--success);">−35%</td><td style="color: var(--success);">+40%</td><td>MOLE 原廠頭。很穩、射程遠，適合當輔助與抽取</td></tr>
+                        <tr><td><strong>Helix II</strong></td><td>3</td><td style="color: var(--success);">−30%</td><td>—</td><td style="color: #ef4444;">−40%</td><td>大礦專用。威力最大，但綠區窄、有效距離短，要靠近打</td></tr>
+                        <tr><td><strong>Hofstede-S2</strong></td><td>2</td><td style="color: var(--success);">−30%</td><td style="color: #ef4444;">+10%</td><td style="color: var(--success);">+60%</td><td>中礦主力。降抗性又放寬綠區，單人最好控制</td></tr>
+                        <tr><td><strong>Arbor MH2</strong></td><td>2</td><td style="color: #ef4444;">+25%</td><td style="color: var(--success);">−35%</td><td style="color: var(--success);">+40%</td><td>MOLE 原廠頭。很穩、射程遠，適合打小礦與抽取</td></tr>
                         <tr><td><strong>Impact II</strong></td><td>3</td><td style="color: #ef4444;">+10%</td><td style="color: var(--success);">−10%</td><td style="color: var(--success);">+20%</td><td>穩定控制與抽取，充能較慢</td></tr>
                         <tr><td><strong>Lancet MH2</strong></td><td>2</td><td>—</td><td style="color: var(--success);">−10%</td><td style="color: #ef4444;">−60%</td><td>充能很快（+40%），綠區很窄，老手用</td></tr>
                         <tr><td><strong>Klein-S2</strong></td><td>1</td><td style="color: var(--success);">−45%</td><td style="color: #ef4444;">+35%</td><td style="color: var(--success);">+20%</td><td>大砍抗性，但礦石會變很不穩</td></tr>
@@ -617,69 +617,86 @@
                 </table>
             </div>
 
-            <h3 class="text-gradient sub">推薦配置</h3>
+            <h3 class="text-gradient sub">單人怎麼開 MOLE</h3>
+            <ul style="list-style-type: disc;">
+                <li><strong>一次只能用一座砲塔。</strong>駕駛座沒辦法同時操作三支雷射，要把船停好，再走過去坐上砲塔。三支雷射一起打的優勢，一個人是用不到的。</li>
+                <li><strong>所以三座砲塔裝不同的頭，各管一種礦。</strong>看到礦石先看質量，再決定坐哪一座，等於一台船帶了三種工具。</li>
+                <li><strong>MOLE 單人的好處是礦艙大。</strong>96 SCU 一趟可以挖很久，少跑很多趟精煉站；缺點是每顆礦都要在駕駛座和砲塔之間走來走去，速度比 Prospector 慢。</li>
+            </ul>
+
+            <h3 class="text-gradient sub">單人推薦配置：三座各管一種大小</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>砲塔</th><th>雷射頭＋模組</th><th>負責的礦石</th><th>為什麼</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>前砲塔</strong></td><td>Helix II ＋ 3× Rieger-C3</td><td><strong>大礦</strong>：15,000 kg 以上</td><td>威力最大，專門對付大顆、硬的礦。綠區窄，要靠近、慢慢加功率</td></tr>
+                        <tr><td><strong>右砲塔</strong></td><td>Hofstede-S2 ＋ Rieger-C3、Focus III</td><td><strong>中礦</strong>：5,000–15,000 kg</td><td>降抗性又放寬綠區，最好控制。<strong>單人最常坐的一座</strong></td></tr>
+                        <tr><td><strong>左砲塔</strong></td><td>Arbor MH2（原廠）＋ 2× Focus III</td><td><strong>小礦</strong>：5,000 kg 以下，以及抽取</td><td>很穩、射程遠，打小礦不容易打爆，抽碎片也順手</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">全部用被動模組，不用補充耗材。這套配置參考 codepic 的 MOLE Base Setup 與 Maverick Sabre Industries 的 4.10.3 配置整理。</p>
+
             <div class="step-grid">
-                <div class="step-card" style="border-top-color: var(--primary);">
-                    <h4 style="color: var(--primary);">配置 A：三人通用（推薦）</h4>
-                    <ul style="list-style-type: disc;">
-                        <li><strong>前砲塔：</strong>Helix II ＋ 3× Rieger-C3（主破碎）</li>
-                        <li><strong>右砲塔：</strong>Hofstede-S2 ＋ Rieger-C3、Focus III（副破碎）</li>
-                        <li><strong>左砲塔：</strong>Arbor MH2 ＋ 2× Focus III（輔助與抽取）</li>
-                        <li>全部被動模組，不用補充耗材，最省事。</li>
-                    </ul>
-                </div>
                 <div class="step-card" style="border-top-color: var(--accent);">
-                    <h4 style="color: var(--accent);">配置 B：打硬礦</h4>
+                    <h4 style="color: var(--accent);">想打更硬的礦</h4>
                     <ul style="list-style-type: disc;">
-                        <li><strong>前砲塔：</strong>Helix II ＋ 2× Rieger-C3、Focus III</li>
-                        <li><strong>右砲塔：</strong>Hofstede-S2 ＋ Rieger-C3、Focus III</li>
-                        <li><strong>左砲塔：</strong>Helix II ＋ Surge、Stampede、Focus III</li>
-                        <li>第三支用主動模組，碰到超硬的礦時爆發威力；記得帶備用耗材。</li>
-                    </ul>
-                </div>
-                <div class="step-card" style="border-top-color: var(--success);">
-                    <h4 style="color: var(--success);">配置 C：只有兩個人</h4>
-                    <ul style="list-style-type: disc;">
-                        <li><strong>主砲塔：</strong>Helix II（威力）</li>
-                        <li><strong>副砲塔：</strong>Hofstede-S2（放寬綠區）</li>
-                        <li>第三座保留原廠 Arbor MH2 就好，沒人操作的砲塔換再好的頭也沒用。</li>
+                        <li>把前砲塔換成 <strong>Helix II ＋ Surge、Stampede、Focus III</strong>。</li>
+                        <li>Surge、Stampede 是主動模組，等能量快到綠區再按 <kbd>左 Alt</kbd> + 數字鍵開，用來推過最難的那一下。</li>
+                        <li>有使用次數，出門前記得多帶幾個。</li>
                     </ul>
                 </div>
                 <div class="step-card" style="border-top-color: var(--warning);">
-                    <h4 style="color: var(--warning);">預算有限</h4>
+                    <h4 style="color: var(--warning);">預算有限，先升級哪座</h4>
                     <ul style="list-style-type: disc;">
-                        <li>先把<strong>其中一座換成 Helix II</strong>，其他保留原廠 Arbor MH2，再慢慢升級。</li>
-                        <li>模組先買便宜的 Focus 系列，確保不容易打爆。</li>
-                        <li>雷射頭與模組在哪買可以用 <a href="https://finder.cstone.space/" target="_blank">Cornerstone Finder</a> 查。</li>
+                        <li><strong>先把右砲塔換成 Hofstede-S2</strong>，單人最常用、最好控制。</li>
+                        <li>再把前砲塔換 Helix II，最後才補模組。左砲塔保留原廠就夠。</li>
+                        <li>在哪買可以用 <a href="https://finder.cstone.space/" target="_blank">Cornerstone Finder</a> 查。</li>
                     </ul>
                 </div>
             </div>
 
-            <h3 class="text-gradient sub">三人一起打的步驟</h3>
+            <h3 class="text-gradient sub">單人挖一顆礦的流程</h3>
             <ol>
-                <li><strong>停在礦石前約 45 公尺</strong>，把機頭稍微抬高，讓三座砲塔都打得到。先決定由<strong>一個人喊功率</strong>，其他人照指令調。</li>
-                <li><strong>輔助頭 (Arbor) 先用最低功率開火</strong>，把它的穩定與綠區加成先疊上去。</li>
-                <li><strong>副破碎頭 (Hofstede) 也用低功率加入</strong>，進一步放寬綠區。</li>
-                <li><strong>主破碎頭 (Helix) 慢慢加到 50–75%</strong>，把能量推向綠區。</li>
-                <li>快到綠區時，由副破碎頭微調；最後由輔助頭做最細的調整，直到破碎。</li>
+                <li>在駕駛座 Ping、詳細掃描，看<strong>成分、質量、抗性、不穩定度</strong>。</li>
+                <li>依質量決定用哪一座砲塔；如果太硬或太不穩，先決定要不要<a href="#gadgets">放道具</a>。</li>
+                <li><strong>停在礦石前約 45 公尺</strong>，機頭稍微抬高，讓要用的砲塔打得到。打 Helix 的大礦可以再靠近一點。</li>
+                <li>需要道具的話，<strong>先出艙把道具貼上去</strong>，回船上再掃描一次確認數值。</li>
+                <li>走到砲塔坐好，<strong>功率慢慢往上加</strong>，停在綠區直到破碎。</li>
+                <li>換到左砲塔（Arbor）或留在同一座，切成抽取模式把碎片抽進礦艙。</li>
+                <li>回駕駛座，飛下一顆。</li>
             </ol>
-            <div class="tip warn">
-                ⚠️ <strong>快爆的時候誰先關？</strong>要由<strong>主破碎頭先降功率</strong>。如果先關掉兩邊的輔助頭，加成消失，能量反而會突然往上衝。
+
+            <h3 class="text-gradient sub">單人搭配道具</h3>
+            <p>一個人只有一支雷射在打，<strong>道具就是用來代替另外兩支雷射的</strong>。單人開 MOLE 時建議船上常備這兩個：</p>
+            <ul style="list-style-type: disc;">
+                <li><strong>Sabir</strong>（抗性 −50%、綠區 +50%）：大約 <strong>28,000 kg 以上</strong>，或是 Helix 推不進綠區的硬礦，先貼一個再打。</li>
+                <li><strong>BoreMax</strong>（不穩定度 −70%）：能量條一直亂跳、打 Quantainium 這類很不穩的礦時用。</li>
+                <li>還是推不動就換下一顆，不要硬打。一顆礦只能放一個道具，詳細請看下方的<a href="#gadgets">道具使用教學</a>。</li>
+            </ul>
+            <div class="tip">
+                💡 <strong>單人要不要改開 Prospector？</strong>如果你主要打中小型礦、想跑得快，Prospector 比較順；如果你想一趟挖久一點、常打大礦，MOLE 的大礦艙和三種雷射頭就很有價值。
             </div>
 
-            <h3 class="text-gradient sub">一個人開 MOLE</h3>
-            <ul style="list-style-type: disc;">
-                <li>駕駛座不能同時操作三座砲塔，一個人只能<strong>選一座砲塔</strong>，要走過去坐上去。</li>
-                <li>依礦石大小選砲塔：<strong>15,000 kg 以上用 Helix</strong>、5,000–15,000 kg 用 Hofstede、5,000 kg 以下用 Arbor。</li>
-                <li>大顆的硬礦可以先放一個 <a href="#gadgets">Sabir 道具</a> 再打。</li>
-                <li>老實說，單人效率不如 Prospector。MOLE 最適合 2–4 人一起玩。</li>
-            </ul>
+            <h3 class="text-gradient sub">補充：有朋友一起時</h3>
+            <p>有 2–3 個人時，三支雷射可以<strong>同時打同一顆礦</strong>，能量會疊加，大礦也不用道具。上面的單人配置直接就能用：</p>
+            <ol>
+                <li>先決定由<strong>一個人喊功率</strong>，其他人照指令調。</li>
+                <li>左砲塔（Arbor）先用<strong>最低功率</strong>開火，疊上穩定與綠區加成；右砲塔（Hofstede）也用低功率加入。</li>
+                <li>前砲塔（Helix）<strong>慢慢加到 50–75%</strong>，把能量推向綠區，最後由兩邊微調到破碎。</li>
+            </ol>
+            <div class="tip warn">
+                ⚠️ <strong>快爆的時候誰先關？</strong>要由<strong>前砲塔 (Helix) 先降功率</strong>。如果先關掉兩邊，加成消失，能量反而會突然往上衝。
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">只有兩個人時，坐前砲塔和右砲塔就好，沒人坐的砲塔換再好的頭也沒用。</p>
         </section>
 
         <!-- 採礦道具 -->
         <section class="content-section glass-panel" id="gadgets">
             <h2 class="text-gradient">💣 採礦道具 (Gadgets) 使用教學</h2>
-            <p>道具是一個手提的小裝置，<strong>貼在礦石上</strong>就能改變這顆礦的數值。適合用在你的雷射「差一點打不動」或「一直打爆」的礦石上。每個重約 10 kg，用完可以撿回來再用。</p>
+            <p>道具是一個手提的小裝置，<strong>貼在礦石上</strong>就能改變這顆礦的數值。適合用在你的雷射「差一點打不動」或「一直打爆」的礦石上，<strong>單人挖礦時特別有用</strong>。每個重約 10 kg，用完可以撿回來再用。</p>
 
             <figure class="media-figure" style="max-width: 560px;">
                 <img decoding="async" src="https://media.starcitizen.tools/thumb/d/d0/Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg/800px-Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg.webp" data-full="https://media.starcitizen.tools/d/d0/Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg" alt="Sabir 採礦道具" loading="lazy">
