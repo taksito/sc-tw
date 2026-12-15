@@ -1,7 +1,49 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-11 02:59",
+ "updated": "2026-12-15 10:49",
  "items": [
+  {
+   "id": "21488",
+   "title": "This Week in Star Citizen - December 14, 2026",
+   "title_zh": "本週星際公民（2026 年 12 月 14 日）",
+   "summary": "掌握本週排程：Luminalia 每日好禮、Alpha 5.0 PTU 測試，以及即將發布的 Squadron 42 情報與路線圖更新。",
+   "tag": "週報",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21488-This-Week-In-Star-Citizen",
+   "date": "2026-12-15",
+   "time": 1797281370,
+   "image": "https://robertsspaceindustries.com/i/5bdae8175066440fb1e2f37d9c555fb9b5566139/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseN3PCt8LQaRMKZJL31pzXkj2zf9MyJhU2)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "節慶活動與測試進度",
+     "items": [
+      "祝大家週一愉快！希望各位享受 Luminalia 2956 的前幾天活動。Luminalia 日曆每天 UTC 時間 16:00 都會解鎖一項新禮物，持續至 12 月 22 日。",
+      "若您在假期與好友一同暢遊宇宙，別忘了截圖留念。「Spirit of Tsikti Efanga」截圖大賽是分享慶祝畫面並有機會贏得新飛船的好機會。",
+      "Twitch Drops 獎勵活動將持續至 1 月 2 日，Arena Commander 的所有 FPS 模式也換上了節慶外觀。",
+      "同時，團隊正持續進行 Alpha 5.0 PTU 測試，為即將到來的 Live 正式版本做準備。感謝所有在 Issue Council 回報問題並提供回饋的玩家，請留意 Spectrum 上的最新測試動態。"
+     ]
+    },
+    {
+     "h": "本週內容排程",
+     "items": [
+      "週三：將帶來全新的 Squadron 42 情報，同時發布最新的路線圖更新以及本年度最後一次路線圖統整（Roadmap Roundup），帶大家一睹後續規劃。",
+      "週五：RSI 每週電子報將寄至您的信箱，訂閱者（Subscribers）將可閱讀 12 月號的 Jump Point 雜誌。尚未訂閱電子報的玩家可隨時至帳號設定中訂閱。"
+     ]
+    },
+    {
+     "h": "社群每週精選（MVP）",
+     "items": [
+      "本週社群 MVP 為創作者 BadgerNSpace 製作的影片《The Ships We Choose in Star Citizen》。",
+      "每位飛行員都有一艘誓死守護的愛艦，該影片探討了我們愛上特定船艦的原因，無論是因為外型、定位、機組員還是共同創造的回憶。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21461",
    "title": "Luminalia 2956 - Glow & Behold",
@@ -1580,84 +1622,6 @@
     {
      "label": "📖 MOLE（Star Citizen Wiki）",
      "url": "https://starcitizen.tools/index.php?search=MOLE"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "image_checked": true,
-   "id": "21407",
-   "title": "IAE 2956 Drake Interplanetary",
-   "title_zh": "IAE 2956：Drake Interplanetary 展覽日",
-   "summary": "介紹 Drake Interplanetary 在 IAE 登場的全新中型戰機 Marauder，以及當日的每日戰爭債券特惠船艦。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21407-IAE-2956-Drake-Interplanetary",
-   "date": "2026-11-18",
-   "time": 1794931202,
-   "image": "https://robertsspaceindustries.com/i/172517736667aa59cbf82ebd2633b3ea27cfac94/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskGpcc2RvSmrqvuoLUoEw2A9sB4p59pWtn)/source.jpg",
-   "sections": [
-    {
-     "h": "Drake Interplanetary 登場",
-     "items": [
-      "Drake Interplanetary 以獨特風格進駐展場，帶來專為運輸、堅守陣線並將實用性發揮到極致的各類船艦。",
-      "今年市場上武裝最強大的全新中型戰機來到 IAE，歡迎 Drake Marauder。"
-     ]
-    },
-    {
-     "h": "Drake Marauder：自成一派的法則",
-     "items": [
-      "配備了比目前市場上任何其他中型戰機都還要多的武器，這唯有 Drake 才能做到。"
-     ]
-    },
-    {
-     "h": "每日優惠與周邊",
-     "items": [
-      "今日戰爭債券每日特惠為 Cutlass Steel，享有 10 年保險。",
-      "提供官方 Star Citizen 周邊商品供玩家選購。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Drake Marauder",
-     "type": "船",
-     "note": "全新發表的重武裝中型戰機"
-    },
-    {
-     "name": "Cutlass Steel",
-     "type": "船",
-     "note": "每日戰爭債券特惠，含 10 年保險"
-    },
-    {
-     "name": "Star Citizen Merchandise",
-     "type": "周邊",
-     "note": "官方周邊商品"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "📖 Drake Marauder（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Drake+Marauder"
-    },
-    {
-     "label": "📖 Cutlass Steel（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Cutlass+Steel"
     },
     {
      "label": "👕 官方周邊商品",
