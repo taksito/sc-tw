@@ -1,6 +1,49 @@
 {
- "updated": "2026-12-05 08:36",
+ "updated": "2026-12-17 01:20",
  "items": [
+  {
+   "id": "tA_WeaJbqmg",
+   "title": "Star Citizen | Behind the Ships: Origin M60",
+   "url": "https://www.youtube.com/watch?v=tA_WeaJbqmg",
+   "time": 1797440416,
+   "date": "2026-12-17",
+   "thumb": "https://i.ytimg.com/vi/tA_WeaJbqmg/hqdefault.jpg",
+   "status": "done",
+   "tries": 1,
+   "title_zh": "全新攔截機 Origin M60 亮相：源自 M50 的重裝戰鬥跑車",
+   "summary": "官方介紹即將登場的 Origin M60 輕型攔截機，具備賽車風格外觀、強大前向推力與更具攻擊性的武裝配置。",
+   "tag": "飛船",
+   "lead": "本期 Behind the Ships 介紹了全新登場的 Origin M60。這款飛船最初靈感源自 M50，並在即將到來的《Squadron 42》中扮演關鍵角色，如今也將同步登陸 Star Citizen 宇宙。它填補了賽車風格外觀與輕型攔截機實戰能力之間的空缺。",
+   "sections": [
+    {
+     "h": "定位與設計理念",
+     "items": [
+      "Origin M50 經過多次平衡調整後已定型為競速賽車，但玩家社群一直渴望具備賽車美學且擁有實戰能力的輕型攔截機。",
+      "Origin M60 核心定位為輕型戰鬥機兼攔截機，主打迅速縮短距離輸出火力後脫離，而非近距離纏鬥。",
+      "外觀融合了流暢優雅的跑車線條與狂暴的尾部推進結構，配有前翼、擾流板與贊助商塗裝細節。",
+      "機身採用緊湊設計，掀開維修艙門可看見塞得滿滿的內部元件，外層裝甲具備一定的抗畸變（distortion）鍍層防護能力。"
+     ]
+    },
+    {
+     "h": "座艙佈局與飛行特性",
+     "items": [
+      "座艙設計借鑑賽車風格，主要操控介面與中央控制台都位於伸手可及處，便於形成肌肉記憶。",
+      "採用攔截機專用調校（Interceptor Tuning），將重點放在強大的前向推力與極高的向前 G 力，便於快速接敵與脫離戰場。",
+      "為了換取極致的前向爆發力與速度，犧牲了部分角旋轉速度與轉向加速度。",
+      "機體小巧輕量，防禦力相對有限，經不起長時間承受敵火打擊，需要具備經驗的駕駛員妥善利用能量與速度優勢。"
+     ]
+    },
+    {
+     "h": "武器配置與實裝進度",
+     "items": [
+      "武器配備 4 門 S2 武器硬點，以及 2 組 S2 飛彈掛載點。",
+      "影片結尾宣布 Origin M60 將於 Alpha 5.0 PTU 開放飛行測試。"
+     ]
+    }
+   ],
+   "note": "Origin M60 目前於 Alpha 5.0 PTU 開放測試；其機體較為脆弱，非常仰賴駕駛對速度與接戰節奏的掌握。",
+   "speech": true
+  },
   {
    "id": "78nAhnbLvns",
    "title": "Star Citizen | Behind the Ships: Ground Vehicles in Alpha 5.0",
