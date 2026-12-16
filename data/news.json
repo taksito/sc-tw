@@ -1,7 +1,206 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-15 10:49",
+ "updated": "2026-12-17 05:30",
  "items": [
+  {
+   "id": "21493",
+   "title": "Behind the Ships - Origin M60",
+   "title_zh": "船艦幕後：Origin M60",
+   "summary": "介紹《Squadron 42》頂尖飛行員座駕 Origin M60 傳奇攔截機加入《Star Citizen》的幕後影片。",
+   "tag": "影片",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21493-Behind-The-Ships",
+   "date": "2026-12-17",
+   "time": 1797441900,
+   "image": "https://robertsspaceindustries.com/i/3b42265ee9c641d01021e5ccf02b11eefd201f6f/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskkAdKJu1oX9fF4XQ4m5GUjuXvjfWbn4hc)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "Origin M60 登場",
+     "items": [
+      "在《Squadron 42》中，Origin M60 是屬於人類最頂尖飛行員的專屬座駕。",
+      "深入了解這艘傳奇攔截機加入《Star Citizen》的相關細節與展示。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21484",
+   "title": "Q&A: Origin M60",
+   "title_zh": "問與答：Origin M60",
+   "summary": "載具團隊親自解答 Origin 全新輕型戰鬥機 M60 的性能特點、戰術定位與武裝配置細節。",
+   "tag": "新船",
+   "link": "https://robertsspaceindustries.com/comm-link/engineering/21484-Q-A-Origin-M60",
+   "date": "2026-12-17",
+   "time": 1797438300,
+   "image": "https://robertsspaceindustries.com/i/c6eba75436736d98ff6aa64a94a6130e2c0eac86/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResev1pMDoq5RAZax7N1L5Eza78GtBAJZ8HU)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "外觀與內裝設計",
+     "items": [
+      "M60 延續了 Origin 對高性能與優雅奢華外觀的追求，其外型傳承自確立 Origin 高性能定位的 M50，並結合了有助於空氣動力學表現的現代流線設計。",
+      "內裝方面採用全新設計的駕駛艙，以飛行員需求為核心，在保持簡潔與實用性的同時，包覆頂級材質以延續頂致體驗的品牌精神。"
+     ]
+    },
+    {
+     "h": "從 Squadron 42 到持續性宇宙",
+     "items": [
+      "M60 曾在 Squadron 42 中短暫亮相，開發團隊在將其帶入持續性宇宙（PU）時保留了原有美學，並確保其實裝了可運作的起落架、實體化組件、內部儲存空間與武器架。"
+     ]
+    },
+    {
+     "h": "相較於 M50 的性能提升",
+     "items": [
+      "M60 在極速與向前加速度上全面超越 M50，操控性與轉向響應基本保持相同，但火力配置的大幅增強使其更適合投入戰場。"
+     ]
+    },
+    {
+     "h": "攔截機的戰鬥風格與定位",
+     "items": [
+      "攔截機依賴速度而非機動性戰鬥，飛行員需累積動量、使用推進加速（Boost）並依賴強大的向前加速衝刺貫穿交戰區。",
+      "代價則是靈敏度、操控響應與耐久度較低，在纏鬥中的精準操控不如一般戰鬥機，在近距離交火中更容易受傷；M60 將這種極致速度特化推到了全宇宙頂點。",
+      "M60 的武器配置允許玩家自由客製，可選擇實彈或能量加農砲在接近時實施重擊，或使用散彈槍在近距離交火後迅速以高速脫離目標反應範圍。"
+     ]
+    },
+    {
+     "h": "裝甲特化與抗性",
+     "items": [
+      "M60 的裝甲可減少失真（Distortion）傷害，且儀表板耐受性更高，能承受更長時間的此類武器攻擊。",
+      "失真武器（包含 EMP）通常會造成範圍傷害，具備更高抗性的區域能吸收更多傷害而不致於癱瘓關機；但常規可替換組件（如 Power Plant 發電機與 Cooler 冷卻器）不受此抗性修正影響。"
+     ]
+    },
+    {
+     "h": "整體戰術運用與慶祝活動",
+     "items": [
+      "M60 最適合採取高速且果斷的掠衝攻擊（Attack runs），憑藉推進加速與向前加速完成每一次交戰，更多的武器槽位讓它比以往更深入戰鬥角色。",
+      "M60 是一艘獨立船艦。",
+      "為慶祝 Squadron 42 預購突破 100 萬套，所有現有擁有 Squadron 42 的玩家都將免費獲得「Agent Noir」塗裝，該塗裝也可於贊助商店中購買。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Origin M60",
+     "type": "船",
+     "note": "全新獨立輕型戰鬥機／攔截機"
+    },
+    {
+     "name": "Agent Noir Paint",
+     "type": "塗裝",
+     "note": "慶祝 Squadron 42 預售破百萬套，現有擁有者免費贈送，亦可於商店購買"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "📖 Origin M60（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Origin+M60"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21468",
+   "title": "Origin M60 - Still Fighting",
+   "title_zh": "Origin M60：依然奮戰",
+   "summary": "Origin 傳奇輕型戰鬥機 M60 推出預購，具備高速攔截性能與抗失真裝甲，目前已可在 PTU 試飛。",
+   "tag": "新船",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21468-Origin-M60",
+   "date": "2026-12-17",
+   "time": 1797438300,
+   "image": "https://robertsspaceindustries.com/i/3d80f0e5735f4f7db886088c45484e5898519fe3/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResivtftQSZN9C2S1eiXY4tQfn3Su5MdFLSa)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "縮短距離，終結追逐",
+     "items": [
+      "由 Origin 設計並經由人類頂尖飛行員成就傳奇的 M60，以全新配置、特製裝甲及專為速度打造的輕量化機身繼續馳騁。"
+     ]
+    },
+    {
+     "h": "俐落迅捷：攔截機調校",
+     "items": [
+      "運用 M60 驚人的速度追擊逃逸目標，將稍縱即逝的破綻化為迅速突擊。",
+      "在一對一戰鬥中，由你主導交戰時機與對手的反應空間。"
+     ]
+    },
+    {
+     "h": "迅猛火力：武器配置",
+     "items": [
+      "配備四個武器掛載點展開突擊，並以飛彈進行致命收尾。",
+      "在對手來得及反應前給予重創。"
+     ]
+    },
+    {
+     "h": "蓄勢防禦：抗失真裝甲",
+     "items": [
+      "保持機動並依你的節奏主導戰局。",
+      "採用 B 級組件並配備目前 M60 專屬的特製裝甲，能承受更久的失真武器攻擊，助你在遭受砲火與危險環境下依然維持戰鬥節奏。"
+     ]
+    },
+    {
+     "h": "塗裝選項",
+     "items": [
+      "白黑底色搭配紅色細節",
+      "黃藍底色搭配白色細節",
+      "綠灰數位迷彩",
+      "黑金底色搭配 UEE Advocacy 徽章",
+      "金屬藍搭配銀色細節（僅限 Chairman's Club 會員購買）"
+     ]
+    },
+    {
+     "h": "預購與推出資訊",
+     "items": [
+      "Origin M60 預計於 Star Citizen Alpha 5.0 正式上線，但目前已可在 PTU 試飛。",
+      "Origin M60 自 2026 年 12 月 16 日起於 Pledge Store 開放預購眾籌。",
+      "本載具未來亦可在持續性宇宙（PU）中透過遊戲內貨幣購買或遊玩獲取，並非開始或體驗遊戲所必需。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Origin M60",
+     "type": "船",
+     "note": "開放預購，Alpha 5.0 正式上線，目前可在 PTU 試飛"
+    },
+    {
+     "name": "Metallic blue with silver highlights Paint",
+     "type": "塗裝",
+     "note": "金屬藍搭配銀色細節塗裝，僅限 Chairman's Club 會員"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "📖 Origin M60（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Origin+M60"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21488",
    "title": "This Week in Star Citizen - December 14, 2026",
@@ -1502,138 +1701,6 @@
     {
      "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
      "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21404",
-   "title": "IAE 2956 Greycat Industrial",
-   "title_zh": "IAE 2956 Greycat Industrial",
-   "summary": "探索 Greycat Industrial 專為艱困環境打造的各式陸載工具與專業裝備。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21404-IAE-2956-Greycat-Industrial",
-   "date": "2026-11-19",
-   "time": 1795018343,
-   "image": "https://robertsspaceindustries.com/i/650e854eda3f140219b9b62767bf7a7f0bb1c3d8/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseutKbkNhfk1BHBnsvepnfJTApUTCRNYQn)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Greycat Industrial",
-     "items": [
-      "Greycat Industrial 的載具專為泥濘、灰塵與艱困地形設計，已成為最敬業工作團隊不可或缺的工具。",
-      "深入了解 Greycat Industrial 除多功能工具與專業裝備外，更擴及陸上載具的完整產品線。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21405",
-   "title": "IAE 2956 Consolidated Outland",
-   "title_zh": "IAE 2956：Consolidated Outland 展區介紹",
-   "summary": "介紹 Consolidated Outland 品牌及其知名飛船 Mustang，帶領新手飛行員踏入星際。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21405-IAE-2956-Consolidated-Outland",
-   "date": "2026-11-19",
-   "time": 1795018343,
-   "image": "https://robertsspaceindustries.com/i/026ec927c80a0b71bc4602908e3d0029105db58c/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskYbrX8pjQvaFMzLeWQDw57u1K8oQLxUo8)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Consolidated Outland",
-     "items": [
-      "Consolidated Outland 在每個契機中都積極追求創新。",
-      "作為宇宙中最受歡迎的飛船之一 Mustang 的製造廠商，該品牌已協助無數新手飛行員飛向星空。",
-      "而他們的創新腳步絕不會就此停止。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21406",
-   "title": "IAE 2956 Argo Astronautics",
-   "title_zh": "IAE 2956：Argo Astronautics",
-   "summary": "介紹 Argo Astronautics 的實用工作載具與每日特惠，包含附帶 10 年保險的 MOLE（鼴鼠）戰爭債券方案。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21406-IAE-2956-Argo-Astronautics",
-   "date": "2026-11-19",
-   "time": 1795018343,
-   "image": "https://robertsspaceindustries.com/i/9a57e160cac996892a54e9516bbfb4e02bea21e2/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResejgqCY7sbczwH1i69dG9iDQ69HW8sKkyU)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Argo Astronautics",
-     "items": [
-      "Argo Astronautics 憑藉專為嚴苛環境重勞動打造的可靠載具，維持著帝國的正常運轉。",
-      "當成效至為關鍵時，Argo 的實用性與可靠度永遠不會過時。"
-     ]
-    },
-    {
-     "h": "每日戰爭債券特惠",
-     "items": [
-      "MOLE（鼴鼠）：附帶 10 年保險。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "MOLE",
-     "type": "船",
-     "note": "每日戰爭債券特惠，包含 10 年保險"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "📖 MOLE（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=MOLE"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
     }
    ],
    "full": true,
