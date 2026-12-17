@@ -1,7 +1,42 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-17 05:30",
+ "updated": "2026-12-17 09:59",
  "items": [
+  {
+   "id": "21487",
+   "title": "Roadmap Roundup - December 16, 2026",
+   "title_zh": "路線圖更新摘要 - 2026 年 12 月 16 日",
+   "summary": "本次路線圖更新說明 Behring S4 至 S6 雷射加農砲的外觀重置進度。",
+   "tag": "開發進度",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21487-Roadmap-Roundup-December-16-2026",
+   "date": "2026-12-17",
+   "time": 1797458181,
+   "image": "https://robertsspaceindustries.com/i/ef51f8242cbf2b96c2c17c8b93ac9ec635b472b7/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResee9oKGGkX6kdnAueTV94PcLkJ7k4GTbJe)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "路線圖更新說明",
+     "items": [
+      "官方每兩週會配合路線圖更新提供簡要說明，分享各項變更背後的決策考量。",
+      "「1.0」欄位展示預計在 Star Citizen 1.0 或之前加入的功能與內容，玩家不一定需要等到 1.0 正式推出才能體驗。",
+      "當「1.0」欄位中的功能或內容準備就緒時，將會移至左側的點版本（Point Patch）欄位中發布。"
+     ]
+    },
+    {
+     "h": "重大變更：發布視圖（Release View）",
+     "items": [
+      "Alpha 5.1 項目更新：Behring 雷射加農砲 S4 至 S6 外觀重製（Behring Laser Cannons Art Refactors Size 4-6）。",
+      "更新了 S4 至 S6 數款 Behring 雷射加農砲的美術風格與幾何模型。",
+      "此卡片已更新展示圖片。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21493",
    "title": "Behind the Ships - Origin M60",
@@ -1665,44 +1700,6 @@
    "promo": [],
    "official": [],
    "links": [],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21403",
-   "title": "IAE 2956 Grey's Market",
-   "title_zh": "IAE 2956 Grey's Market",
-   "summary": "介紹以拼貼巧思與實用主義著稱的 Grey's Market，簡述其獨特的造船哲學與風格。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21403-IAE-2956-Greys-Market",
-   "date": "2026-11-19",
-   "time": 1795018343,
-   "image": "https://robertsspaceindustries.com/i/88d8f6180912caf7f7181ddd6c347a3f706d2524/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResievPiN5qQ9XbrPevhmRNcrx8tkQSWC47x)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Grey's Market",
-     "items": [
-      "Grey's Market 在 2955 年登場時並未詢問過任何許可。",
-      "他們不進行精選或追求完美，而是將手邊找到的材料敲打拼湊出所需的工具。",
-      "最髒的手能打造出最酷炫的飛船，而他們的雙手永遠不曾乾淨過。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
    "full": true,
    "detailed": true
   }
