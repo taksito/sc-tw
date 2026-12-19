@@ -1,7 +1,57 @@
 {
  "source": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048",
- "updated": "2026-12-18 06:19",
+ "updated": "2026-12-19 13:25",
  "posts": [
+  {
+   "id": "582941",
+   "title": "Star Citizen Alpha 5.0 LIVE Release Notes",
+   "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+   "date": "2026-12-18",
+   "time": 1797623685,
+   "version": "5.0",
+   "kind": "LIVE",
+   "build": "",
+   "audience": "",
+   "highlight": "Alpha 5.0 正式上線！帶來 Genesis 行星技術、全新 Nyx I 行星及大幅度 VR 與遊戲體驗更新。",
+   "sections": [
+    {
+     "h": "🚀 版本資訊",
+     "items": [
+      "Alpha Patch 5.0 現已發布至正式伺服器（LIVE）環境！啟動器版本應顯示為：VERSION 5.0.0-LIVE",
+      "長期持續性（LTP）：保留",
+      "初始 aUEC：20,000",
+      "本篇為 Spectrum 討論討論精簡版，完整詳細更新內容請參閱官方主更新公告。"
+     ]
+    },
+    {
+     "h": "🎮 特性與遊戲性更新",
+     "items": [
+      "Genesis（行星技術 Planet Tech V5）",
+      "全新行星：Nyx I",
+      "Starchitech 與全新興趣點（POI）",
+      "職業面板（Career Boards）與個人合約（Personal Contracts）",
+      "人口管理器（Population Manager）",
+      "飛船武器擊殺時間（TTK）平衡調整",
+      "5 艘全新飛船與載具",
+      "全新護甲、武器與服裝",
+      "背包與個人物品欄容量調整",
+      "大量沉浸式音效更新",
+      "Starmap（星圖）合約追蹤功能",
+      "繪圖與光照效果全面升級",
+      "Arena Commander 實質性重大更新",
+      "貨運電梯（Freight Elevator）體驗改善與穩定性優化",
+      "大型 VR 支援更新"
+     ]
+    },
+    {
+     "h": "🛠️ 錯誤修正與技術更新",
+     "items": [
+      "Star Citizen Alpha 5.0 解決了 4.10.3 版本中遇到的 260 多個問題。",
+      "其中 74 項修正直接源自 Issue Council（IC）的玩家回報。感謝所有花時間在 IC 上回報、確認與投票的玩家！"
+     ]
+    }
+   ]
+  },
   {
    "id": "582814",
    "title": "[All Waves] Star Citizen Alpha 5.0 RC1 PTU Patch Notes 13459838",
@@ -807,78 +857,6 @@
       "可能修正：Levski 的碰撞判定、LOD 突變（popping）、星圖地板與機庫代理物件問題。",
       "可能修正：飛船自身區域外的接觸目標在 Radar（雷達）上的位置顯示錯誤。",
       "崩潰修正：進一步加強行星材質烘焙、散射緩衝區（scatter buffers）與著色器（shaders）的 GPU 崩潰防護。"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "581115",
-   "title": "[All Waves] Star Citizen Alpha 5.0 PTU Patch Notes 13350365",
-   "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-ptu-patch-notes15",
-   "date": "2026-12-03",
-   "time": 1796323650,
-   "version": "5.0",
-   "kind": "PTU",
-   "build": "13350365",
-   "audience": "所有測試梯次 (All Waves)",
-   "highlight": "Alpha 5.0 PTU 開放測試，包含 Genesis 星球技術 V5、Nyx 1 地點與行星內伺服器分片。",
-   "sections": [
-    {
-     "h": "🎯 測試重點",
-     "items": [
-      "PTU 當前啟用 50 倍聲望獎勵加倍",
-      "PTU 版本間的穩定性、錯誤修正與 LTP（長期持久性）",
-      "Genesis（Planet Tech V5 星球技術）",
-      "Nyx 1 星系地點",
-      "Starchitect 興趣點（POI）",
-      "任務板與區域任務",
-      "Intraplanetary Server Meshing（行星內伺服器分片）",
-      "載具 Time To Kill (TTK) 平衡調整",
-      "飛彈鎖定介面更新",
-      "VOIP 語音可靠性改善"
-     ]
-    },
-    {
-     "h": "✨ 特色更新",
-     "items": [
-      "Starchitect 地點：指揮大樓與公會大廳進行了大規模的標誌與品牌優化，前哨站新增了全新螢幕與外框。Nyx I 上的生物現已依據草地、森林、沼澤與沙漠等生態系分別設定，並調整了生物群落規模。",
-      "廢料區塊新增排除區（Exclusion zones）。",
-      "基地圍牆缺口處新增壁邊階梯（Ledges）。",
-      "可能修正：戰利品箱上的霧氣體積（Fog volumes）產生過強亮光的問題。",
-      "可能修正：基地圍牆與後勤通風口仍使用佔位灰模（Greybox models）的問題。",
-      "可能修正：因新通風口模型導致後勤建築上的燈光對齊錯誤的問題。",
-      "可能修正：欄桿穿模、掩體障礙物視覺細節層級（LOD）過渡明顯，以及掩體碰撞體與視覺不符的問題。",
-      "可能修正：採集物漂浮在洞穴內的問題。",
-      "採礦 - 可能修正：Nyx I 地表完全缺少 Glacosite 與 Feynmaline 地面載具採集礦石的問題。",
-      "採礦 - 可能修正：可採礦石材質類型錯誤，導致採礦雷射無打擊特效的問題。",
-      "天氣：對 Nyx I 的雨、雪與閃電視覺效果進行進一步優化，並新增全新的降雨材質。",
-      "音訊：恢復終端機卡片列印音效、恢復監測塔螢幕音效，並對整體 Starchitect 興趣點（POI）音效進行細部潤飾。",
-      "音訊 - 可能修正：緊張音樂系統對非角色且非載具的實體產生反應的問題。"
-     ]
-    },
-    {
-     "h": "🛠️ 錯誤修正與技術更新",
-     "items": [
-      "可能修正：Levski 的小石頭可用 Tractor Beam（牽引光束）拖曳並堵住氣閘的問題。",
-      "可能修正：ARGO MPUV（ARGO MPUV）模組在安裝後失去外部碰撞體的問題。",
-      "可能修正：當生成流程與裝備載入順序發生競態條件時，玩家重生時沒有裝備的問題。",
-      "可能修正：在領取精煉訂單後，MISC Hull C（MISC 船體 C）在機庫中呈現主軸伸展狀態的問題。",
-      "可能修正：小型貨運合約要求具備 32 SCU 容量飛船的問題。",
-      "可能修正：AI 飛船在加油對接期間切換至 SCM 武器模式時失去碰撞體的問題。",
-      "可能修正：Radar（雷達）組件預設分配到超出所需電力量的問題。",
-      "可能修正：Vanduul 入侵合約期間第一個氣閘門出現單面碰撞體的問題。",
-      "可能修正：手榴彈即時警告標籤過小難以察覺的問題，現已將尺寸放大一倍。",
-      "可能修正：物品無法附加至掛點並掉落至地面或漂浮的問題，現會先置於容器上並在可行時自動附著。",
-      "可能修正：Starlifter（大力神運輸機）炸彈的拆卸箭頭對齊錯誤，並提升炸彈庫存容量使其無法再放置於貨物電梯上。",
-      "可能修正：Siege of Orison 任務節點計數器在玩家重生後視覺上未更新的問題。",
-      "可能修正：任務板螢幕上進度條的對比度問題。"
-     ]
-    },
-    {
-     "h": "💥 當機修正",
-     "items": [
-      "可能修正：跨網格陰影生成導致的客戶端與伺服器當機問題。",
-      "可能修正：部分客戶端問題被錯誤回報為記憶體不足（Out of memory）錯誤的問題。"
      ]
     }
    ]
