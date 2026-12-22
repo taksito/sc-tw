@@ -32,10 +32,7 @@ func decode(data []byte, sc schema) (map[string]any, error) {
 		}
 		vals, err := fd.values(typ, raw)
 		if err != nil {
-			if fd.guess {
-				continue
-			}
-			return nil, err
+			continue // 其他遊戲版本的型別可能不同，略過這個欄位就好
 		}
 		if fd.repeated {
 			list, _ := out[fd.name].([]any)

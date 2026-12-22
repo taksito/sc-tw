@@ -23,7 +23,7 @@
         power: ['系統電源', lights('p.', POWER), 'r'],
         assist: ['飛行輔助', lights('s.', ASSIST), 'r'],
         job: ['合約', `<div class="text"><b data-t="job">沒有追蹤中的合約</b><p data-t="goal"></p><span data-t="jobsub"></span></div>`, 'r'],
-        perf: ['效能', `<div class="stats">${stat('fps', 'FPS')}${stat('ft', '影格時間', 'ms')}${stat('cpu', '主執行緒', 'ms')}${stat('gpu', 'GPU', 'ms')}</div>`, 'r']
+        perf: ['效能', `<div class="stats">${stat('fps', 'FPS')}${stat('ft', '影格時間', 'ms')}${stat('cpu', '主執行緒', 'ms')}${stat('gpu', 'GPU', 'ms')}${stat('ping', '延遲', 'ms')}${stat('sfps', '伺服器 FPS')}</div>`, 'r']
     };
     const DEFAULT = () => { const o = { l: [], c: [], r: [] }; for (const [k, p] of Object.entries(PANELS)) o[p[2]].push(k); return o; };
     const PRESETS = { '27/46/27': '標準', '33/34/33': '平均', '20/60/20': '飛船放大', '45/35/20': '左側加寬', '20/35/45': '右側加寬', '0/60/40': '只留右側', '40/60/0': '只留左側' };
@@ -176,6 +176,9 @@
         for (const k in POWER) { const s = v && v.power; s ? lamp('p.' + k, s[k] ? 'on' : 'off', s[k] ? '開' : '關') : lamp('p.' + k, 'off', '—'); }
         for (const k in ASSIST) { const s = fl.settings && fl.settings[k]; s && s.enabled ? lamp('s.' + k, s.active ? 'on' : 'off', s.active ? '開' : '關') : lamp('s.' + k, 'off', '—'); }
 
+        const danger = k => /^major/.test((v && v.annunciators && v.annunciators[k]) || ''), alert = danger('misl') ? '飛彈來襲' : danger('hit') ? '遭到攻擊' : '';
+        document.body.classList.toggle('alert', !!alert); put($('#alert'), alert);
+
         idle(['qt'], !qt);
         text('qstate', qt ? { off: '關閉', idle: '待命', aligning: '對準中', traveling: '航行中', cooldown: '冷卻中' }[qt.state] : null); text('qdest', qt && qt.destination ? qt.destination.display_name : null);
         const eta = qt && qt.eta_seconds; text('qeta', eta == null ? null : `${Math.floor(eta / 60)}:${String(Math.floor(eta % 60)).padStart(2, '0')}`); text('qdist', qt ? dist(qt.remaining_distance_m) : null);
@@ -193,7 +196,7 @@
         idle(['job'], !contract); text('job', contract ? contract.title : '沒有追蹤中的合約'); put(refs.tgoal, contract && contract.current_objective ? contract.current_objective.text : '');
         put(refs.tjobsub, contract ? [contract.giver_name, `目標 ${contract.objectives_completed}/${contract.objectives_total}`].filter(Boolean).join('・') : '');
 
-        const d = f.game && f.game.debug; idle(['perf'], !d); text('fps', d ? num(d.fps) : null); text('ft', d ? num(d.frame_time_ms, 1) : null); text('cpu', d ? num(d.main_thread_ms, 1) : null); text('gpu', d ? num(d.gpu_ms, 1) : null);
+        const d = f.game && f.game.debug; idle(['perf'], !d); text('fps', d ? num(d.fps) : null); text('ft', d ? num(d.frame_time_ms, 1) : null); text('cpu', d ? num(d.main_thread_ms, 1) : null); text('gpu', d ? num(d.gpu_ms, 1) : null); text('ping', d && d.network ? num(d.network.ping_ms) : null); text('sfps', d && d.server ? num(d.server.fps) : null);
 
         const loc = st.location, bits = loc ? (loc.hierarchy || []).map(x => x.display_name) : [];
         put($('#place'), [bits.join(' › '), loc && loc.armistice_zone ? '停火區' : '', st.crime_stat ? `通緝 ${st.crime_stat}` : ''].filter(Boolean).join('　'));

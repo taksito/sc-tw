@@ -10,7 +10,7 @@ window.demoFrame = function (t, forced) {
             tracked_contract: { revision: 1, details: { title: '清除軌道海盜', giver_name: '展示合約', current_objective: { text: '前往標記地點並擊退敵機' }, objectives_completed: 1, objectives_total: 3 } } },
         environment: { external_temperature: foot ? -12 : 21, ambient_radiation_rate: 0, breathable_atmosphere: !foot }
     };
-    const game = { state: 0, menu_open: false, game_mode: 'SC_Default', debug: { fps: 74 + 14 * wave(3), frame_time_ms: 12.4, main_thread_ms: 9.1 + wave(4), render_thread_ms: 6.8, gpu_ms: 11.2 } };
+    const game = { state: 0, menu_open: false, game_mode: 'SC_Default', debug: { fps: 74 + 14 * wave(3), frame_time_ms: 12.4, main_thread_ms: 9.1 + wave(4), render_thread_ms: 6.8, gpu_ms: 11.2, network: { ping_ms: 38, packet_loss_percent: 0 }, server: { fps: 24 } } };
     if (foot) return { actor, game };
     const landed = p < 11, fight = p > 17 && p < 32, qt = p >= 34 && p < 45, travel = p >= 39 && p < 45, sp = landed ? 0 : travel ? 28000 : 90 + 190 * wave(5);
     const hit = fight ? .45 * wave(2.1) : 0, face = a => Math.max(.04, 1 - (fight ? .75 * wave(3.4, a) : 0));

@@ -1,8 +1,7 @@
 package main
 
-// 遊戲遙測串流（sc.game.telemetry.v1）的欄位表。
-// 欄位名稱與順序依官方 API 文件；編號經社群工具驗證到 vehicle.quantum_travel.spool_ratio，
-// 標 guess 的欄位是照官方文件順序推定，型別不符時解碼器會略過，不會顯示錯的值。
+// 遊戲遙測串流（sc.game.telemetry.v1）的欄位表，只列面板用得到的欄位。
+// 名稱與編號對照官方 SDK 5.0.4 的 proto：https://github.com/cig-oss/starcitizen-sdk
 
 type kind int
 
@@ -23,7 +22,6 @@ type field struct {
 	enum     []string
 	repeated bool
 	optional bool // 沒送出時不補預設值
-	guess    bool
 }
 
 type schema map[int]field
@@ -36,7 +34,6 @@ func e(n string, v []string) field { return field{name: n, kind: kEnum, enum: v}
 func m(n string, sc schema) field  { return field{name: n, kind: kMsg, msg: sc, optional: true} }
 func (x field) many() field        { x.repeated = true; return x }
 func (x field) opt() field         { x.optional = true; return x }
-func (x field) guessed() field     { x.guess = true; return x }
 
 var (
 	locomotion = []string{"", "on_foot", "eva", "seated"}
@@ -79,10 +76,10 @@ var (
 				1: m("hierarchy", locationName).many(),
 				2: m("jurisdiction", locationName),
 				3: b("armistice_zone"),
-			}).guessed(),
-			7: m("tracked_contract", contract).guessed(),
-			8: i("crime_stat").opt().guessed(),
-			9: s("player_name").opt().guessed(),
+			}),
+			7: m("tracked_contract", contract),
+			8: i("crime_stat").opt(),
+			9: s("player_name").opt(),
 		}),
 		3: m("environment", schema{
 			1: f("external_temperature"), 2: f("ambient_radiation_rate"), 3: b("breathable_atmosphere"),
@@ -127,10 +124,10 @@ var (
 			12: m("master_mode", schema{1: e("mode", masterMode), 2: b("spooled")}),
 			13: m("quantum_travel", schema{
 				1: e("state", qtState), 2: f("spool_ratio"),
-				3: f("calibration_ratio").guessed(),
-				4: m("destination", locationName).guessed(),
-				5: f("eta_seconds").opt().guessed(),
-				6: {name: "remaining_distance_m", kind: kDouble, optional: true, guess: true},
+				3: f("calibration_ratio"),
+				4: m("destination", locationName),
+				5: f("eta_seconds").opt(),
+				6: {name: "remaining_distance_m", kind: kDouble, optional: true},
 			}),
 		}),
 	}
@@ -144,8 +141,10 @@ var (
 
 	gameFrame = schema{
 		1: i("state"), 2: b("menu_open"), 3: s("game_mode"),
-		4: m("debug", schema{
+		5: m("debug", schema{
 			1: f("fps"), 2: f("frame_time_ms"), 3: f("main_thread_ms"), 4: f("render_thread_ms"), 5: f("gpu_ms").opt(),
+			7: m("network", schema{1: f("ping_ms"), 2: f("packet_loss_percent")}),
+			8: m("server", schema{1: f("fps")}),
 		}),
 	}
 
@@ -154,6 +153,6 @@ var (
 		4: m("weapons", weapons),
 		5: m("events", schema{1: m("events", schema{1: e("type", evType)}).many()}),
 		6: m("actor", actor),
-		9: m("game", gameFrame).guessed(),
+		9: m("game", gameFrame),
 	}
 )

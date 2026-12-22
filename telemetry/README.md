@@ -14,7 +14,7 @@
 | `schema.go`、`decode.go` | 欄位表與解碼 |
 | `ui/` | 面板介面，編譯時會包進執行檔 |
 
-`schema.go` 中標 `guessed()` 的欄位（位置、合約、量子目的地、FPS 等）編號是照[官方文件](https://developers.robertsspaceindustries.com/sc/sdk/5.0.0/telemetry/)的欄位順序推定，尚未用真實遊戲驗證。
+`schema.go` 的欄位編號對照[官方 SDK 5.0.4](https://github.com/cig-oss/starcitizen-sdk) 的 proto。遊戲改版後請重新核對。
 
 ## 建置
 
@@ -24,4 +24,4 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o sc-telemetry-wi
 ```
 
 飛船輪廓是本專案自製的簡化幾何，不含遊戲模型。
-欄位編號參考 [Wild-Knight-Squadron/sc-telemetry](https://github.com/Wild-Knight-Squadron/sc-telemetry)（MIT）。非官方玩家工具，與 Cloud Imperium Games 無關。
+非官方玩家工具，與 Cloud Imperium Games 無關。

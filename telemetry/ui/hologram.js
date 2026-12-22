@@ -199,7 +199,7 @@
             g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
             const person = state.model === 'person', pitch = person ? .1 : this.pitch;
             const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-            const R = person ? Math.min(W / 1.5, H / 2.25) : Math.min(W / 3.1, H / (1.15 + 1.75 * Math.abs(sp)));
+            const R = person ? Math.min(W / 1.5, H / 2.25) : Math.min(W / 3.1, H / (1.3 + 2.15 * Math.abs(sp)));
             const P = ([x, y, z]) => {
                 const a = x * cy + z * sy, b = -x * sy + z * cy, u = y * cp - b * sp, d = y * sp + b * cp, k = 4.6 / (4.6 - d);
                 return [W / 2 + a * R * k, H / 2 - u * R * k, d];
@@ -212,6 +212,10 @@
                 const a = i / 24 * Math.PI * 2, p = P([Math.sin(a) * 1.35, floor, Math.cos(a) * 1.35]), q = P([Math.sin(a) * 1.41, floor, Math.cos(a) * 1.41]);
                 g.strokeStyle = rgba(TINT.ok, .3); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
             }
+            const glow = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, R * 1.25);
+            glow.addColorStop(0, rgba(tint, state.dim ? .05 : .2)); glow.addColorStop(1, rgba(tint, 0)); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+            const walls = !person && state.faces && state.faces.length ? this.walls(P, state.faces) : [];
+            walls.filter(w => w.d < 0).forEach(w => this.wall(w)); // 船後方的護盾先畫
             const faces = this.cache[state.model] ||= S[state.model]().faces;
             const list = faces.map(f => {
                 const p = f.map(P), u = [f[1][0] - f[0][0], f[1][1] - f[0][1], f[1][2] - f[0][2]], v = [f[2][0] - f[0][0], f[2][1] - f[0][1], f[2][2] - f[0][2]];
@@ -224,15 +228,16 @@
                 g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath();
                 // 先墊一層深色擋住後方線條，再疊半透明藍，才有實體感
                 g.fillStyle = `rgba(4,14,26,${.72 * dim})`; g.fill();
-                g.fillStyle = rgba(tint, (.07 + .24 * l) * dim); g.fill();
-                g.strokeStyle = rgba(tint, (.34 + .3 * Math.max(0, Math.min(1, (d + 1) / 2))) * dim); g.lineWidth = .9; g.stroke();
+                g.fillStyle = rgba(tint, (.1 + .34 * l) * dim); g.fill();
+                g.strokeStyle = rgba(tint, (.42 + .4 * Math.max(0, Math.min(1, (d + 1) / 2))) * dim); g.lineWidth = .9; g.stroke();
             }
             if (this.auto) { // 掃描光帶
                 const y = ((t / 3800) % 1) * H, band = g.createLinearGradient(0, y - 40, 0, y);
                 band.addColorStop(0, rgba(tint, 0)); band.addColorStop(1, rgba(tint, .3));
                 g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = band; g.fillRect(0, y - 40, W, 40); g.restore();
             }
-            if (state.faces && state.faces.length && !person) this.shields(P, state.faces);
+            walls.filter(w => w.d >= 0).forEach(w => this.wall(w));
+            if (walls.length) this.labels(P, state.faces);
         }
 
         arc(P, r, y, a0, a1, style, width) {
@@ -242,16 +247,43 @@
         }
 
         // 護盾面順序（官方文件）：前、後、左、右；左右以駕駛視角為準
-        shields(P, f) {
-            const PI = Math.PI, n = f.length;
-            const seg = n === 1 ? [[0, 2 * PI, '全']] : n === 2 ? [[-PI / 2, PI / 2, '前'], [PI / 2, 3 * PI / 2, '後']]
+        segments(n) {
+            const PI = Math.PI;
+            return n === 1 ? [[0, 2 * PI, '全']] : n === 2 ? [[-PI / 2, PI / 2, '前'], [PI / 2, 3 * PI / 2, '後']]
                 : [[-PI / 4, PI / 4, '前'], [3 * PI / 4, 5 * PI / 4, '後'], [PI / 4, 3 * PI / 4, '左'], [-3 * PI / 4, -PI / 4, '右']];
-            const g = this.g, px = Math.max(11, parseFloat(getComputedStyle(document.documentElement).fontSize) * .88);
-            seg.forEach(([a0, a1, name], i) => {
+        }
+
+        // 每一面是一段發光的弧形矮牆，拆成小片才能和船身分前後
+        walls(P, f) {
+            const out = [];
+            this.segments(f.length).forEach(([a0, a1], i) => {
                 const v = f[i]; if (v == null) return;
-                const c = v < .25 ? TINT.bad : v < .6 ? TINT.warn : TINT.ok, gap = n === 1 ? 0 : .06, off = v < .02;
-                for (let k = 0; k < 4; k++) this.arc(P, 1.24 - k * .012, -.2 + k * .16, a0 + gap, a1 - gap, off ? 'rgba(255,92,92,.25)' : `rgba(${c},${(.25 + .65 * v) * (1 - k * .2)})`, off ? 1 : 3.4 - k * .6);
-                const mid = (a0 + a1) / 2, p = P([Math.sin(mid) * 1.5, .02, Math.cos(mid) * 1.5]), text = `${name} ${Math.round(v * 100)}%`;
+                const gap = f.length === 1 ? 0 : .07, n = Math.ceil((a1 - a0) * 9), r = 1.24, y0 = -.32, y1 = -.15, at = k => a0 + gap + (a1 - a0 - gap * 2) * k / n;
+                for (let k = 0; k < n; k++) {
+                    const [a, b] = [at(k), at(k + 1)], q = (t, y) => P([Math.sin(t) * r, y, Math.cos(t) * r]);
+                    const p = [q(a, y0), q(b, y0), q(b, y1), q(a, y1)];
+                    out.push({ p, d: (p[0][2] + p[1][2]) / 2, v });
+                }
+            });
+            return out.sort((a, b) => a.d - b.d);
+        }
+
+        wall({ p, v }) {
+            const g = this.g, c = v < .25 ? TINT.bad : v < .6 ? TINT.warn : TINT.ok, off = v < .02;
+            const line = (a, b, w, alpha) => { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.strokeStyle = `rgba(${c},${alpha})`; g.lineWidth = w; g.stroke(); };
+            if (!off) {
+                g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath();
+                g.fillStyle = `rgba(${c},${.14 + .5 * v})`; g.fill();
+                line(p[2], p[3], 8, .1 + .1 * v); // 上緣光暈
+            }
+            line(p[2], p[3], off ? 1 : 2, off ? .35 : .95); line(p[0], p[1], 1, .5);
+        }
+
+        labels(P, f) {
+            const g = this.g, px = Math.max(11, parseFloat(getComputedStyle(document.documentElement).fontSize) * .88);
+            this.segments(f.length).forEach(([a0, a1, name], i) => {
+                const v = f[i]; if (v == null) return;
+                const mid = (a0 + a1) / 2, p = P([Math.sin(mid) * 1.52, -.2, Math.cos(mid) * 1.52]), text = `${name} ${Math.round(v * 100)}%`;
                 g.font = `600 ${px}px "Microsoft JhengHei","Noto Sans TC",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
                 const w = g.measureText(text).width / 2 + 6, x = Math.max(w, Math.min(this.cv.clientWidth - w, p[0])), y = Math.max(px, Math.min(this.cv.clientHeight - px, p[1]));
                 g.fillStyle = 'rgba(4,12,22,.82)'; g.fillRect(x - w, y - px * .8, w * 2, px * 1.6);
