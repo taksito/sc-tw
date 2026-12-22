@@ -53,7 +53,23 @@ nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; } .pick {
 dialog { margin: auto; max-width: 36rem; background: var(--panel); color: var(--ink); border: 1px solid var(--hue); border-radius: 9px; padding: 1.3rem 1.5rem; } dialog::backdrop { background: #02060cb0; }
 dialog h2 { font-size: 1.3rem; margin-bottom: .6rem; } dialog ol { padding-left: 1.3rem; } dialog li { margin-bottom: .4rem; } dialog form { margin: .8rem 0; } .row { display: flex; gap: .5rem; margin-top: .3rem; } .row input { flex: 1; min-width: 0; } .end { justify-content: flex-end; } .note { font-size: .85rem; color: var(--muted); } code { color: var(--ink); overflow-wrap: anywhere; } #passmsg { font-size: .85rem; min-height: 1.3em; }
 
-@media (max-width: 760px) { body { overflow: auto; } #deck { display: flex; flex-direction: column; gap: 6px; } .bar, .pick, #swap { display: none; } .col { overflow: visible; flex: none; } .col.gone { visibility: visible; } .holo { height: 24rem; } }
+@media (max-width: 760px) { body:not(.side) { overflow: auto; } body:not(.side) #deck { display: flex; flex-direction: column; gap: 6px; } body:not(.side) :is(.bar, .pick, #swap) { display: none; } body:not(.side) .col { overflow: visible; flex: none; } body:not(.side) .col.gone { visibility: visible; } body:not(.side) .holo { height: 24rem; } }
 
 #alert { background: #b3262e; color: #fff; padding: .15rem .8rem; border-radius: 4px; } #alert:empty { display: none; }
 body.alert::after { content: ''; position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 5rem #ff3b4a66, inset 0 0 0 3px #ff5c5c; }
+
+/* 左右兩個視窗：每個視窗只有一欄，內緣可拖曳 */
+.desk { display: none; } .shell button.desk { display: inline-block; } .shell p.desk { display: block; }
+.side .whole, .side .brand, .side .col.mid { display: none; } .side #deck { padding: 4px; } .side #place { flex-basis: 5rem; }
+.side[data-side=l] #deck { grid-template-columns: minmax(0, 1fr) 10px; } .side[data-side=r] #deck { grid-template-columns: 10px minmax(0, 1fr); }
+.side[data-side=l] :is([data-col=r], [data-bar=r]), .side[data-side=r] :is([data-col=l], [data-bar=l]) { display: none; } .side:not(.shell) .bar { visibility: hidden; } .side .bar b { display: none; }
+.side .panel { flex-basis: min(100%, 14rem); } .side .panel.holo { flex-basis: 100%; min-height: max(14rem, 34%); } .side .panel[data-id=act] { flex-basis: 100%; }
+
+.acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 6px; }
+.act { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 3.6rem; padding: .4rem .7rem; text-align: left; font-weight: 600; } .act em, .mini em { font-style: normal; font-weight: 400; font-size: .8rem; color: var(--muted); } .act em:empty { display: none; }
+.act.on { background: #0c3347; border-color: #2b86a8; } .act:active:not(:disabled), .mini:active:not(:disabled) { background: var(--hue); color: #04121e; } .act:active em { color: inherit; }
+button:disabled { opacity: .45; cursor: not-allowed; } button:disabled:hover { border-color: var(--line); }
+.result { min-height: 1.4em; margin-top: .4rem; font-size: .88rem; color: var(--muted); } .result.ok { color: var(--ok); } .result.warn { color: var(--warn); }
+details summary { cursor: pointer; font-size: .88rem; color: var(--muted); } details input { width: 100%; margin: .4rem 0; } .all { max-height: 16rem; overflow: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 4px; } .all div { display: flex; gap: 2px; } .mini { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: .3rem; font-size: .85rem; text-align: left; } .pin { padding: 0 .5rem; }
+.danger { border-color: #8d3a40; } .holding { background: linear-gradient(90deg, #8d2930 50%, #0f2135 50%) 100% 0 / 200% 100%; animation: hold 1.5s linear forwards; } @keyframes hold { to { background-position: 0 0; } }
+button.light { font: inherit; font-size: .85rem; color: inherit; background: none; } button.light.on { background: #0c2c3f; } button.light:hover { border-color: var(--hue); }

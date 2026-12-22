@@ -1,12 +1,20 @@
 /* 面板版面與資料更新。左、中、右三欄的比例、面板位置、文字大小都記在這台電腦的瀏覽器。 */
 (function () {
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const deck = $('#deck'), KEY = 'sc-telemetry-wide';
+    const query = new URLSearchParams(location.search);
+    // side：桌面程式的左、右兩個視窗各自只顯示一欄；沒有 side 就是單一視窗三欄
+    const side = { left: 'l', right: 'r' }[query.get('side')], COLS = side ? 'lr' : 'lcr';
+    const deck = $('#deck'), KEY = side ? 'sc-telemetry-wide-split' : 'sc-telemetry-wide';
+    document.body.classList.toggle('side', !!side); document.body.dataset.side = side || '';
+
+    const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
 
     /* ---------- 面板內容 ---------- */
     const stat = (k, label, unit = '') => `<div class="stat"><span>${label}</span><b data-t="${k}">—</b><small>${unit}</small></div>`;
     const meter = (k, label) => `<div class="meter" data-m="${k}"><span>${label}</span><b>—</b><div class="track"><i></i></div></div>`;
-    const light = (k, label) => `<div class="light off" data-l="${k}"><span>${label}</span><em>—</em></div>`;
+    const light = (k, label) => { const t = SWITCH[k] ? 'button' : 'div'; return `<${t} class="light off" data-l="${k}"><span>${label}</span><em>—</em></${t}>`; };
+    // 遊戲允許切換的系統，燈號本身就是開關
+    const SWITCH = { 'p.powerplants': 'v_power_toggle', 'p.engines': 'v_power_toggle_thrusters', 'p.weapons': 'v_power_toggle_weapons', 'p.shield_generators': 'v_power_toggle_shields', 's.ifcs_coupled': 'v_ifcs_vector_decoupling_toggle', 's.ifcs_g_safe': 'v_ifcs_toggle_gforce_safety', 's.ifcs_esp': 'v_ifcs_toggle_esp', 's.ifcs_gravity_compensation': 'v_ifcs_gravity_compensation_toggle', 's.ifcs_speed_limiter': 'v_ifcs_speed_limiter_toggle', 's.ifcs_cruise_mode': 'v_ifcs_throttle_swap_mode', 's.ifcs_proximity_assist': 'v_ifcs_proximity_assist_toggle' };
     const lights = (p, o) => `<div class="lights">${Object.entries(o).map(([k, v]) => light(p + k, v)).join('')}</div>`;
     const WARN = { hit: '受擊', misl: '飛彈', shld: '護盾', pwr: '電力', cool: '冷卻', thr: '推進', wpn: '武器', qdrv: '量子', radr: '雷達', prox: '接近' };
     const POWER = { powerplants: '電源', engines: '引擎', weapons: '武器', shield_generators: '護盾', coolers: '冷卻', sensors: '感測', life_support: '維生', gravity_generators: '重力' };
@@ -23,18 +31,22 @@
         power: ['系統電源', lights('p.', POWER), 'r'],
         assist: ['飛行輔助', lights('s.', ASSIST), 'r'],
         job: ['合約', `<div class="text"><b data-t="job">沒有追蹤中的合約</b><p data-t="goal"></p><span data-t="jobsub"></span></div>`, 'r'],
+        act: ['操作', '<div id="act"></div>', 'r'],
         perf: ['效能', `<div class="stats">${stat('fps', 'FPS')}${stat('ft', '影格時間', 'ms')}${stat('cpu', '主執行緒', 'ms')}${stat('gpu', 'GPU', 'ms')}${stat('ping', '延遲', 'ms')}${stat('sfps', '伺服器 FPS')}</div>`, 'r']
     };
-    const DEFAULT = () => { const o = { l: [], c: [], r: [] }; for (const [k, p] of Object.entries(PANELS)) o[p[2]].push(k); return o; };
+    const SPLIT = { l: ['ship', 'warn', 'speed', 'nav', 'fuel', 'crew'], r: ['act', 'qt', 'guns', 'power', 'assist', 'job', 'perf'] };
+    const DEFAULT = () => { if (side) return structuredClone(SPLIT); const o = { l: [], c: [], r: [] }; for (const [k, p] of Object.entries(PANELS)) o[p[2]].push(k); o.r.unshift(o.r.splice(o.r.indexOf('act'), 1)[0]); return o; };
+    const home = k => side ? (SPLIT.l.includes(k) ? 'l' : 'r') : PANELS[k][2];
     const PRESETS = { '27/46/27': '標準', '33/34/33': '平均', '20/60/20': '飛船放大', '45/35/20': '左側加寬', '20/35/45': '右側加寬', '0/60/40': '只留右側', '40/60/0': '只留左側' };
 
-    let ui = { ratio: [27, 46, 27], cols: DEFAULT(), hidden: [], font: null };
-    try {
+    let ui = { ratio: [27, 46, 27], cols: DEFAULT(), hidden: [], font: null, fav: Actions.FAV };
+    const read = () => { try {
         const s = JSON.parse(localStorage.getItem(KEY));
-        const all = Object.keys(PANELS), seen = s && [...s.cols.l, ...s.cols.c, ...s.cols.r, ...s.hidden];
+        const all = Object.keys(PANELS), seen = s && [...COLS.split('').flatMap(c => s.cols[c]), ...s.hidden];
         // 只有面板名單完全吻合才採用，避免改版後漏掉面板
-        if (seen && seen.length === all.length && all.every(k => seen.includes(k)) && s.ratio.length === 3 && s.ratio.every(n => n >= 0 && n <= 100) && (s.font === null || (s.font >= 10 && s.font <= 30))) ui = s;
-    } catch { /* 沒有存檔或格式不符，用預設版面 */ }
+        if (seen && seen.length === all.length && all.every(k => seen.includes(k)) && s.ratio.length === 3 && s.ratio.every(n => n >= 0 && n <= 100) && (s.font === null || (s.font >= 10 && s.font <= 30)) && Array.isArray(s.fav)) ui = s;
+    } catch { /* 沒有存檔或格式不符，用預設版面 */ } };
+    read();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ui)); } catch { /* 無法存檔時仍可使用 */ } };
 
     const nodes = {};
@@ -45,18 +57,18 @@
         nodes[k] = el;
     }
     function place() {
-        for (const c of 'lcr') { const col = $(`[data-col=${c}]`); col.replaceChildren(...ui.cols[c].map(k => nodes[k])); }
-        $('#hidden').replaceChildren(...ui.hidden.map(k => { const b = document.createElement('button'); b.textContent = '＋ ' + (PANELS[k][0] || '飛船'); b.onclick = () => { ui.hidden = ui.hidden.filter(x => x !== k); ui.cols[PANELS[k][2]].push(k); place(); save(); }; return b; }));
+        for (const c of side || 'lcr') { const col = $(`[data-col=${c}]`); col.replaceChildren(...ui.cols[c].map(k => nodes[k])); }
+        $('#hidden').replaceChildren(...ui.hidden.map(k => { const b = document.createElement('button'); b.textContent = '＋ ' + (PANELS[k][0] || '飛船'); b.onclick = () => { ui.hidden = ui.hidden.filter(x => x !== k); ui.cols[home(k)].push(k); place(); save(); }; return b; }));
     }
     deck.addEventListener('click', e => {
         const a = e.target.dataset.a; if (!a) return;
-        const id = e.target.closest('.panel').dataset.id, c = 'lcr'.split('').find(x => ui.cols[x].includes(id)), list = ui.cols[c], i = list.indexOf(id);
+        const id = e.target.closest('.panel').dataset.id, c = COLS.split('').find(x => ui.cols[x].includes(id)), list = ui.cols[c], i = list.indexOf(id);
         if (a === 'hide') { list.splice(i, 1); ui.hidden.push(id); }
         if (a === 'up' && i > 0) list.splice(i - 1, 0, list.splice(i, 1)[0]);
         if (a === 'down') list.splice(i + 1, 0, list.splice(i, 1)[0]);
-        const to = { left: 'lcr'['lcr'.indexOf(c) - 1], right: 'lcr'['lcr'.indexOf(c) + 1] }[a];
+        const to = { left: COLS[COLS.indexOf(c) - 1], right: COLS[COLS.indexOf(c) + 1] }[a];
         if (to) { list.splice(i, 1); ui.cols[to].push(id); }
-        place(); save(); if (a !== 'hide') $(`[data-id=${id}] [data-a=${a}]`).focus();
+        place(); save(); const next = $(`[data-id=${id}] [data-a=${a}]`); if (next) next.focus();
     });
 
     /* ---------- 左右比例 ---------- */
@@ -69,6 +81,22 @@
         for (const b of $$('.bar')) { const v = b.dataset.bar === 'l' ? l : r; b.setAttribute('aria-valuenow', Math.round(v)); b.setAttribute('aria-valuemin', 0); b.setAttribute('aria-valuemax', 80); b.setAttribute('aria-valuetext', text); $('b', b).textContent = text; }
         const key = ui.ratio.map(Math.round).join('/'); pick.value = PRESETS[key] ? key : 'custom';
     }
+    // 左、右視窗：拖曳內緣改變視窗寬度，由桌面程式移動視窗
+    function edge(bar) {
+        if (bar.dataset.bar !== side) return;
+        let far = null, busy = false, last = 0;
+        const send = async saveIt => {
+            if (busy && !saveIt) return; busy = true;
+            try { await post('api/window', { side: query.get('side'), width: Math.round(last * devicePixelRatio), save: saveIt }); } catch { /* 程式關閉時不用處理 */ }
+            busy = false;
+        };
+        const width = e => side === 'l' ? e.screenX - far : far - e.screenX;
+        bar.addEventListener('pointerdown', e => { far = side === 'l' ? e.screenX - innerWidth : e.screenX + innerWidth; bar.setPointerCapture(e.pointerId); bar.classList.add('on'); });
+        bar.addEventListener('pointermove', e => { if (far !== null) { last = width(e); send(false); } });
+        const end = e => { if (far !== null) { last = width(e); far = null; bar.classList.remove('on'); send(true); } };
+        bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+        bar.addEventListener('keydown', e => { const d = { ArrowLeft: -20, ArrowRight: 20 }[e.key]; if (d) { e.preventDefault(); last = innerWidth + (side === 'l' ? d : -d); send(true); } });
+    }
     // side 欄設成 v%，中央吸收差額；小於 8% 收合，中央至少保留 12%
     function setSide(side, v) {
         const i = side === 'l' ? 0 : 2, other = ui.ratio[2 - i];
@@ -77,6 +105,7 @@
     }
     for (const bar of $$('.bar')) {
         const side = bar.dataset.bar; let grab = null;
+        if (side) { edge(bar); continue; }
         bar.addEventListener('pointerdown', e => { grab = e.clientX - bar.getBoundingClientRect().left; bar.setPointerCapture(e.pointerId); bar.classList.add('on'); });
         bar.addEventListener('pointermove', e => {
             if (grab === null) return;
@@ -94,13 +123,20 @@
     }
     pick.onchange = () => { ui.ratio = pick.value.split('/').map(Number); ratio(); save(); };
     $('#swap').onclick = () => { [ui.cols.l, ui.cols.r] = [ui.cols.r, ui.cols.l]; ui.ratio.reverse(); place(); ratio(); save(); };
+    // 另一個視窗改了版面（例如把面板移過來）就跟著更新
+    addEventListener('storage', e => { if (e.key === KEY) { read(); place(); font(0); acts.draw(); } });
     // 沒手動調過就依螢幕大小決定文字大小
-    const autoFont = () => Math.round(Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
+    const autoFont = () => Math.round(side ? Math.max(13, Math.min(20, innerHeight / 68, innerWidth / 30)) : Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
     const font = d => { if (d) { ui.font = Math.max(11, Math.min(28, (ui.font || autoFont()) + d)); save(); } document.documentElement.style.fontSize = (ui.font || autoFont()) + 'px'; };
     addEventListener('resize', () => font(0));
     $('#smaller').onclick = () => font(-1); $('#bigger').onclick = () => font(1);
     $('#edit').onclick = e => { const on = document.body.classList.toggle('editing'); e.target.setAttribute('aria-pressed', on); };
     $('#full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    const acts = Actions({ root: $('#act', nodes.act), favourites: () => ui.fav, onPin: n => { ui.fav = ui.fav.includes(n) ? ui.fav.filter(x => x !== n) : [...ui.fav, n]; save(); } });
+    for (const [k, n] of Object.entries(SWITCH)) nodes[k[0] === 'p' ? 'power' : 'assist'].querySelector(`[data-l="${k}"]`).onclick = () => acts.fire(n);
+    nodes.act.classList.remove('idle');
+    // 玩家可能連線後才打開 Game Telemetry Actions，所以清單是空的就定時再問
+    setInterval(() => { if (link === 'live' && !demo && acts.empty()) acts.load(); }, 10000);
     place(); ratio(); font(0);
 
     /* ---------- 更新數值 ---------- */
@@ -191,6 +227,14 @@
         const cm = t => { const c = w && (w.countermeasures || []).filter(x => x.type === t); return c && c.length ? num(c.reduce((s, x) => s + x.amount, 0)) : null; };
         text('decoy', cm('decoy')); text('noise', cm('noise')); text('gimbal', w && w.settings ? (w.settings.gimbals_locked ? '鎖定' : '自由') : null);
 
+        const sw = (on, a, b) => on == null ? null : [on ? a : b, on], pw = v && v.power;
+        acts.states({
+            v_toggle_all_doors: v && v.doors && v.doors.open_state ? sw(v.doors.open_state === 'opened', '已開啟', '已關閉') : null, v_lights: v ? sw(v.lights_enabled, '開', '關') : null,
+            v_toggle_landing_system: fs.gear ? [{ deployed: '已放下', deploying: '放下中', retracting: '收起中', retracted: '已收起' }[fs.gear], fs.gear !== 'retracted'] : null,
+            v_vtol_toggle: fs.vtol ? sw(fs.vtol === 'deployed', '開', '關') : null, v_power_toggle: pw ? sw(pw.powerplants, '開', '關') : null, v_power_toggle_shields: pw ? sw(pw.shield_generators, '開', '關') : null,
+            v_power_toggle_weapons: pw ? sw(pw.weapons, '開', '關') : null, v_power_toggle_thrusters: pw ? sw(pw.engines, '開', '關') : null
+        });
+
         // 合約細節只在變動時送一次，要自己記住
         const tc = st.tracked_contract; if (!tc) contract = null; else if (tc.details) contract = tc.details;
         idle(['job'], !contract); text('job', contract ? contract.title : '沒有追蹤中的合約'); put(refs.tgoal, contract && contract.current_objective ? contract.current_objective.text : '');
@@ -205,14 +249,16 @@
     /* ---------- 資料來源 ---------- */
     const STATUS = { waiting: '等待遊戲', live: '已連線', auth: '需要遙測密碼', off: '接收程式未執行', demo: '展示資料' };
     const local = location.protocol === 'http:' && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
-    const query = new URLSearchParams(location.search);
     let demo = 0, link = 'waiting', prompted = false;
     function status() { const s = demo ? 'demo' : link, el = $('#status'); el.dataset.s = s; put($('span', el), STATUS[s]); }
-    function setDemo(on) {
-        clearInterval(demo); demo = 0; trail.length = 0; $('#demo').setAttribute('aria-pressed', on);
-        if (on) { const t0 = performance.now() - (Number(query.get('t')) || 0) * 1000, tick = () => render(demoFrame((performance.now() - t0) / 1000, query.get('ship'))); demo = setInterval(tick, 50); tick(); } else render({});
+    const room = side && 'BroadcastChannel' in window ? new BroadcastChannel(KEY) : null;
+    function setDemo(on, quiet) {
+        if (room && !quiet) room.postMessage(on);
+        clearInterval(demo); acts.demo(on); demo = 0; trail.length = 0; $('#demo').setAttribute('aria-pressed', on);
+        if (on) { const t0 = performance.now() - (Number(query.get('t')) || 0) * 1000, tick = () => render(demoFrame((performance.now() - t0) / 1000, query.get('ship'))); demo = setInterval(tick, 50); tick(); } else { render({}); if (link === 'live') acts.load(); }
         status();
     }
+    if (room) room.onmessage = e => { if (!!demo !== e.data) setDemo(e.data, true); };
     $('#demo').onclick = () => setDemo(!demo);
     const help = $('#help');
     $('#status').onclick = () => { help.showModal(); }; $('#close').onclick = () => help.close(); $('#trydemo').onclick = () => { help.close(); setDemo(true); };
@@ -220,20 +266,23 @@
         e.preventDefault(); const m = $('#passmsg');
         if (!local) { m.textContent = '這是網頁版展示，請下載 Windows 程式才能連接遊戲。'; return; }
         try {
-            const r = await fetch('api/passphrase', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passphrase: $('#pass').value.trim() }) });
+            const r = await post('api/passphrase', { passphrase: $('#pass').value.trim() });
             m.textContent = r.ok ? '已儲存，正在連線。' : await r.text(); if (r.ok) $('#pass').value = '';
         } catch { m.textContent = '接收程式沒有回應，請確認它還開著。'; }
     };
+    $('#quit').onclick = () => post('api/quit').catch(() => {}); $('#back').onclick = () => post('api/focus-game').catch(() => {});
     if (local) {
+        fetch('api/info').then(r => r.json()).then(i => { document.body.classList.toggle('shell', i.shell); $('#back').title = `${i.hotkey} 叫出或收回游標`; $('#hotkey').textContent = i.hotkey; }).catch(() => {});
         const es = new EventSource('api/stream');
         es.addEventListener('status', e => {
             const was = link; link = e.data; status();
+            if (link === 'live') acts.load(); else acts.drop();
             if (link !== 'live' && was === 'live' && !demo) render({});
             if (link === 'live' && help.open) help.close();
-            if (link === 'auth' && !demo && !prompted) { prompted = true; if (!help.open) help.showModal(); }
+            if (link === 'auth' && !demo && !prompted && side !== 'l') { prompted = true; if (!help.open) help.showModal(); }
         });
         es.addEventListener('frame', e => { if (!demo) render(JSON.parse(e.data)); });
         es.onerror = () => { link = 'off'; status(); if (!demo) render({}); };
     }
-    setDemo(!local || query.has('demo'));
+    setDemo(!local || query.has('demo'), true);
 })();

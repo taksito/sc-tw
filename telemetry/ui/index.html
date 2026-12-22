@@ -15,12 +15,14 @@
     <span id="place"></span>
     <nav>
         <span id="hidden"></span>
-        <label class="pick">比例 <select id="preset" aria-label="左中右比例"></select></label>
+        <label class="pick whole">比例 <select id="preset" aria-label="左中右比例"></select></label>
         <button id="swap" title="左右兩側的面板互換">左右互換</button>
         <span class="size"><button id="smaller" aria-label="縮小文字">A−</button><button id="bigger" aria-label="放大文字">A＋</button></span>
         <button id="edit" aria-pressed="false">調整面板</button>
         <button id="demo" aria-pressed="false">展示</button>
-        <button id="full">全螢幕</button>
+        <button id="full" class="whole">全螢幕</button>
+        <button id="back" class="desk">回到遊戲</button>
+        <button id="quit" class="desk" aria-label="關閉面板" title="關閉面板">✕</button>
     </nav>
 </header>
 <main id="deck">
@@ -33,7 +35,7 @@
 <dialog id="help">
     <h2>連接遊戲</h2>
     <ol>
-        <li>遊戲內開啟 <b>Options → Comms, FOIP, VR &amp; Head Tracking</b>，把 <b>Game Telemetry</b> 設為 <b>Yes</b>。</li>
+        <li>遊戲內開啟 <b>Options → Comms, FOIP, VR &amp; Head Tracking</b>，把 <b>Game Telemetry</b> 設為 <b>Yes</b>。要使用操作按鈕，把 <b>Game Telemetry Actions</b> 也設為 <b>Yes</b>。</li>
         <li>複製同一頁的 <b>Game Telemetry Passphrase</b>，貼到下面。</li>
         <li>進入遊戲並等角色出現，面板會自動連上。</li>
     </ol>
@@ -42,12 +44,14 @@
         <div class="row"><input id="pass" type="password" autocomplete="off" maxlength="128"><button>儲存並連線</button></div>
         <p id="passmsg" role="status"></p>
     </form>
+    <p class="note desk">按 <b id="hotkey"></b> 可以從遊戲叫出游標，再按一次回到遊戲。遊戲請用無邊框視窗（Borderless）。</p>
     <p class="note">想在 5.0 顯示 FPS，請在遊戲資料夾的 <code>user.cfg</code> 加上 <code>server.game.telemetry.debug.displayinfo = 1</code>。4.10 的開啟方式請看說明檔。</p>
     <div class="row end"><button id="trydemo">先看展示</button><button id="close">關閉</button></div>
 </dialog>
 <script src="ships.js"></script>
 <script src="hologram.js"></script>
 <script src="demo.js"></script>
+<script src="actions.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

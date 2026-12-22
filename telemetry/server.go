@@ -71,32 +71,36 @@ func (h *hub) unsubscribe(c chan sse) {
 	delete(h.subs, c)
 }
 
-// config 只存遙測密碼，放在使用者自己的設定資料夾。
+// config 放在使用者自己的設定資料夾。
 type config struct {
 	mu     sync.Mutex
 	path   string
-	pass   string
+	v      settings
 	notify chan struct{}
+}
+
+type settings struct {
+	Passphrase string `json:"passphrase"`
+	Left       int    `json:"left,omitempty"`   // 左面板寬度，單位是螢幕寬度的千分比
+	Right      int    `json:"right,omitempty"`  // 右面板寬度
+	Hotkey     string `json:"hotkey,omitempty"` // 叫出游標的快速鍵，例如 Ctrl+Alt+Q
 }
 
 func loadConfig(path string) *config {
 	c := &config{path: path, notify: make(chan struct{})}
-	if data, err := os.ReadFile(path); err == nil {
-		var v struct {
-			Passphrase string `json:"passphrase"`
-		}
-		if json.Unmarshal(data, &v) == nil {
-			c.pass = v.Passphrase
-		}
+	if data, err := os.ReadFile(path); err == nil && json.Unmarshal(data, &c.v) != nil {
+		c.v = settings{}
 	}
 	return c
 }
 
-func (c *config) passphrase() string {
+func (c *config) get() settings {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.pass
+	return c.v
 }
+
+func (c *config) passphrase() string { return c.get().Passphrase }
 
 func (c *config) changed() <-chan struct{} {
 	c.mu.Lock()
@@ -104,13 +108,11 @@ func (c *config) changed() <-chan struct{} {
 	return c.notify
 }
 
-func (c *config) setPassphrase(p string) error {
+func (c *config) update(f func(*settings)) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	c.pass = p
-	close(c.notify)
-	c.notify = make(chan struct{})
-	data, err := json.Marshal(map[string]string{"passphrase": p})
+	f(&c.v)
+	data, err := json.MarshalIndent(c.v, "", "  ")
 	if err != nil {
 		return err
 	}
@@ -118,6 +120,15 @@ func (c *config) setPassphrase(p string) error {
 		return err
 	}
 	return os.WriteFile(c.path, data, 0o600)
+}
+
+func (c *config) setPassphrase(p string) error {
+	err := c.update(func(v *settings) { v.Passphrase = p })
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	close(c.notify)
+	c.notify = make(chan struct{})
+	return err
 }
 
 func validPassphrase(p string) bool {
@@ -132,7 +143,20 @@ func validPassphrase(p string) bool {
 	return true
 }
 
-func handler(h *hub, cfg *config, ui fs.FS, host string) http.Handler {
+// shell 是桌面視窗；沒有自己的視窗時（例如用瀏覽器開啟）是 nil。
+type shell interface {
+	resize(side string, px int, save bool) // 拖曳面板內緣
+	focusGame() bool                       // 把鍵盤滑鼠還給遊戲
+	quit()
+}
+
+func reply(w http.ResponseWriter, v any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Cache-Control", "no-store")
+	_ = json.NewEncoder(w).Encode(v)
+}
+
+func handler(h *hub, cfg *config, l *link, sh shell, ui fs.FS, host string) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(ui))
 	mux.HandleFunc("GET /api/stream", func(w http.ResponseWriter, r *http.Request) {
@@ -175,6 +199,59 @@ func handler(h *hub, cfg *config, ui fs.FS, host string) http.Handler {
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
+	mux.HandleFunc("GET /api/info", func(w http.ResponseWriter, _ *http.Request) {
+		reply(w, map[string]any{"shell": sh != nil, "hotkey": cfg.hotkey()})
+	})
+	mux.HandleFunc("GET /api/actions", func(w http.ResponseWriter, r *http.Request) {
+		list, err := l.list(r.Context())
+		if err != nil {
+			reply(w, map[string]any{"error": reason(err)})
+			return
+		}
+		reply(w, map[string]any{"actions": list})
+	})
+	mux.HandleFunc("POST /api/trigger", func(w http.ResponseWriter, r *http.Request) {
+		var v struct {
+			Action string `json:"action"`
+		}
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&v) != nil || v.Action == "" {
+			http.Error(w, "缺少操作名稱", http.StatusBadRequest)
+			return
+		}
+		// 先把焦點還給遊戲再送出，遊戲在背景時可能不處理操作。
+		if sh != nil && sh.focusGame() {
+			time.Sleep(120 * time.Millisecond)
+		}
+		result, err := l.trigger(r.Context(), v.Action)
+		if err != nil {
+			result = reason(err)
+		}
+		reply(w, map[string]string{"status": result})
+	})
+	mux.HandleFunc("POST /api/window", func(w http.ResponseWriter, r *http.Request) {
+		var v struct {
+			Side  string `json:"side"`
+			Width int    `json:"width"`
+			Save  bool   `json:"save"`
+		}
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&v) != nil || (v.Side != "left" && v.Side != "right") {
+			http.Error(w, "格式不正確", http.StatusBadRequest)
+			return
+		}
+		if sh != nil {
+			sh.resize(v.Side, v.Width, v.Save)
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+	mux.HandleFunc("POST /api/focus-game", func(w http.ResponseWriter, _ *http.Request) {
+		reply(w, map[string]bool{"ok": sh != nil && sh.focusGame()})
+	})
+	mux.HandleFunc("POST /api/quit", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+		if sh != nil {
+			go sh.quit()
+		}
+	})
 	// 只接受本機面板自己的請求，避免其他網頁讀到遙測或改密碼。
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
@@ -184,4 +261,13 @@ func handler(h *hub, cfg *config, ui fs.FS, host string) http.Handler {
 		}
 		mux.ServeHTTP(w, r)
 	})
+}
+
+const defaultHotkey = "Ctrl+Alt+Q"
+
+func (c *config) hotkey() string {
+	if v := c.get().Hotkey; v != "" {
+		return v
+	}
+	return defaultHotkey
 }

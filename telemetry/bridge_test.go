@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"encoding/json"
+	"io"
 	"math"
 	"net"
 	"net/http"
@@ -92,12 +93,26 @@ func fakeGame(t *testing.T, pass string) string {
 		t.Fatal(err)
 	}
 	srv := grpc.NewServer(grpc.ForceServerCodec(rawCodec{}), grpc.UnknownServiceHandler(func(_ any, st grpc.ServerStream) error {
-		if name, _ := grpc.MethodFromServerStream(st); name != streamMethod {
-			return status.Error(codes.Unimplemented, name)
-		}
+		name, _ := grpc.MethodFromServerStream(st)
 		md, _ := metadata.FromIncomingContext(st.Context())
 		if v := md.Get("authorization"); len(v) != 1 || v[0] != "Bearer "+pass {
 			return status.Error(codes.Unauthenticated, "bad passphrase")
+		}
+		var req []byte
+		if err := st.RecvMsg(&req); err != nil {
+			return err
+		}
+		switch name {
+		case listMethod:
+			raw := append(msg(1, msg(1, []byte("v_toggle_all_doors")), msg(2, []byte("doors"))), msg(1, msg(1, []byte("v_atc_request")))...)
+			return st.SendMsg(&raw)
+		case triggerMethod:
+			code := uint64(2)
+			if string(req) == string(msg(1, []byte("v_atc_request"))) {
+				code = 1
+			}
+			raw := vint(1, code)
+			return st.SendMsg(&raw)
 		}
 		for st.Context().Err() == nil {
 			raw := shipFrame()
@@ -115,15 +130,15 @@ func fakeGame(t *testing.T, pass string) string {
 
 func TestPassphraseThenLive(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "sub", "config.json")
-	cfg, h := loadConfig(path), newHub()
+	cfg, h, l := loadConfig(path), newHub(), &link{}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	web := httptest.NewUnstartedServer(nil)
 	host := web.Listener.Addr().String()
-	web.Config.Handler = handler(h, cfg, fstest.MapFS{"index.html": {Data: []byte("ok")}}, host)
+	web.Config.Handler = handler(h, cfg, l, nil, fstest.MapFS{"index.html": {Data: []byte("ok")}}, host)
 	web.Start()
 	defer web.Close()
-	go follow(ctx, fakeGame(t, "secret pass"), h, cfg)
+	go follow(ctx, fakeGame(t, "secret pass"), h, cfg, l)
 
 	req, _ := http.NewRequestWithContext(ctx, "GET", web.URL+"/api/stream", nil)
 	res, err := http.DefaultClient.Do(req)
@@ -155,6 +170,29 @@ func TestPassphraseThenLive(t *testing.T) {
 			if loadConfig(path).passphrase() != "secret pass" {
 				t.Error("密碼沒有存檔")
 			}
+			post := func(path, body string) string {
+				r, err := http.Post(web.URL+path, "application/json", strings.NewReader(body))
+				if err != nil {
+					t.Fatal(err)
+				}
+				defer r.Body.Close()
+				b, _ := io.ReadAll(r.Body)
+				return strings.TrimSpace(string(b))
+			}
+			if got := post("/api/trigger", `{"action":"v_atc_request"}`); got != `{"status":"ok"}` {
+				t.Errorf("塔台：%s", got)
+			}
+			if got := post("/api/trigger", `{"action":"nope"}`); got != `{"status":"unknown_action"}` {
+				t.Errorf("不存在的操作：%s", got)
+			}
+			res, err := http.Get(web.URL + "/api/actions")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer res.Body.Close()
+			if b, _ := io.ReadAll(res.Body); strings.Count(string(b), `"name"`) != 2 {
+				t.Errorf("清單：%s", b)
+			}
 			return
 		}
 	}
@@ -163,7 +201,7 @@ func TestPassphraseThenLive(t *testing.T) {
 
 func TestRejectsOtherSites(t *testing.T) {
 	cfg := loadConfig(filepath.Join(t.TempDir(), "c.json"))
-	hd := handler(newHub(), cfg, fstest.MapFS{}, "127.0.0.1:29420")
+	hd := handler(newHub(), cfg, &link{}, nil, fstest.MapFS{}, "127.0.0.1:29420")
 	for _, c := range []struct{ host, origin string }{{"evil.example:29420", ""}, {"127.0.0.1:29420", "https://evil.example"}} {
 		r := httptest.NewRequest("POST", "/api/passphrase", strings.NewReader(`{"passphrase":"x"}`))
 		r.Host = c.host

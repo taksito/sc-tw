@@ -28,7 +28,7 @@ func (rawCodec) Unmarshal(data []byte, v any) error {
 }
 
 // follow 持續連線遊戲並把每個 frame 送進 hub，斷線會自動重連。
-func follow(ctx context.Context, addr string, h *hub, cfg *config) {
+func follow(ctx context.Context, addr string, h *hub, cfg *config, l *link) {
 	wait := time.Second
 	for ctx.Err() == nil {
 		attempt, cancel := context.WithCancel(ctx)
@@ -40,7 +40,7 @@ func follow(ctx context.Context, addr string, h *hub, cfg *config) {
 			case <-attempt.Done():
 			}
 		}()
-		got, err := stream(attempt, addr, h, cfg.passphrase())
+		got, err := stream(attempt, addr, h, cfg.passphrase(), l)
 		cancel()
 		if ctx.Err() != nil {
 			return
@@ -69,7 +69,7 @@ func follow(ctx context.Context, addr string, h *hub, cfg *config) {
 	}
 }
 
-func stream(ctx context.Context, addr string, h *hub, pass string) (got bool, err error) {
+func stream(ctx context.Context, addr string, h *hub, pass string, l *link) (got bool, err error) {
 	conn, err := grpc.NewClient(addr,
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithNoProxy(),
@@ -99,6 +99,8 @@ func stream(ctx context.Context, addr string, h *hub, pass string) (got bool, er
 		}
 		if !got {
 			got = true
+			l.set(conn, pass)
+			defer l.set(nil, "")
 			h.setStatus("live")
 		}
 		frame, derr := decode(raw, streamResponse)
