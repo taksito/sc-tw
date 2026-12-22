@@ -1,7 +1,351 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-22 09:04",
+ "updated": "2026-12-23 03:41",
  "items": [
+  {
+   "id": "21483",
+   "title": "Q&A: Alpha 5.0 New Features & Content",
+   "title_zh": "Alpha 5.0 新功能與內容 Q&A：Nyx I 與移動製造載具解析",
+   "summary": "解析 Alpha 5.0 的 Nyx I 行星環境、公會大廳聲望機制，以及具備物品製造功能的 Auxilia 與 MFC 地表載具細節。",
+   "tag": "改版",
+   "link": "https://robertsspaceindustries.com/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+   "date": "2026-12-23",
+   "time": 1797957572,
+   "image": "https://robertsspaceindustries.com/i/2db23108b5d339081310f3f865753a85ca1865db/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResj77PctdVBcjJPj5b5TSc9nceDfLCBSrV4)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "Nyx I 公會大廳與任務聲望系統",
+     "items": [
+      "公會大廳（Guild Halls）是玩家承接合約的地點，遍布於 Nyx I 的各大主要樞紐，可透過星圖直接規劃航線前往。",
+      "大廳內設有各公會的終端螢幕，可接取其旗下陣營提供的任務合約。",
+      "陣營聲望將繼承至 Alpha 5.0，並新增「公會聲望」階級，結合兩者可解鎖更具挑戰性與高報酬的合約。",
+      "任務分為區域型與全球型，若任務樞紐周邊無合適地點則無法接取特定區域合約，全球合約則可在 Nyx I 任何地點存取。",
+      "目前活躍於 Nyx I 的三大公會為：星際運輸公會（Interstellar Transport Guild）、聯合資源工人工會（United Resource Workers）與傭兵公會（Mercenary Guild）。"
+     ]
+    },
+    {
+     "h": "Nyx I 行星環境與生存設施",
+     "items": [
+      "Nyx I 的興趣點（POI）密度相當於整個 Pyro 星系，是未來的核心遊玩區域之一。",
+      "玩家目前無法將 Nyx I 地表設為初始家園，但可住在船上或以當地的 People's Alliance Delta Station 太空站為家；未來基地建造上線後才可於行星定居。",
+      "Nyx I 屬於無管轄的法外行星，主要樞紐有守衛與停火區，但闖入不法之徒領地將會遭遇武力反擊。",
+      "全行星自然區域皆可飛行探索，但受惡劣多變氣候影響；敵對據點配有防空火力，鼓勵玩家利用地表載具進行滲透。",
+      "公會大廳與陣營據點設有醫療設施可提供治療，但地表目前不支援載具加油、維修，亦無法設置重生印記（需前往 Delta Station 太空站）。"
+     ]
+    },
+    {
+     "h": "HM6 Auxilia 多功能醫療製造車",
+     "items": [
+      "Auxilia 是 HM6 底盤的通用衍生型，配備物品製造機（Item Fabricator）與 T2 醫療床，適合應對多樣化的地表任務。",
+      "駕駛手感與 HM6 家族載具相近，配備由駕駛操控的遠端雙聯 S2 砲塔，行進中或切換至砲塔視角皆可開火。",
+      "主要依賴重裝甲防護，未配備點防禦系統（PDT）或反制裝備，建議停放於安全掩體處。",
+      "專為單人設計但也支援小隊合作，車載折疊椅可供在醫療床重生的隊友搭乘。",
+      "尺寸與 HM6 家族一致，可容納於 Liberator 與 Asgard 等載具艙內。"
+     ]
+    },
+    {
+     "h": "MFC 製造載具與野外生產機制",
+     "items": [
+      "MFC 車尾整合了物品製造機，支援車內與車外雙向存取，操控性類似 MDC 與 MTC。",
+      "設計偏向單人作業但支援團隊協同，車外隊友可直接拿取剛製造完成的裝備投入戰鬥，尺寸可駛入 Mercury Star Runner 等中型載具。",
+      "兩款新載具各自具備製造速度加成：Auxilia 製造個人護甲更快，MFC 製造 FPS 武器更快。",
+      "車載製造機運作邏輯與一般製造相同，可拆解物品並消耗資源重塑新品；行駛中亦可正常製造，未來更新計畫支援直接讀取貨物網格資源。"
+     ]
+    },
+    {
+     "h": "地表載具物理操控全面升級",
+     "items": [
+      "開發團隊對整體地表載具進行調校，減輕載具重量並增強抓地力與扭力，提升起步與駕駛手感，並改良了第三人稱視角鏡頭。",
+      "Nyx I 擁有更豐富多元的地貌環境，載具在不同地表（如雪地與冰面）的摩擦力表現各異，HM6 等多輪驅動載具在崎嶇地形中表現更佳。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [
+    {
+     "label": "📡 PTU 更新追蹤台",
+     "url": "ptu-tracker.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21475",
+   "title": "Traveler's Guide to the Galaxy: Nyx I",
+   "title_zh": "銀河旅人指南：Nyx I",
+   "summary": "搶先了解預計於 Alpha 5.0 登場的全新改造行星 Nyx I，包含環境生態、公會任務與合約系統。",
+   "tag": "開發進度",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21475-Travelers-Guide-To-The-Galaxy-Nyx-I",
+   "date": "2026-12-23",
+   "time": 1797957572,
+   "image": "https://robertsspaceindustries.com/i/d18ce7a43ce97a955da248ab145841ec9480f5fd/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjBNRwUd4x5fRHotmNxSpEuKt5t6g8EaEz)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "歡迎來到 Nyx I：化為現實的夢想",
+     "items": [
+      "地球化改造長久以來備受爭議，Nyx I 過去更因大氣中無法消除的化學物質而被認為絕無改造可能。",
+      "不同於飽受質疑的「Synthworld」，Genesis Terraforming 的技術帶來了具體成果；自 2954 年起便持續淨化毒素，注入氧氣與氮氣。",
+      "這座曾經無法居住的世界如今擁有新生海洋、可呼吸的大氣與無限潛力，Levski 的居民也開始移居此地。",
+      "部分 People's Alliance 成員對這顆富饒星球感到擔憂，思考它是否會動搖 Levski 當初立足的價值觀。",
+      "博物學家已著手記錄原生植物，蓬勃的合約系統也已上線以拓展基礎設施；新移民們深信「希望就在這裡」。"
+     ]
+    },
+    {
+     "h": "氣候與探索建議",
+     "items": [
+      "Nyx I 曾以酷熱聞名，如今這座星球已迎來降雨、雷暴與降雪，新生命在此綻放。",
+      "沼澤區降雨更為頻繁，各地皆有可能起濃霧，但散去後的美景絕對值得等待。",
+      "旅人訣竅：星球地貌從軌道上看非常美麗，地表變化豐富。開闊平原適合大型輪型載具，密林與沼澤濕地則更適合 Nox 等小型載具。"
+     ]
+    },
+    {
+     "h": "公會大廳：Nyx I 的工作樞紐",
+     "items": [
+      "當地居民渴望開拓疆土，玩家可透過與各派系結盟參與塑造 Nyx I 的未來。",
+      "各大派系會在各自所屬的公會大廳（Guild Halls）發布職缺，合約看板會列出當前區域的工作。",
+      "不同地點的看板會因周遭環境而提供不同任務，承接合約可提升該派系與所屬公會的聲望。",
+      "聯合資源工作者（United Resource Workers）：承接合約採集與回收宇宙所需的珍貴資源，支援蓬勃發展的當地經濟。",
+      "傭兵公會（Mercenary Guild）：保護拓荒者、追捕罪犯，或對抗企圖重現 Messer 暴政的 First Legion。",
+      "星際運輸公會（Interstellar Transport Guild）：為新開闢的拓荒據點運送關鍵物資與貨物。"
+     ]
+    },
+    {
+     "h": "個人合約",
+     "items": [
+      "個人合約由拓荒定居者自行發布，內容從尋找遺失包裹到各類就近的雜務。",
+      "這些任務適合單純想協助居民而非經營特定聲望的玩家，完成後提供信用點酬勞，但不增加派系或公會聲望。",
+      "部分合約任務地點就在附近，可以徒步或駕駛地面載具直接完成。"
+     ]
+    },
+    {
+     "h": "Nyx I 的原生植物生態",
+     "items": [
+      "Lumborb：生長於富含金屬土壤中的球形植物，會吸收金屬形成堅韌的種子囊；冶金學家正研究將其用於改良合金。",
+      "Pouchweed（袋囊草）：常見於水道邊緣的黏滑水生植物，能將細菌轉化為富含多酚的養分；研究人員正探討其改進金屬精煉的潛力。",
+      "Gatala Fungi（Gatala 真菌）：與鄰近植物共生的菌根真菌，擁有獨特的凝固防禦機制以防止根部被切斷；目前正研究將此機制應用於人類醫學。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21306",
+   "title": "Anvil HM6 Auxilia - Uphold & Outlast",
+   "title_zh": "Anvil HM6 Auxilia 支援地面載具介紹",
+   "summary": "介紹 Anvil 全新 HM6 Auxilia 地面支援載具，配備二級醫療床與製造機，為前線部隊提供即時醫療與物資補給。",
+   "tag": "新船",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21306-Anvil-HM6-Auxilia",
+   "date": "2026-12-22",
+   "time": 1797953972,
+   "image": "https://robertsspaceindustries.com/i/4c19af74bcf5f84514df34854cf738cd0f99baa3/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResevBQo18i8j3w2GhpyxNBNCC56MkXZ5atN)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "贏得戰鬥的關鍵",
+     "items": [
+      "第一波攻勢奪取陣地，第二波攻勢穩固戰果。",
+      "Auxilia 加入 Ballista、Centurion 與 Spartan 的行列，拓展 Anvil 的 HM6 系列地面載具陣容。",
+      "在推進期間為前線部隊提供所需的醫療與物資支援，讓戰鬥人員保持武裝、狀態良好並隨時準備作戰。"
+     ]
+    },
+    {
+     "h": "持續推進：醫療支援",
+     "items": [
+      "隨時隨地提供地面即時支援。",
+      "Auxilia 配備 Tier 2 醫療床（MedBed），無論身處何種地形都能為前線小隊提供救治。"
+     ]
+    },
+    {
+     "h": "堅守陣地：製造機與物資儲存",
+     "items": [
+      "守住陣地並讓小隊持續保有戰鬥力。",
+      "藉由車載製造機（Fabricator）與物資儲備，無需離開前線即可確保裝備正常運作並隨時補充武器彈藥。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Anvil HM6 Auxilia",
+     "type": "載具",
+     "note": "HM6 系列地面支援載具，配備二級醫療床與製造機"
+    },
+    {
+     "name": "Anvil HM6 Auxilia Paint",
+     "type": "塗裝",
+     "note": "包含綠黑配紅、叢林迷彩、紅黑配白、灰配淺灰高光、灰配水藍等樣式，部分限定 Chairman's Club 會員購買"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "📖 Anvil HM6 Auxilia（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Anvil+HM6+Auxilia"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21305",
+   "title": "Greycat MFC - Adventure Is What You Make It",
+   "title_zh": "Greycat MFC：冒險由你親手打造",
+   "summary": "介紹 Greycat 全新行動製造載具 MFC，配備車載製造機與防衛砲塔，助你在拓荒邊境打造補給並維持行動力。",
+   "tag": "新船",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21305-Greycat-MFC",
+   "date": "2026-12-22",
+   "time": 1797953972,
+   "image": "https://robertsspaceindustries.com/i/ff04e6115982e9ba9e56765e77b868d81074782c/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResepVu8Fzfw9SWUgwM289TNMJeGQbEVBqAn)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "GREYCAT MFC：冒險由你親手打造",
+     "items": [
+      "駕駛 Greycat 的 MFC 踏上遠方征途，這是勤奮的 MXC 系列最新成員。",
+      "這座輪上工作坊能隨時隨地製作你所需的一切：協助受困船員重返旅程、為剛成型的新定居點生產物資，或在下個山脊外建立屬於自己的領地。",
+      "浩瀚邊境就在眼前，看看你能走得多遠。"
+     ]
+    },
+    {
+     "h": "邊境製造與防衛能力",
+     "items": [
+      "將原物料裝入 MFC 的車載儲存空間，啟動製造機開始作業。",
+      "為下一段旅程製造補給品，或協助新興定居點持續建設。",
+      "配備遙控砲塔，可有效應對並防禦逼近的任何威脅。"
+     ]
+    },
+    {
+     "h": "可靠的耐用性與操控感",
+     "items": [
+      "當路途變得艱難時，MFC 承襲了 Greycat MXC 系列經久耐用的優良血統，確保你持續前行。",
+      "憑藉可靠的操控性能與車載工作坊，專為帶你抵達目的地並完成任務而打造。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Greycat MFC",
+     "type": "載具",
+     "note": "Greycat 全新行動製造載具，具備車載製造機與遙控砲塔"
+    },
+    {
+     "name": "Chairman's Club Paint (Gold with gray accents)",
+     "type": "塗裝",
+     "note": "僅提供給 Chairman's Club 禮賓會員"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "📖 Greycat MFC（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Greycat+MFC"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "💰 CCU 現金購船指南",
+     "url": "ship-ccu.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21460",
+   "title": "Alpha 5.0: New Horizons - The Future of Nyx",
+   "title_zh": "Alpha 5.0：新視野 - Nyx 的未來",
+   "summary": "介紹 Nyx I 經地形改造後的全新生態與聚落，以及運輸、採礦與傭兵公會帶來的各類合約任務。",
+   "tag": "改版",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21460-Alpha-50-New-Horizons",
+   "date": "2026-12-22",
+   "time": 1797953972,
+   "image": "https://robertsspaceindustries.com/i/a49920e8b66519774eba3f6aa09fd9d2edb13e13/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResejDG7cuRGocDypjoDppHi7QbvijvMTwiN)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "全新土地，全新希望",
+     "items": [
+      "過去曾因有毒大氣而無法生存的 Nyx I，經 Genesis 地形改造後已出現奔流的河川與茂密森林，充滿無限可能。",
+      "探索廣大且多樣化的生物群系，運送物資至剛建立的聚落，挖掘地表下的豐富資源，並保護在此扎根的先鋒開拓者。",
+      "Nyx I 的未來，將屬於動手建設它的人們。"
+     ]
+    },
+    {
+     "h": "為 Nyx 注入生機：星際運輸公會（Interstellar Transport Guild）",
+     "items": [
+      "成為這座新生星球開拓者與外部宇宙之間的重要生命線。",
+      "自深空運送物資前往 Nyx I 的新興聚落，協助這群先鋒開創屬於他們的未來。",
+      "前往當地的公會大廳（Guild Hall）承接貨物運送合約，現場有大量合約可供選擇。"
+     ]
+    },
+    {
+     "h": "勞有所得：聯合資源工作者（United Resource Workers）",
+     "items": [
+      "Nyx I 想在維持獨立的同時走向繁榮並不容易，因此發掘與開採這顆新星球的原始礦產至關重要。",
+      "協助定居者建立繁榮的貿易體系並達成工業目標，確保新興文明能夠長久生存。",
+      "造訪鄰近的公會大廳，了解如何為建設做出貢獻。"
+     ]
+    },
+    {
+     "h": "守護共同未來：傭兵公會（Mercenary Guild）",
+     "items": [
+      "湧入的新開拓者成為犯罪份子覬覦的目標。",
+      "需要各路作戰人員執行偵察、破壞行動，並在必要時刺殺 First Legion 的首領，防止新興叛亂勢力在星球上站穩腳跟並波及 UEE 領域。",
+      "前往鄰近的公會大廳，接取任務為 Nyx I 挺身而戰。"
+     ]
+    }
+   ],
+   "promo": [
+    {
+     "name": "Crusader C1 Spirit",
+     "type": "船",
+     "note": "文章推廣船艦"
+    },
+    {
+     "name": "Origin 400i",
+     "type": "船",
+     "note": "文章推廣船艦"
+    }
+   ],
+   "official": [],
+   "links": [
+    {
+     "label": "📖 Crusader C1 Spirit（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Crusader+C1+Spirit"
+    },
+    {
+     "label": "📖 Origin 400i（Star Citizen Wiki）",
+     "url": "https://starcitizen.tools/index.php?search=Origin+400i"
+    },
+    {
+     "label": "🆕 2026 新船時間表",
+     "url": "ships/new-ships.html"
+    },
+    {
+     "label": "📡 PTU 更新追蹤台",
+     "url": "ptu-tracker.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21503",
    "title": "This Week in Star Citizen - December 21, 2026",
@@ -1432,288 +1776,6 @@
      "h": "Banu 造船工藝",
      "items": [
       "Banu 的造船過程極為繁複且投入深厚，歷經長年累月的反覆推敲與精雕細琢，因此當載具最終上市時，無不極具專注度並完全契合其設計初衷。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21397",
-   "title": "IAE 2956 Aopoa",
-   "title_zh": "IAE 2956：Aopoa",
-   "summary": "介紹專為人類駕駛設計的 Xi'an 外星戰鬥機品牌 Aopoa，帶你了解其獨特的飛行特性與高敏捷火力優勢。",
-   "tag": "促銷",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21397-IAE-2956-Aopoa",
-   "date": "2026-11-21",
-   "time": 1795276179,
-   "image": "https://robertsspaceindustries.com/i/a8b6118acf58a414c71c828376d471c6cf982d06/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResk6CmYGTdm3Q4FExdWgzogHhqjvunqefjc)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "AOPOA",
-     "items": [
-      "作為 Xi’an 造船業的軍備部門，Aopoa 的外星戰鬥機在外貌與飛行性能上皆獨樹一格。",
-      "機體具備強大的打擊能力與極致的敏捷度，雖然需要技術精湛的飛行員才能駕馭，但其展現的戰果絕對值得承擔風險。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21394",
-   "title": "IAE 2956 Gatac Manufacture",
-   "title_zh": "IAE 2956 Gatac Manufacture：全新採礦與打撈複合船 Hyūn",
-   "summary": "介紹 Gatac 全新推出的 Xi'an 風格單人採礦與打撈複合船 Hyūn，讓玩家能一機兼顧採礦與拆船作業。",
-   "tag": "新船",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21394-IAE-2956-Gatac-Manufacture",
-   "date": "2026-11-21",
-   "time": 1795276179,
-   "image": "https://robertsspaceindustries.com/i/4710f609906e085357d68c40cf22d7562ee8df28/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReseN88RUTjTPSMqKfsYDULSdnzrdfXsWauL)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Gatac Manufacture 品牌介紹",
-     "items": [
-      "有機美學與獨特實用性的結合，Gatac 將美麗的 Xi'an 設計帶入人類手中。",
-      "在今年的 IAE，隆重歡迎外星製造商推出的首款採礦與打撈複合船：Hyūn。"
-     ]
-    },
-    {
-     "h": "Gatac Hyūn：機遇中的財富",
-     "items": [
-      "從礦石到殘骸，由 Xi'an 設計的 Gatac Hyūn 讓單人駕駛即可同時進行採礦與打撈作業。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Gatac Hyūn",
-     "type": "船",
-     "note": "Xi'an 設計的單人採礦與打撈複合船，亦有組合包可供選購。"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "🚀 Gatac Hyūn（本站介紹）",
-     "url": "ships/gatac-hyun.html"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21349",
-   "title": "Gatac Hyūn - Wealth in Opportunity",
-   "title_zh": "Gatac Hyūn：機遇中的財富",
-   "summary": "介紹 Xi'an 設計的單人採礦與打撈多功能工程船 Gatac Hyūn，具備雙 32 SCU 倉儲空間與獨特外星美學。",
-   "tag": "新船",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21349-Gatac-Hy-n",
-   "date": "2026-11-21",
-   "time": 1795276179,
-   "image": "https://robertsspaceindustries.com/i/3d083524a43e7646f049f82613e1391740715e50/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskCecr6kSoSku4xQbvrUUCfUFFdix5zdoc)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "精緻工業，外星強化",
-     "items": [
-      "Gatac 最新的工業級飛船帶來了意想不到的全新視角。",
-      "這款革命性的採礦與打撈混合飛船打破了勤奮工作就必須犧牲舒適美感的刻板印象，將優雅與機遇交到您的手中。",
-      "在宇宙中，財富無處不在，而 Hyūn 永遠是助您獲取財富的最佳工具。"
-     ]
-    },
-    {
-     "h": "採掘宇宙所賜：採礦",
-     "items": [
-      "配備媲美專用工業船艦的採礦設施，隨時把握探勘機遇。",
-      "外部專屬物料儲存空間最高可回收並存放 32 SCU 的資源。"
-     ]
-    },
-    {
-     "h": "收拾殘局：打撈與貨物",
-     "items": [
-      "藉由 Hyūn 齊全的打撈設備，拆解您遭遇的任何殘骸殘片。",
-      "可將回收物資儲存於額外的 32 SCU 多功能貨艙中，亦可用於裝載任何有助於您發展的貨物。"
-     ]
-    },
-    {
-     "h": "功能的極致形態：設計",
-     "items": [
-      "風格與抱負相得益彰，Hyūn 彰顯出工業工作同樣是值得追求的高尚事業，理應享有 Xi'an 設計所帶來的極致美學、舒適便利與讚賞。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Gatac Hyūn",
-     "type": "船",
-     "note": "Xi'an 設計的單人採礦與打撈混合工業船"
-    },
-    {
-     "name": "Hyūn Paint",
-     "type": "塗裝",
-     "note": "包含大理石黑配金、大理石藍配金、大理石白配金、粉紫波紋等多款塗裝；灰底波紋配藍光款限禮賓俱樂部（Chairman's Club）會員購買"
-    }
-   ],
-   "official": [
-    "https://iae2956.com",
-    "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-   ],
-   "links": [
-    {
-     "label": "🚀 Gatac Hyūn（本站介紹）",
-     "url": "ships/gatac-hyun.html"
-    },
-    {
-     "label": "🎪 IAE 2956 官方活動頁",
-     "url": "https://iae2956.com"
-    },
-    {
-     "label": "🎨 官方商店：飛船塗裝",
-     "url": "https://robertsspaceindustries.com/en/store/pledge/browse/paints"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21398",
-   "title": "IAE 2956 Aegis Dynamics",
-   "title_zh": "IAE 2956 Aegis Dynamics",
-   "summary": "介紹 UEE 軍方歷史最悠久的造船廠 Aegis Dynamics，並提供每日戰爭債券優惠與 10 年保險方案。",
-   "tag": "促銷",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21398-IAE-2956-Aegis-Dynamics",
-   "date": "2026-11-20",
-   "time": 1795189534,
-   "image": "https://robertsspaceindustries.com/i/887cbf93f8b5cca53e2ef56e06073074c004232f/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskdsLSTuuajMxZkXvS2BMp42JesRqA8ZFL)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Aegis Dynamics",
-     "items": [
-      "數個世紀以來，Aegis Dynamics 傲然立足並在戰爭史冊中佔據了一席之地。",
-      "這個名聲顯赫的品牌多年來不僅服務軍方，也持續為民間領域提供服務。"
-     ]
-    },
-    {
-     "h": "每日特惠",
-     "items": [
-      "推出 Tiburon 每日戰爭債券特惠，附帶 10 年保險。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Tiburon",
-     "type": "船",
-     "note": "每日戰爭債券特惠，附帶 10 年保險"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "🚀 Tiburon（本站介紹）",
-     "url": "ships/aegis-tiburon.html"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21400",
-   "title": "IAE 2956 Kruger Intergalactic",
-   "title_zh": "IAE 2956 Kruger Intergalactic 展區介紹",
-   "summary": "介紹 IAE 2956 期間 Kruger Intergalactic 展區理念與相關官方周邊促銷。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21400-IAE-2956-Kruger-Intergalactic",
-   "date": "2026-11-19",
-   "time": 1795103999,
-   "image": "https://robertsspaceindustries.com/i/25b2f19c87d93e75935df983e914bfde3fd26759/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskPNGegcNXsMbsq4D8rBAbC7srgsR3XT9Y)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Kruger Intergalactic",
-     "items": [
-      "在 Kruger Intergalactic，「每個細節皆追求完美」不只是一種理念，更體現在打造的每一艘船艦中。",
-      "隨著每款新載具的推出，Kruger 持續在航空航太工程的最前線，創造性能與風格兼備的完美平衡。"
      ]
     }
    ],
