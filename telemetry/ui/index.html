@@ -44,11 +44,13 @@
         <div class="row"><input id="pass" type="password" autocomplete="off" maxlength="128"><button>儲存並連線</button></div>
         <p id="passmsg" role="status"></p>
     </form>
+    <form id="folderform"><label for="folder">遊戲資料夾（讀取人物裝備用，通常會自動找到）</label><div class="row"><input id="folder" placeholder="C:\Program Files\Roberts Space Industries\StarCitizen" autocomplete="off" spellcheck="false"><button>儲存</button></div><p id="foldermsg" class="note" role="status"></p></form>
     <p class="note desk">按 <b id="hotkey"></b> 可以從遊戲叫出游標，再按一次回到遊戲。遊戲請用無邊框視窗（Borderless）。</p>
     <p class="note">想在 5.0 顯示 FPS，請在遊戲資料夾的 <code>user.cfg</code> 加上 <code>server.game.telemetry.debug.displayinfo = 1</code>。4.10 的開啟方式請看說明檔。</p>
     <div class="row end"><button id="trydemo">先看展示</button><button id="close">關閉</button></div>
 </dialog>
 <script src="ships.js"></script>
+<script src="person.js"></script>
 <script src="hologram.js"></script>
 <script src="demo.js"></script>
 <script src="actions.js"></script>

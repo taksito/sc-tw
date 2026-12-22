@@ -25,6 +25,7 @@
         fuel: ['燃料', meter('h2', '氫燃料') + meter('qf', '量子燃料'), 'l'],
         crew: ['人員', `${meter('hp', '生命')}${meter('o2', '血氧')}${meter('food', '飽食')}${meter('water', '水分')}<div class="stats">${stat('hr', '心率', 'bpm')}${stat('temp', '體溫', '°C')}${stat('ext', '外部溫度', '°C')}${stat('air', '空氣')}</div>`, 'l'],
         ship: ['', `<canvas id="holo" aria-label="飛船全像圖，可拖曳旋轉"></canvas><div class="name"><b data-t="ship">等待遊戲資料</b><span data-t="shipsub"></span></div><div class="tags"><span class="tag" id="mode"></span><span class="tag" id="gear"></span><span class="tag" id="door"></span></div><div class="hull">${meter('hull', '船體')}${meter('shield', '護盾總量')}</div>`, 'c'],
+        body: ['人物與裝備', `<div class="figure"><canvas id="figure" aria-label="人物全像圖，可拖曳旋轉、滾輪縮放"></canvas></div><div class="wear"><div class="guns" id="wear"></div><p class="note" id="wearmsg"></p></div>`, 'l'],
         warn: ['警示', lights('a.', WARN), 'c'],
         qt: ['量子航行', `<div class="stats">${stat('qstate', '狀態')}${stat('qdest', '目的地')}${stat('qeta', '預計抵達')}${stat('qdist', '剩餘距離')}</div>${meter('spool', '充能')}${meter('calib', '校準')}`, 'c'],
         guns: ['武器', `<div class="guns" id="guns"></div><div class="stats">${stat('decoy', '熱誘彈')}${stat('noise', '干擾彈')}${stat('gimbal', '萬向節')}</div>`, 'r'],
@@ -34,17 +35,17 @@
         act: ['操作', '<div id="act"></div>', 'r'],
         perf: ['效能', `<div class="stats">${stat('fps', 'FPS')}${stat('ft', '影格時間', 'ms')}${stat('cpu', '主執行緒', 'ms')}${stat('gpu', 'GPU', 'ms')}${stat('ping', '延遲', 'ms')}${stat('sfps', '伺服器 FPS')}</div>`, 'r']
     };
-    const SPLIT = { l: ['ship', 'warn', 'speed', 'nav', 'fuel', 'crew'], r: ['act', 'qt', 'guns', 'power', 'assist', 'job', 'perf'] };
+    const SPLIT = { l: ['ship', 'body', 'warn', 'speed', 'nav', 'fuel'], r: ['act', 'qt', 'guns', 'power', 'assist', 'crew', 'job', 'perf'] };
     const DEFAULT = () => { if (side) return structuredClone(SPLIT); const o = { l: [], c: [], r: [] }; for (const [k, p] of Object.entries(PANELS)) o[p[2]].push(k); o.r.unshift(o.r.splice(o.r.indexOf('act'), 1)[0]); return o; };
     const home = k => side ? (SPLIT.l.includes(k) ? 'l' : 'r') : PANELS[k][2];
     const PRESETS = { '27/46/27': '標準', '33/34/33': '平均', '20/60/20': '飛船放大', '45/35/20': '左側加寬', '20/35/45': '右側加寬', '0/60/40': '只留右側', '40/60/0': '只留左側' };
 
-    let ui = { ratio: [27, 46, 27], cols: DEFAULT(), hidden: [], font: null, fav: Actions.FAV };
+    let ui = { ratio: [27, 46, 27], cols: DEFAULT(), hidden: [], font: null, fav: Actions.FAV, size: {}, zoom: {} };
     const read = () => { try {
         const s = JSON.parse(localStorage.getItem(KEY));
         const all = Object.keys(PANELS), seen = s && [...COLS.split('').flatMap(c => s.cols[c]), ...s.hidden];
         // 只有面板名單完全吻合才採用，避免改版後漏掉面板
-        if (seen && seen.length === all.length && all.every(k => seen.includes(k)) && s.ratio.length === 3 && s.ratio.every(n => n >= 0 && n <= 100) && (s.font === null || (s.font >= 10 && s.font <= 30)) && Array.isArray(s.fav)) ui = s;
+        if (seen && seen.length === all.length && all.every(k => seen.includes(k)) && s.ratio.length === 3 && s.ratio.every(n => n >= 0 && n <= 100) && (s.font === null || (s.font >= 10 && s.font <= 30)) && Array.isArray(s.fav)) ui = { size: {}, zoom: {}, ...s };
     } catch { /* 沒有存檔或格式不符，用預設版面 */ } };
     read();
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ui)); } catch { /* 無法存檔時仍可使用 */ } };
@@ -53,11 +54,12 @@
     for (const [k, [title, html]] of Object.entries(PANELS)) {
         const el = document.createElement('article');
         el.className = 'panel idle' + (k === 'ship' ? ' holo' : ''); el.dataset.id = k;
-        el.innerHTML = `<h2><span>${title || '飛船'}</span><span class="tools"><button data-a="left" aria-label="往左移">◀</button><button data-a="up" aria-label="往前移">▲</button><button data-a="down" aria-label="往後移">▼</button><button data-a="right" aria-label="往右移">▶</button><button data-a="hide" aria-label="隱藏">✕</button></span></h2><div class="body">${html}</div>`;
+        el.innerHTML = `<h2><span>${title || '飛船'}</span><span class="tools"><button data-a="left" aria-label="往左移">◀</button><button data-a="up" aria-label="往前移">▲</button><button data-a="down" aria-label="往後移">▼</button><button data-a="right" aria-label="往右移">▶</button><button data-a="hide" aria-label="隱藏">✕</button></span></h2><div class="body">${html}</div><i class="grip" title="拖曳調整大小，按兩下恢復"></i>`;
         nodes[k] = el;
     }
     function place() {
-        for (const c of side || 'lcr') { const col = $(`[data-col=${c}]`); col.replaceChildren(...ui.cols[c].map(k => nodes[k])); }
+        for (const c of side || 'lcr') { const col = $(`[data-col=${c}]`); col.replaceChildren(...ui.cols[c].map(k => nodes[k])); col.classList.toggle('free', ui.cols[c].some(k => ui.size[k])); }
+        sizes();
         $('#hidden').replaceChildren(...ui.hidden.map(k => { const b = document.createElement('button'); b.textContent = '＋ ' + (PANELS[k][0] || '飛船'); b.onclick = () => { ui.hidden = ui.hidden.filter(x => x !== k); ui.cols[home(k)].push(k); place(); save(); }; return b; }));
     }
     deck.addEventListener('click', e => {
@@ -67,9 +69,50 @@
         if (a === 'up' && i > 0) list.splice(i - 1, 0, list.splice(i, 1)[0]);
         if (a === 'down') list.splice(i + 1, 0, list.splice(i, 1)[0]);
         const to = { left: COLS[COLS.indexOf(c) - 1], right: COLS[COLS.indexOf(c) + 1] }[a];
-        if (to) { list.splice(i, 1); ui.cols[to].push(id); }
+        if (to) { list.splice(i, 1); ui.cols[to].push(id); delete ui.size[id]; }
         place(); save(); const next = $(`[data-id=${id}] [data-a=${a}]`); if (next) next.focus();
     });
+
+    /* ---------- 面板自由縮放 ---------- */
+    // 大小記成欄寬、欄高的比例，視窗變大變小時會跟著走；GAP 是面板間距
+    const GAP = 6;
+    function sizes() {
+        for (const [k, el] of Object.entries(nodes)) {
+            const s = ui.size[k]; el.classList.toggle('sized', !!s);
+            el.style.width = s ? `calc((100% + ${GAP}px) * ${s[0]} - ${GAP + .5}px)` : ''; el.style.height = s ? `calc((100% + ${GAP}px) * ${s[1]} - ${GAP}px)` : '';
+            if (s) fit(el); else el.style.removeProperty('--z');
+        }
+    }
+    // 找出內容放得下的最大倍率
+    function fit(el) {
+        const z = v => el.style.setProperty('--z', v), box = $('.wear', el) || $('.body', el);
+        if (el.classList.contains('holo')) { const r = parseFloat(getComputedStyle(document.documentElement).fontSize); z(Math.max(.55, Math.min(2.4, el.clientWidth / r / 30, el.clientHeight / r / 20))); return; }
+        let lo = .5, hi = 3;
+        for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; z(mid); if (box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1) lo = mid; else hi = mid; }
+        z(lo);
+    }
+    const watch = new ResizeObserver(list => list.forEach(x => { if (x.target.classList.contains('sized')) fit(x.target); }));
+    for (const [k, el] of Object.entries(nodes)) {
+        watch.observe(el);
+        const grip = $('.grip', el); let from = null;
+        grip.onpointerdown = e => {
+            const col = el.parentElement, c = COLS.split('').find(x => ui.cols[x].includes(k)), W = col.clientWidth + GAP, H = col.clientHeight + GAP;
+            // 先記住這一欄每個面板現在的大小，拖曳時其他面板才不會亂跳
+            if (!col.classList.contains('free')) { const now = ui.cols[c].map(id => [id, (nodes[id].offsetWidth + GAP) / W, (nodes[id].offsetHeight + GAP) / H]); now.forEach(([id, w, h]) => { ui.size[id] = [w, h]; }); col.classList.add('free'); }
+            ui.size[k] ||= [(el.offsetWidth + GAP) / W, (el.offsetHeight + GAP) / H];
+            sizes(); from = { x: e.clientX, y: e.clientY, w: ui.size[k][0], h: ui.size[k][1], W, H }; grip.setPointerCapture(e.pointerId); el.classList.add('sizing');
+        };
+        grip.onpointermove = e => {
+            if (!from) return;
+            let w = from.w + (e.clientX - from.x) / from.W; const h = from.h + (e.clientY - from.y) / from.H;
+            for (const n of [1 / 4, 1 / 3, 1 / 2, 2 / 3, 3 / 4, 1]) if (Math.abs(w - n) < .02) w = n; // 靠近常用寬度時吸附
+            ui.size[k] = [Math.max(.2, Math.min(1, w)), Math.max(.06, Math.min(1.5, h))]; sizes();
+        };
+        grip.onpointerup = grip.onpointercancel = () => { if (from) { from = null; el.classList.remove('sizing'); save(); } };
+        grip.ondblclick = () => { ui.cols[COLS.split('').find(x => ui.cols[x].includes(k))].forEach(id => delete ui.size[id]); place(); save(); };
+    }
+    // 內容變多（例如換了武器比較多的船）就重新計算
+    setInterval(() => { for (const el of Object.values(nodes)) if (el.classList.contains('sized') && !el.classList.contains('holo')) { const b = $('.wear', el) || $('.body', el); if (b.scrollHeight > b.clientHeight + 1 && !$('details[open]', el)) fit(el); } }, 2000);
 
     /* ---------- 左右比例 ---------- */
     const pick = $('#preset');
@@ -126,7 +169,7 @@
     // 另一個視窗改了版面（例如把面板移過來）就跟著更新
     addEventListener('storage', e => { if (e.key === KEY) { read(); place(); font(0); acts.draw(); } });
     // 沒手動調過就依螢幕大小決定文字大小
-    const autoFont = () => Math.round(side ? Math.max(13, Math.min(20, innerHeight / 68, innerWidth / 30)) : Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
+    const autoFont = () => Math.round(side ? Math.max(13, Math.min(20, innerHeight / 77, innerWidth / 30)) : Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
     const font = d => { if (d) { ui.font = Math.max(11, Math.min(28, (ui.font || autoFont()) + d)); save(); } document.documentElement.style.fontSize = (ui.font || autoFont()) + 'px'; };
     addEventListener('resize', () => font(0));
     $('#smaller').onclick = () => font(-1); $('#bigger').onclick = () => font(1);
@@ -156,6 +199,13 @@
     const dist = m => m == null ? null : m >= 1e9 ? num(m / 1e9, 1) + ' Gm' : m >= 1e6 ? num(m / 1e6, 1) + ' Mm' : m >= 1e4 ? num(m / 1e3, 1) + ' km' : num(m) + ' m';
     const tag = (id, v, cls = '') => { const el = $(id, nodes.ship); put(el, v || ''); el.className = 'tag ' + cls; };
     const holo = new Hologram($('#holo', nodes.ship)); window.holo = holo;
+    const figure = new Hologram($('#figure', nodes.body), true);
+    for (const [k, h] of [['ship', holo], ['body', figure]]) { h.zoom = ui.zoom[k] || 1; h.onzoom = z => { ui.zoom[k] = z; save(); }; }
+
+    // 人物裝備不在官方遙測裡，由接收程式讀遊戲記錄檔
+    let gear = { found: false, items: {} }, player = '';
+    const askGear = async () => { if (demo || link !== 'live') return; try { gear = await (await fetch('api/gear?player=' + encodeURIComponent(player))).json(); } catch { /* 下次再試 */ } };
+    setInterval(askGear, 3000);
 
     const trail = []; let peak = 0, contract = null;
     function spark(now, v) {
@@ -180,7 +230,7 @@
 
     function render(f) {
         const a = f.actor || {}, v = f.vehicle && f.vehicle.state, w = f.weapons, st = a.state || {}, vit = a.vitals || {}, env = a.environment;
-        idle(['speed', 'nav', 'fuel', 'warn', 'power', 'assist'], !v); idle(['guns'], !w); idle(['crew'], !f.actor); idle(['ship'], !v && !f.actor);
+        idle(['speed', 'nav', 'fuel', 'warn', 'power', 'assist'], !v); idle(['guns'], !w); idle(['crew'], !f.actor); idle(['ship'], !v); idle(['body'], !f.actor);
 
         const fl = (v && v.flight) || {}, ins = fl.instruments || {}, fs = fl.state || {}, gm = ins.g_meter;
         text('speed', num(ins.speed)); spark(performance.now(), v ? ins.speed : null);
@@ -192,19 +242,30 @@
         bar('hp', gauge(vit.health), .6, .3); bar('o2', vit.oxygen ? vit.oxygen.current / (vit.oxygen.max || 1) : null, .6, .3); bar('food', gauge(vit.hunger), .3, .1); bar('water', gauge(vit.thirst), .3, .1);
         text('hr', num(vit.heart_rate)); text('temp', vit.body_temperature ? num(vit.body_temperature.current, 1) : null); text('ext', env ? num(env.external_temperature) : null); text('air', env ? (env.breathable_atmosphere ? '可呼吸' : '不可呼吸') : null);
 
+        const hp = gauge(vit.health), worn = demo ? Gear.demo : Gear.wear(gear.items), any = Object.keys(worn).length;
+        player = st.player_name || '';
+        figure.set({ health: hp == null ? 1 : hp, parts: any ? worn : null, dim: !f.actor });
+        const wear = $('#wear', nodes.body), rows = JSON.stringify(worn);
+        if (wear.dataset.v !== rows) {
+            wear.dataset.v = rows;
+            wear.replaceChildren(...Gear.SLOTS.map(([k, n]) => { const d = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b'); d.className = 'gun'; a.textContent = n; b.textContent = worn[k] || '—'; b.title = worn[k] || ''; if (worn[k]) b.className = 'has'; d.append(a, b); return d; }));
+        }
+        put($('#wearmsg', nodes.body), any || !f.actor ? '' : gear.found ? '遊戲記錄裡還沒有裝備資料，換裝或重新進入遊戲後會出現。' : '找不到遊戲記錄，請在「連線說明」填入遊戲資料夾。');
+
         // 沒有開啟的面板（4.10 沒有護盾、船體等欄位）會顯示「—」，不假裝是 0
         const sh = v && v.shields, qt = v && v.quantum_travel;
         if (v) {
             const info = shipInfo(v.class_name);
             text('ship', info ? info[0] : pretty(v.name || v.class_name)); text('shipsub', pretty(v.class_name || ''));
-            holo.set({ model: modelFor(v.class_name, info, v.type), health: v.health == null ? 1 : v.health, faces: sh ? sh.faces : null, dim: v.power && !v.power.powerplants });
+            holo.set({ model: modelFor(v.class_name, info, v.type), health: v.health == null ? 1 : v.health, faces: sh ? sh.faces : null, dim: v.power && !v.power.powerplants, thrust: fs.is_landed || (v.power && !v.power.engines) ? 0 : Math.min(1, .25 + (ins.speed || 0) / 300) });
             const mm = v.master_mode && v.master_mode.mode; tag('#mode', { scm: 'SCM 戰鬥', nav: 'NAV 導航', stealth: '匿蹤' }[mm]);
             tag('#gear', fs.is_landed ? '已降落' : { deployed: '起落架放下', deploying: '起落架放下中', retracting: '起落架收起中' }[fs.gear], fs.gear === 'deployed' && !fs.is_landed ? 'warn' : '');
             tag('#door', v.doors && v.doors.open_state === 'opened' ? '艙門開啟' : '', 'warn');
         } else {
-            text('ship', f.actor ? (st.player_name || '角色') : '等待遊戲資料'); text('shipsub', f.actor ? { on_foot: '步行', eva: '太空漫步', seated: '離座中' }[st.locomotion] || ' ' : ' ');
-            const hp = gauge(vit.health); if (f.actor) holo.set({ model: 'person', health: hp == null ? 1 : hp, faces: null, dim: false });
-            tag('#mode', ''); tag('#gear', ''); tag('#door', '');
+            // 下船後留著上一艘船的外型，調暗表示不是即時資料
+            if (!f.actor) { text('ship', '等待遊戲資料'); text('shipsub', ' '); }
+            else if (refs.tship.textContent === '等待遊戲資料') text('ship', '尚未登船');
+            holo.set({ health: 1, faces: null, dim: true, thrust: 0 }); tag('#mode', f.actor ? '不在船上' : ''); tag('#gear', ''); tag('#door', '');
         }
         bar('hull', v ? v.health : null, .7, .35); bar('shield', sh ? sh.level : null, .6, .25);
 
@@ -272,7 +333,7 @@
     };
     $('#quit').onclick = () => post('api/quit').catch(() => {}); $('#back').onclick = () => post('api/focus-game').catch(() => {});
     if (local) {
-        fetch('api/info').then(r => r.json()).then(i => { document.body.classList.toggle('shell', i.shell); $('#back').title = `${i.hotkey} 叫出或收回游標`; $('#hotkey').textContent = i.hotkey; }).catch(() => {});
+        fetch('api/info').then(r => r.json()).then(i => { document.body.classList.toggle('shell', i.shell); $('#back').title = `${i.hotkey} 叫出或收回游標`; $('#hotkey').textContent = i.hotkey; $('#folder').value = i.folder || ''; }).catch(() => {});
         const es = new EventSource('api/stream');
         es.addEventListener('status', e => {
             const was = link; link = e.data; status();
@@ -284,5 +345,6 @@
         es.addEventListener('frame', e => { if (!demo) render(JSON.parse(e.data)); });
         es.onerror = () => { link = 'off'; status(); if (!demo) render({}); };
     }
+    $('#folderform').onsubmit = async e => { e.preventDefault(); try { const r = await post('api/folder', { folder: $('#folder').value.trim() }); $('#foldermsg').textContent = r.ok ? '已儲存。' : (await r.text()).trim(); } catch { $('#foldermsg').textContent = '接收程式沒有回應。'; } };
     setDemo(!local || query.has('demo'), true);
 })();

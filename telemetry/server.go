@@ -84,6 +84,7 @@ type settings struct {
 	Left       int    `json:"left,omitempty"`   // 左面板寬度，單位是螢幕寬度的千分比
 	Right      int    `json:"right,omitempty"`  // 右面板寬度
 	Hotkey     string `json:"hotkey,omitempty"` // 叫出游標的快速鍵，例如 Ctrl+Alt+Q
+	Folder     string `json:"folder,omitempty"` // StarCitizen 資料夾，空白就自動尋找
 }
 
 func loadConfig(path string) *config {
@@ -156,7 +157,7 @@ func reply(w http.ResponseWriter, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 
-func handler(h *hub, cfg *config, l *link, sh shell, ui fs.FS, host string) http.Handler {
+func handler(h *hub, cfg *config, l *link, gear *gearLog, sh shell, ui fs.FS, host string) http.Handler {
 	mux := http.NewServeMux()
 	mux.Handle("GET /", http.FileServerFS(ui))
 	mux.HandleFunc("GET /api/stream", func(w http.ResponseWriter, r *http.Request) {
@@ -199,8 +200,29 @@ func handler(h *hub, cfg *config, l *link, sh shell, ui fs.FS, host string) http
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
+	mux.HandleFunc("GET /api/gear", func(w http.ResponseWriter, r *http.Request) {
+		reply(w, gear.get(r.URL.Query().Get("player")))
+	})
+	mux.HandleFunc("POST /api/folder", func(w http.ResponseWriter, r *http.Request) {
+		var v struct {
+			Folder string `json:"folder"`
+		}
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&v) != nil {
+			http.Error(w, "格式不正確", http.StatusBadRequest)
+			return
+		}
+		if v.Folder != "" && findLog(v.Folder) == "" {
+			http.Error(w, "這個資料夾裡找不到 Game.log", http.StatusBadRequest)
+			return
+		}
+		if err := cfg.update(func(s *settings) { s.Folder = v.Folder }); err != nil {
+			http.Error(w, "無法存檔", http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
 	mux.HandleFunc("GET /api/info", func(w http.ResponseWriter, _ *http.Request) {
-		reply(w, map[string]any{"shell": sh != nil, "hotkey": cfg.hotkey()})
+		reply(w, map[string]any{"shell": sh != nil, "hotkey": cfg.hotkey(), "folder": cfg.get().Folder})
 	})
 	mux.HandleFunc("GET /api/actions", func(w http.ResponseWriter, r *http.Request) {
 		list, err := l.list(r.Context())

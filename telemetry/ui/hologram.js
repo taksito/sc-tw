@@ -1,36 +1,48 @@
 /* 3D 全像圖示：用簡單幾何拼出飛船輪廓，不含遊戲模型檔。
    座標：x 駕駛的左側、y 上、z 機鼻方向；loft 的每一段是 [位置, 寬, 高, y偏移, x偏移]。 */
 (function () {
-    const RING = [[1, .42], [.62, 1], [-.62, 1], [-1, .42], [-1, -.42], [-.62, -1], [.62, -1], [1, -.42]];
+
+    // 16 邊的圓角截面；每段之間用不會過衝的曲線補中間截面，輪廓才會平滑
+    const FINE = [...Array(16)].map((_, i) => { const a = (i + .5) / 16 * Math.PI * 2, c = Math.cos(a), n = Math.sin(a), p = .72; return [Math.sign(c) * Math.abs(c) ** p, Math.sign(n) * Math.abs(n) ** p]; });
+    function smooth(secs) {
+        const n = secs.length, at = i => secs[i].concat([0, 0, 0]).slice(0, 5), P = secs.map((_, i) => at(i)); if (n < 3) return P.map(q => [q, true]);
+        const slope = (i, k) => (P[i + 1][k] - P[i][k]) / ((P[i + 1][0] - P[i][0]) || 1e-6);
+        const tan = (i, k) => { if (!i || i === n - 1) return slope(i ? n - 2 : 0, k); const a = slope(i - 1, k), b = slope(i, k); return a * b <= 0 ? 0 : 2 * a * b / (a + b); };
+        const out = [];
+        for (let i = 0; i < n - 1; i++) {
+            const h = P[i + 1][0] - P[i][0], steps = Math.max(1, Math.min(4, Math.round(Math.abs(h) / .09)));
+            for (let j = 0; j < steps; j++) {
+                const t = j / steps, q = [P[i][0] + h * t];
+                for (let k = 1; k < 5; k++) q.push(P[i][k] * (2 * t ** 3 - 3 * t * t + 1) + h * tan(i, k) * (t ** 3 - 2 * t * t + t) + P[i + 1][k] * (3 * t * t - 2 * t ** 3) + h * tan(i + 1, k) * (t ** 3 - t * t));
+                out.push([q, !j]);
+            }
+        }
+        out.push([P[n - 1], true]); return out;
+    }
 
     function mesh() {
-        const faces = [];
+        const faces = [], glows = [], tails = [];
+        // 把一圈圈截面接成表面；key 是原始截面，只有那裡畫亮線，其餘是細線
+        const skin = (rings, key) => {
+            const n = rings[0].length;
+            for (let i = 1; i < rings.length; i++) for (let k = 0; k < n; k++) { const m = (k + 1) % n, f = [rings[i - 1][k], rings[i - 1][m], rings[i][m], rings[i][k]]; f.edge = [key[i - 1], k % 4 === 3, key[i], k % 4 === 0]; faces.push(f); }
+            faces.push(rings[0].slice(), rings[rings.length - 1].slice().reverse());
+        };
+        const tube = (secs, mirror, ring) => { for (const s of mirror ? [1, -1] : [1]) { const q = smooth(secs); skin(q.map(([p]) => ring(s, p)), q.map(x => x[1])); } return api; };
         const api = {
-            faces,
+            faces, glows, tails,
             // 沿 z 軸的機身；mirror 時左右各一份
             body(secs, mirror) {
-                for (const s of mirror ? [1, -1] : [1]) {
-                    const rings = secs.map(([z, w, h, y = 0, x = 0]) => RING.map(([a, b]) => [s * x + a * w, y + b * h, z]));
-                    for (let i = 1; i < rings.length; i++)
-                        for (let k = 0; k < 8; k++) {
-                            const n = (k + 1) % 8;
-                            faces.push([rings[i - 1][k], rings[i - 1][n], rings[i][n], rings[i][k]]);
-                        }
-                    faces.push(rings[0].slice(), rings[rings.length - 1].slice().reverse());
-                }
-                return api;
-            },
-            // 沿 y 軸的柱體（人物用）：[y, 寬, 深, x偏移, z偏移]
-            limb(secs, mirror) {
-                for (const s of mirror ? [1, -1] : [1]) {
-                    const rings = secs.map(([y, w, d, x = 0, z = 0]) => RING.map(([a, b]) => [s * x + a * w, y, z + b * d]));
-                    for (let i = 1; i < rings.length; i++)
-                        for (let k = 0; k < 8; k++) {
-                            const n = (k + 1) % 8;
-                            faces.push([rings[i - 1][k], rings[i - 1][n], rings[i][n], rings[i][k]]);
-                        }
-                    faces.push(rings[0].slice(), rings[rings.length - 1].slice());
-                }
+                // 沒有另外畫噴口的船，從最後端的機身或引擎艙發光
+                const [z, w, h, y = 0, x = 0] = secs[0]; if (z <= -.75 && Math.min(w, h) > .05) for (const s of mirror ? [1, -1] : [1]) tails.push([[s * x, y, z - .01], Math.min(w, h) * .8]);
+                return tube(secs, mirror, (s, [z, w, h, y, x]) => FINE.map(([a, b]) => [s * x + a * w, y + b * h, z])); },
+            // 沿 y 軸的柱體（人物、輪子用）：[y, 寬, 深, x偏移, z偏移]
+            limb(secs, mirror) { return tube(secs, mirror, (s, [y, w, d, x, z]) => FINE.map(([a, b]) => [s * x + a * w, y, z + b * d])); },
+            // 兩點之間的長槍；grip 時多畫握把
+            stick(a, b, grip) {
+                const at = (t, w, h) => FINE.map(([c, d]) => [a[0] + (b[0] - a[0]) * t + c * w, a[1] + (b[1] - a[1]) * t + (Math.abs(b[2] - a[2]) > .3 ? d * h : 0), a[2] + (b[2] - a[2]) * t + (Math.abs(b[2] - a[2]) > .3 ? 0 : d * h)]);
+                skin([[0, .022, .05], [.22, .024, .045], [.25, .03, .06], [.6, .03, .055], [.63, .014, .018], [1, .012, .014]].map(q => at(...q)), [1, 0, 1, 1, 1, 1]);
+                if (grip) api.limb([[a[1] - .02, .014, .025, a[0], a[2] + .2], [a[1] - .13, .014, .025, a[0], a[2] + .17]]);
                 return api;
             },
             // 薄翼：點為 [x, z, y]，左右對稱
@@ -54,6 +66,7 @@
                 return api;
             },
             engine(x, y, z, r, len = .22) {
+                for (const s of x ? [1, -1] : [1]) glows.push([[s * x, y, z - .01], r]);
                 return api.body([[z, r * .8, r * .8, y, x], [z + len * .3, r, r, y, x], [z + len, r * .85, r * .85, y, x]], x !== 0);
             },
             gun(x, y, z, len = .4, r = .014) {
@@ -135,10 +148,7 @@
             .limb([[-.26, .07, .17, .42, .55], [.08, .07, .17, .42, .55]], true).limb([[-.26, .07, .17, .42, -.05], [.08, .07, .17, .42, -.05]], true).limb([[-.26, .07, .17, .42, -.6], [.08, .07, .17, .42, -.6]], true),
         tank: () => mesh().body([[-.85, .3, .13], [.6, .32, .13], [.85, .24, .05]]).body([[-.8, .1, .13, -.08, .42], [.75, .1, .13, -.08, .42]], true).body([[-.4, .2, .08, .22], [.15, .2, .09, .22], [.3, .1, .05, .22]]).gun(.06, .23, .25, .7, .028),
         bike: () => mesh().body([[-.8, .07, .08], [-.2, .11, .12], [.35, .08, .1], [1, .02, .03]]).body([[-.7, .05, .06, -.08, .2], [.3, .06, .07, -.08, .2], [.6, .02, .03, -.08, .2]], true).wing([[.08, .1, 0], [.2, .1, -.06], [.2, -.4, -.06], [.08, -.4, 0]], .02),
-        // 人物：y 軸向上
-        person: () => mesh().limb([[.62, .06, .07], [.68, .11, .12], [.84, .12, .13], [.95, .06, .07]]).limb([[-.02, .15, .1], [.12, .14, .09], [.38, .22, .13], [.54, .2, .11], [.6, .08, .08]])
-            .limb([[.2, .13, .06, 0, -.17], [.54, .13, .07, 0, -.17]]).limb([[.54, .07, .08, .28], [.3, .06, .07, .32], [.05, .055, .06, .35], [-.12, .045, .055, .36]], true)
-            .limb([[-.02, .09, .1, .09], [-.42, .075, .09, .12], [-.8, .06, .07, .13], [-.86, .07, .13, .13, .04], [-.93, .07, .13, .13, .04]], true)
+        person: () => { const m = mesh(); PERSON(m); return m; }
     };
 
     // 代號比對；先特定船型，再依用途與尺寸退回通用輪廓
@@ -164,9 +174,9 @@
     const TINT = { ok: [64, 214, 255], warn: [250, 178, 25], bad: [255, 92, 92] };
 
     class Hologram {
-        constructor(canvas) {
+        constructor(canvas, person) {
             this.cv = canvas; this.g = canvas.getContext('2d');
-            this.yaw = 2.5; this.pitch = .42; this.cache = {}; this.state = { model: 'gladius', health: 1, faces: null, dim: false };
+            this.yaw = 2.5; this.pitch = .42; this.cache = {}; this.state = { model: person ? 'person' : 'gladius', health: 1, faces: null, dim: false, thrust: 0, parts: null }; this.zoom = 1; if (person) { this.yaw = .5; this.spin = .5; }
             this.auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
             let last = null;
             canvas.addEventListener('pointerdown', e => { last = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
@@ -178,7 +188,8 @@
             });
             const end = () => { last = null; };
             canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-            canvas.addEventListener('dblclick', () => { this.yaw = 2.5; this.pitch = .42; this.draw(); });
+            canvas.addEventListener('dblclick', () => { this.yaw = person ? .5 : 2.5; this.pitch = .42; this.zoom = 1; this.draw(); if (this.onzoom) this.onzoom(1); });
+            canvas.addEventListener('wheel', e => { e.preventDefault(); this.zoom = Math.max(.5, Math.min(4, this.zoom * Math.exp(-e.deltaY * .0012))); this.held = performance.now(); this.draw(); if (this.onzoom) this.onzoom(this.zoom); }, { passive: false });
             new ResizeObserver(() => this.draw()).observe(canvas);
             let t0 = 0;
             const tick = t => {
@@ -199,7 +210,7 @@
             g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
             const person = state.model === 'person', pitch = person ? .1 : this.pitch;
             const cy = Math.cos(this.yaw), sy = Math.sin(this.yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-            const R = person ? Math.min(W / 1.5, H / 2.25) : Math.min(W / 3.1, H / (1.3 + 2.15 * Math.abs(sp)));
+            const R = this.zoom * (person ? Math.min(W / 1.25, H / 2.2) : Math.min(W / 3.1, H / (1.3 + 2.15 * Math.abs(sp))));
             const P = ([x, y, z]) => {
                 const a = x * cy + z * sy, b = -x * sy + z * cy, u = y * cp - b * sp, d = y * sp + b * cp, k = 4.6 / (4.6 - d);
                 return [W / 2 + a * R * k, H / 2 - u * R * k, d];
@@ -216,20 +227,39 @@
             glow.addColorStop(0, rgba(tint, state.dim ? .05 : .2)); glow.addColorStop(1, rgba(tint, 0)); g.fillStyle = glow; g.fillRect(0, 0, W, H);
             const walls = !person && state.faces && state.faces.length ? this.walls(P, state.faces) : [];
             walls.filter(w => w.d < 0).forEach(w => this.wall(w)); // 船後方的護盾先畫
-            const faces = this.cache[state.model] ||= S[state.model]().faces;
-            const list = faces.map(f => {
+            const model = this.cache[state.model] ||= S[state.model](), parts = state.parts;
+            const list = [];
+            for (const f of model.faces) {
+                const on = !f.slot || !parts || parts[f.slot] || (f.slot === 'visor' && parts.helmet);
+                if (!on && /^(gun|sidearm|tool|hand|backpack|visor)/.test(f.slot)) continue; // 沒帶的東西不畫
                 const p = f.map(P), u = [f[1][0] - f[0][0], f[1][1] - f[0][1], f[1][2] - f[0][2]], v = [f[2][0] - f[0][0], f[2][1] - f[0][1], f[2][2] - f[0][2]];
-                const ny = u[2] * v[0] - u[0] * v[2], n = Math.hypot(u[1] * v[2] - u[2] * v[1], ny, u[0] * v[1] - u[1] * v[0]) || 1;
-                return { p, d: p.reduce((s, q) => s + q[2], 0) / p.length, l: Math.abs(ny / n) };
-            }).sort((a, b) => a.d - b.d);
+                const nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0], n = Math.hypot(nx, ny, nz) || 1;
+                // 面向觀看者的程度：越側面越亮，形成全像圖的發光輪廓
+                const facing = Math.abs((ny * sp + (-nx * sy + nz * cy) * cp) / n);
+                let d = 0; for (const q of p) d += q[2];
+                list.push({ p, d: d / p.length, l: Math.abs(ny / n), rim: (1 - facing) ** 2, edge: f.edge, on, hot: /^(gun|sidearm|tool|hand|visor)/.test(f.slot || '') });
+            }
+            list.sort((a, b) => a.d - b.d);
             const dim = state.dim ? .4 : 1;
             g.lineJoin = 'round';
-            for (const { p, d, l } of list) {
+            for (const { p, d, l, rim, edge, on, hot } of list) {
+                const c = hot && state.health >= .7 ? [170, 238, 255] : tint, near = Math.max(0, Math.min(1, (d + 1) / 2)), k = on ? dim : dim * .35;
                 g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath();
-                // 先墊一層深色擋住後方線條，再疊半透明藍，才有實體感
-                g.fillStyle = `rgba(4,14,26,${.72 * dim})`; g.fill();
-                g.fillStyle = rgba(tint, (.1 + .34 * l) * dim); g.fill();
-                g.strokeStyle = rgba(tint, (.42 + .4 * Math.max(0, Math.min(1, (d + 1) / 2))) * dim); g.lineWidth = .9; g.stroke();
+                // 深色底擋住後方線條，再加上半透明藍，合成一次畫完
+                const a = (.08 + .26 * l + .5 * rim) * k, w = i => Math.round([4, 14, 26][i] * (1 - a) + c[i] * a);
+                g.fillStyle = `rgba(${w(0)},${w(1)},${w(2)},${state.dim ? .6 : .86})`; g.fill();
+                const faint = rgba(c, (.1 + .12 * near) * k), bright = rgba(c, (.4 + .45 * near) * k);
+                if (!edge) { g.strokeStyle = bright; g.lineWidth = .9; g.stroke(); continue; }
+                g.strokeStyle = faint; g.lineWidth = .5; g.stroke();
+                g.strokeStyle = bright; g.lineWidth = .9; g.beginPath();
+                edge.forEach((on, i) => { if (on) { const q = p[(i + 1) % 4]; g.moveTo(p[i][0], p[i][1]); g.lineTo(q[0], q[1]); } });
+                g.stroke();
+            }
+            if (state.thrust > 0 && !state.dim) for (const [at, r] of model.glows.length ? model.glows : model.tails.some(q => q[0][0]) ? model.tails.filter(q => q[0][0]) : model.tails) { // 引擎火光
+                const q = P(at), away = Math.max(0, -(cy * cp)) * .75 + .25, rr = r * R * (1.6 + 1.4 * state.thrust);
+                const f = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr);
+                f.addColorStop(0, `rgba(225,248,255,${.85 * away})`); f.addColorStop(.3, rgba(TINT.ok, .5 * away)); f.addColorStop(1, rgba(TINT.ok, 0));
+                g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = f; g.fillRect(q[0] - rr, q[1] - rr, rr * 2, rr * 2); g.restore();
             }
             if (this.auto) { // 掃描光帶
                 const y = ((t / 3800) % 1) * H, band = g.createLinearGradient(0, y - 40, 0, y);

@@ -13,6 +13,8 @@
 | `game.go` | 連接遊戲 `127.0.0.1:2942` 的 gRPC 串流，自動重連 |
 | `actions.go` | 列出並送出官方允許的操作 |
 | `window_windows.go` | 左右視窗（WebView2）、快速鍵、把焦點還給遊戲 |
+| `gear.go` | 從 Game.log 讀取玩家自己的人物裝備（只讀） |
+| `ui/person.js`、`ui/hologram.js` | 自製的人物與飛船全像圖 |
 | `schema.go`、`decode.go` | 欄位表與解碼 |
 | `ui/` | 面板介面，編譯時會包進執行檔 |
 
@@ -29,5 +31,6 @@ go test ./...                                  # 在 Windows 上會另外測試�
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o sc-telemetry-wide.exe .
 ```
 
-飛船輪廓是本專案自製的簡化幾何，不含遊戲模型。
+飛船和人物是本專案自製的簡化幾何，不含遊戲模型，也不使用其他工具的檔案。
+
 非官方玩家工具，與 Cloud Imperium Games 無關。

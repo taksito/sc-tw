@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"time"
 )
 
 //go:embed ui
@@ -41,6 +42,9 @@ func main() {
 	cfg, h, l := loadConfig(filepath.Join(dir, "config.json")), newHub(), &link{}
 	go follow(context.Background(), *game, h, cfg, l)
 
+	gear := &gearLog{}
+	go gear.follow(context.Background(), func() string { return cfg.get().Folder }, 2*time.Second)
+
 	ui, err := fs.Sub(embedded, "ui")
 	if err != nil {
 		panic(err)
@@ -51,7 +55,7 @@ func main() {
 		sh, run = openWindows(url, dir, *full, cfg)
 	}
 	go func() {
-		if err := http.Serve(ln, handler(h, cfg, l, sh, ui, host)); err != nil {
+		if err := http.Serve(ln, handler(h, cfg, l, gear, sh, ui, host)); err != nil {
 			fail(err.Error())
 		}
 	}()

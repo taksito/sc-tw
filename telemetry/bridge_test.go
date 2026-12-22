@@ -135,7 +135,7 @@ func TestPassphraseThenLive(t *testing.T) {
 	defer cancel()
 	web := httptest.NewUnstartedServer(nil)
 	host := web.Listener.Addr().String()
-	web.Config.Handler = handler(h, cfg, l, nil, fstest.MapFS{"index.html": {Data: []byte("ok")}}, host)
+	web.Config.Handler = handler(h, cfg, l, &gearLog{}, nil, fstest.MapFS{"index.html": {Data: []byte("ok")}}, host)
 	web.Start()
 	defer web.Close()
 	go follow(ctx, fakeGame(t, "secret pass"), h, cfg, l)
@@ -201,7 +201,7 @@ func TestPassphraseThenLive(t *testing.T) {
 
 func TestRejectsOtherSites(t *testing.T) {
 	cfg := loadConfig(filepath.Join(t.TempDir(), "c.json"))
-	hd := handler(newHub(), cfg, &link{}, nil, fstest.MapFS{}, "127.0.0.1:29420")
+	hd := handler(newHub(), cfg, &link{}, &gearLog{}, nil, fstest.MapFS{}, "127.0.0.1:29420")
 	for _, c := range []struct{ host, origin string }{{"evil.example:29420", ""}, {"127.0.0.1:29420", "https://evil.example"}} {
 		r := httptest.NewRequest("POST", "/api/passphrase", strings.NewReader(`{"passphrase":"x"}`))
 		r.Host = c.host
