@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-17 01:20",
+ "updated": "2026-12-23 03:22",
  "items": [
+  {
+   "id": "TTbwaB1udaI",
+   "title": "Star Citizen | Alpha 5.0: New Horizons",
+   "url": "https://www.youtube.com/watch?v=TTbwaB1udaI",
+   "time": 1797955217,
+   "date": "2026-12-23",
+   "thumb": "https://i.ytimg.com/vi/TTbwaB1udaI/hqdefault.jpg",
+   "status": "done",
+   "tries": 1,
+   "title_zh": "《星際公民》Alpha 5.0：New Horizons 宣傳片公開",
+   "summary": "官方釋出 Alpha 5.0「New Horizons」宣傳片，展示 Nyx I 星球經 Genesis 地球化改造後的全新地貌與據點。",
+   "tag": "宣傳片",
+   "lead": "Cloud Imperium Games 公開了《星際公民》Alpha 5.0「New Horizons」的官方前導宣傳片。影片聚焦於透過 Genesis 地球化技術徹底改造的 Nyx I 星球，展示了壯麗的自然生態圈、前哨站生活與暗潮洶湧的武裝衝突，向玩家宣告探索全新家園的篇章即將展開。",
+   "sections": [
+    {
+     "h": "Genesis 地球化技術與新生世界",
+     "items": [
+      "影片開頭介紹了專門回答「如果……會如何？」的地球化技術「Genesis」",
+      "鏡頭展示了飛船穿透大氣層，俯瞰被完全改造後的 Nyx I 星球",
+      "呈現了多樣化的地形生態，包含巍峨雪山、茂密森林、廣袤草原與荒漠峽谷",
+      "展示了地面野外營地、地表探勘車輛以及自動化農林溫室設施"
+     ]
+    },
+    {
+     "h": "前哨聚落與武裝對抗",
+     "items": [
+      "展示了暮色下的濱海聚落與標有「GUILD HALL」的基地設施，伴隨穿梭往來的飛船",
+      "展現了居民生活、物資裝卸作業與群山環繞的降落平台",
+      "畫面轉入夜間與暴雨環境，呈現步兵小隊的室內突擊與激烈的槍戰交火",
+      "片尾以「一個單純的設想塑造了這個世界，而它的未來將由你決定」總結，並帶出 Star Citizen Alpha 5.0 NEW HORIZONS 標題"
+     ]
+    }
+   ],
+   "note": "影片為宣傳性質前導預告，展示之內容與相關更新時程請以官方後續公告為準。",
+   "speech": true
+  },
   {
    "id": "tA_WeaJbqmg",
    "title": "Star Citizen | Behind the Ships: Origin M60",
