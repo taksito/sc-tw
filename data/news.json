@@ -1,7 +1,69 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-19 08:58",
+ "updated": "2026-12-22 09:04",
  "items": [
+  {
+   "id": "21503",
+   "title": "This Week in Star Citizen - December 21, 2026",
+   "title_zh": "本週星際公民 - 2026 年 12 月 21 日",
+   "summary": "Alpha 5.0 正式上線與《42中隊》定檔 2027 年，同時回顧 StarDeck 遙測工具及各項節慶活動。",
+   "tag": "週報",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21503-This-Week-In-Star-Citizen",
+   "date": "2026-12-22",
+   "time": 1797883317,
+   "image": "https://robertsspaceindustries.com/i/50eb8221d789706835359edeb7ca787aa7c60b3d/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjUL2JjDMBfifUkqhXdnL9FR3EmjURxJsx)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "節慶活動持續進行中",
+     "items": [
+      "這是一年中最溫馨的時刻，祝大家都能放鬆並與親友共度佳節。",
+      "遊戲內慶祝活動仍在進行，玩家仍可領取 Luminalia 倒數日曆禮物、參加 Spirit of Tsikti Efanga 截圖比賽，並獲取節慶限定的 Twitch Drops。"
+     ]
+    },
+    {
+     "h": "Alpha 5.0：New Horizons 正式推出",
+     "items": [
+      "Alpha 5.0：New Horizons 於明日正式發布。",
+      "鑑於本次更新規模龐大，官方已於上週五在 LIVE 伺服器進行軟啟動以監測效能並修復問題，感謝所有進入伺服器探索 Nyx I 並提供回饋與截圖的玩家。",
+      "官方將於明日推出全新預告片、專題文章等內容以慶祝正式上線。"
+     ]
+    },
+    {
+     "h": "Telemetry 即時數據與 StarDeck 外掛釋出",
+     "items": [
+      "官方與 Elgato 及 Corsair 合作推出了即時遊戲數據（Telemetry）與 StarDeck。",
+      "StarDeck 是一款專為 Stream Deck 打造的免費開源外掛，讓玩家能即時掌握遊戲數據並進行自訂操作。",
+      "後續將推出更多 StarDeck 更新，玩家可關注 Elgato Marketplace 頁面。"
+     ]
+    },
+    {
+     "h": "《42中隊》（Squadron 42）發售日公開",
+     "items": [
+      "單人戰役遊戲《Squadron 42》正式宣布將於 2027 年 6 月 30 日發售。",
+      "玩家可前往 YouTube 觀看最新預告片，並至 Steam 將《Squadron 42》加入願望清單。"
+     ]
+    },
+    {
+     "h": "年末寄語與 Daymar Rally 預告",
+     "items": [
+      "隨著 Alpha 5.0 推出，2026 年圓滿收尾；本篇為今年的最後一期本週星際公民週報，團隊祝大家佳節愉快、新年快樂。",
+      "傳奇社群賽事 Daymar Rally 將於 1 月 23 日回歸，歡迎籌辦遊戲內活動或 Bar Citizen 的社群組織與官方聯繫。"
+     ]
+    },
+    {
+     "h": "社群 MVP",
+     "items": [
+      "本週社群 MVP 由 MrKraken 獲得，其製作了詳盡的 Alpha 5.0 更新說明解析影片。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21495",
    "title": "Jump Point Now Available! - ISSUE: 14 06 - It’s Beginning to Look Like Luminalia",
@@ -1667,60 +1729,6 @@
     {
      "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
      "url": "news.html#limited-ships"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21401",
-   "title": "IAE 2956 Mirai",
-   "title_zh": "IAE 2956 Mirai 展區介紹與每日特惠",
-   "summary": "介紹 Mirai 融合 Xi'an 科技的高性能飛船，並推出 Guardian（守護者）10 年保險戰爭債券每日特惠。",
-   "tag": "促銷",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21401-IAE-2956-Mirai",
-   "date": "2026-11-19",
-   "time": 1795103999,
-   "image": "https://robertsspaceindustries.com/i/6a7d91811f9f1f40a4bca30f7e761694092d5a76/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskZktUuzMCjoGn5NXico3owo9HBxJG2fW6)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Mirai 品牌介紹",
-     "items": [
-      "Mirai 秉持對速度、敏捷與創新的極致追求，採用受 Xi'an 啟發的革命性造船理念，持續將飛行性能推升至超越飛行員想像的極限。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Guardian",
-     "type": "船",
-     "note": "每日戰爭債券特惠，內含 10 年保險"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "🚀 Guardian（本站介紹）",
-     "url": "ships/mirai-guardian.html"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    },
-    {
-     "label": "💰 CCU 現金購船指南",
-     "url": "ship-ccu.html"
     }
    ],
    "full": true,
