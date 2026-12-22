@@ -1,0 +1,29 @@
+SC 寬螢幕遙測面板
+
+【第一次使用】
+1. 進入遊戲，開啟 Options → Comms, FOIP, VR & Head Tracking。
+2. 把 Game Telemetry 設為 Yes，並複製同一頁的 Game Telemetry Passphrase。
+3. 執行 sc-telemetry-wide.exe。面板視窗會自動開啟，並要求你貼上密碼。
+4. 等角色出生後，左上角會變成「已連線」。
+
+還在玩 4.10 的話沒有上面的選項，請改用：
+  在命令提示字元執行 setx GRPC_CLIENT_SERVER_ENABLED true，再完全關閉並重開 RSI Launcher。
+  4.10 不提供護盾、船體和 SCM／NAV 模式，這些欄位會顯示「—」。
+
+【想顯示 FPS】
+在遊戲的 LIVE\user.cfg 加上：
+  server.game.telemetry.debug.displayinfo = 1
+
+【調整畫面】
+- 拖曳左右兩條分隔線，改變左、中、右的比例。拖到底會收合，按兩下分隔線恢復預設。
+- 「調整面板」可以搬動或隱藏每個面板，「左右互換」會把兩側對調。
+- A− / A＋ 調整文字大小。拖曳飛船可以旋轉，按兩下回到原角度。
+- 版面會自動記住。
+
+【注意】
+- 這個程式沒有數位簽章，Windows 可能會跳出 SmartScreen 警告。
+- 程式只讀取遊戲官方提供的遙測，不讀記憶體、不修改遊戲，也不會送出按鍵。
+- 資料只留在你的電腦。遙測密碼存在 %AppData%\sc-telemetry-wide\config.json（未加密）。
+- 黑色視窗要保持開著，關掉就會停止。
+
+非官方玩家工具，與 Cloud Imperium Games 無關。
