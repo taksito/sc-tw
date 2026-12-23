@@ -81,10 +81,32 @@ type config struct {
 
 type settings struct {
 	Passphrase string `json:"passphrase"`
-	Left       int    `json:"left,omitempty"`   // 左面板寬度，單位是螢幕寬度的千分比
-	Right      int    `json:"right,omitempty"`  // 右面板寬度
+	Left       int    `json:"left,omitempty"` // 舊版只記寬度（螢幕寬度的千分比），還沒移動過視窗時沿用
+	Right      int    `json:"right,omitempty"`
 	Hotkey     string `json:"hotkey,omitempty"` // 叫出游標的快速鍵，例如 Ctrl+Alt+Q
 	Folder     string `json:"folder,omitempty"` // StarCitizen 資料夾，空白就自動尋找
+
+	Windows map[string]window `json:"windows,omitempty"` // left、right、full 各自的位置與釘選
+}
+
+// window 是一個面板視窗的位置（螢幕像素）。
+type window struct {
+	X        int  `json:"x"`
+	Y        int  `json:"y"`
+	W        int  `json:"w"`
+	H        int  `json:"h"`
+	Unpinned bool `json:"unpinned,omitempty"` // 預設釘選在最上層
+}
+
+func (s settings) legacyWidth(side string) int {
+	v := s.Left
+	if side == "right" {
+		v = s.Right
+	}
+	if v < 100 || v > 450 {
+		return defaultWidth
+	}
+	return v
 }
 
 func loadConfig(path string) *config {
@@ -123,6 +145,27 @@ func (c *config) update(f func(*settings)) error {
 	return os.WriteFile(c.path, data, 0o600)
 }
 
+func (c *config) window(side string) window {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.v.Windows[side]
+	if !ok && side == "full" {
+		v.Unpinned = true // 單一視窗預設是一般視窗
+	}
+	return v
+}
+
+func (c *config) setWindow(side string, f func(*window)) error {
+	w := c.window(side)
+	return c.update(func(s *settings) {
+		f(&w)
+		if s.Windows == nil {
+			s.Windows = map[string]window{}
+		}
+		s.Windows[side] = w
+	})
+}
+
 func (c *config) setPassphrase(p string) error {
 	err := c.update(func(v *settings) { v.Passphrase = p })
 	c.mu.Lock()
@@ -146,8 +189,11 @@ func validPassphrase(p string) bool {
 
 // shell 是桌面視窗；沒有自己的視窗時（例如用瀏覽器開啟）是 nil。
 type shell interface {
-	resize(side string, px int, save bool) // 拖曳面板內緣
-	focusGame() bool                       // 把鍵盤滑鼠還給遊戲
+	drag(side, edge string)   // 跟著游標移動（edge 空白）或縮放，放開左鍵才結束
+	dock(side string)         // 貼回螢幕側邊
+	pin(side string, on bool) // 釘選在最上層
+	pinned(side string) bool
+	focusGame() bool // 把鍵盤滑鼠還給遊戲
 	quit()
 }
 
@@ -221,8 +267,9 @@ func handler(h *hub, cfg *config, l *link, gear *gearLog, sh shell, ui fs.FS, ho
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
-	mux.HandleFunc("GET /api/info", func(w http.ResponseWriter, _ *http.Request) {
-		reply(w, map[string]any{"shell": sh != nil, "hotkey": cfg.hotkey(), "folder": cfg.get().Folder})
+	mux.HandleFunc("GET /api/info", func(w http.ResponseWriter, r *http.Request) {
+		side := r.URL.Query().Get("side")
+		reply(w, map[string]any{"pinned": sh != nil && sh.pinned(side), "shell": sh != nil, "hotkey": cfg.hotkey(), "folder": cfg.get().Folder})
 	})
 	mux.HandleFunc("GET /api/actions", func(w http.ResponseWriter, r *http.Request) {
 		list, err := l.list(r.Context())
@@ -252,16 +299,26 @@ func handler(h *hub, cfg *config, l *link, gear *gearLog, sh shell, ui fs.FS, ho
 	})
 	mux.HandleFunc("POST /api/window", func(w http.ResponseWriter, r *http.Request) {
 		var v struct {
-			Side  string `json:"side"`
-			Width int    `json:"width"`
-			Save  bool   `json:"save"`
+			Side   string `json:"side"`
+			Action string `json:"action"` // drag、dock、pin、unpin
+			Edge   string `json:"edge"`
 		}
-		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&v) != nil || (v.Side != "left" && v.Side != "right") {
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&v) != nil || (v.Side != "left" && v.Side != "right" && v.Side != "full") || !validEdge(v.Edge) {
 			http.Error(w, "格式不正確", http.StatusBadRequest)
 			return
 		}
 		if sh != nil {
-			sh.resize(v.Side, v.Width, v.Save)
+			switch v.Action {
+			case "drag":
+				sh.drag(v.Side, v.Edge)
+			case "dock":
+				sh.dock(v.Side)
+			case "pin", "unpin":
+				sh.pin(v.Side, v.Action == "pin")
+			default:
+				http.Error(w, "格式不正確", http.StatusBadRequest)
+				return
+			}
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})

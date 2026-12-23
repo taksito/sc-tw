@@ -11,7 +11,7 @@ import (
 	"golang.org/x/sys/windows"
 )
 
-// 兩個真的視窗：驗證位置、寬度限制、存檔，以及把焦點交給指定程序的視窗。
+// 兩個真的視窗：驗證位置、拖曳、釘選、存檔，以及把焦點交給指定程序的視窗。
 func TestDesktop(t *testing.T) {
 	runtime.LockOSThread()
 	create, peek, winRect := user32.NewProc("CreateWindowExW"), user32.NewProc("PeekMessageW"), user32.NewProc("GetWindowRect")
@@ -40,7 +40,7 @@ func TestDesktop(t *testing.T) {
 	for _, side := range []string{"left", "right"} {
 		d.hwnds[side] = open(side)
 		d.frameless(d.hwnds[side])
-		d.place(side, d.widthOf(side))
+		d.restore(side)
 	}
 	at := func(side string) (r rect) {
 		winRect.Call(uintptr(d.hwnds[side]), uintptr(unsafe.Pointer(&r)))
@@ -50,14 +50,52 @@ func TestDesktop(t *testing.T) {
 	if l, r := at("left"), at("right"); l != sideRect(d.mon, "left", defaultWidth) || r != sideRect(d.mon, "right", defaultWidth) {
 		t.Fatal("位置錯誤", l, r)
 	}
-	d.resize("right", d.mon.w()/4, true)
-	d.resize("left", d.mon.w()*9/10, true)
-	pump(100 * time.Millisecond)
-	if l, r := at("left"), at("right"); r.w() != d.mon.w()/4 || r.Right != d.mon.Right || l.w() != d.mon.w()*maxWidth/1000 {
-		t.Fatal("拖曳後的寬度錯誤", l, r)
+	// 按住左鍵拖曳：右面板的左下角，再移動整個左面板
+	mouse := user32.NewProc("mouse_event")
+	pull := func(side, edge string, x, y, dx, dy int32) {
+		setCursorPos.Call(uintptr(x), uintptr(y))
+		mouse.Call(2, 0, 0, 0, 0)
+		pump(80 * time.Millisecond)
+		go d.drag(side, edge)
+		pump(80 * time.Millisecond)
+		setCursorPos.Call(uintptr(x+dx), uintptr(y+dy))
+		pump(80 * time.Millisecond)
+		mouse.Call(4, 0, 0, 0, 0)
+		pump(150 * time.Millisecond)
 	}
-	if v := loadConfig(path).get(); v.Right != 250 || v.Left != maxWidth {
-		t.Fatal("寬度沒有存檔", v)
+	was := at("right")
+	pull("right", "sw", was.Left+2, was.Bottom-3, -100, -200)
+	if r := at("right"); r != (rect{was.Left - 100, was.Top, was.Right, was.Bottom - 200}) {
+		t.Fatal("拖曳角落後的大小錯誤", was, r)
+	}
+	was = at("left")
+	pull("left", "", was.Left+100, was.Top+10, 300, 150)
+	if r := at("left"); r != (rect{was.Left + 300, was.Top + 150, was.Right + 300, was.Bottom + 150}) {
+		t.Fatal("移動後的位置錯誤", was, r)
+	}
+	top := func(side string) bool {
+		v, _, _ := user32.NewProc("GetWindowLongPtrW").Call(uintptr(d.hwnds[side]), ^uintptr(19)) // GWL_EXSTYLE
+		return v&8 != 0
+	}
+	d.pin("left", false)
+	if top("left") || !top("right") {
+		t.Fatal("釘選狀態錯誤", top("left"), top("right"))
+	}
+	// 重新啟動後位置與釘選都保留
+	l, r := at("left"), at("right")
+	again := &desktop{mon: d.mon, hwnds: d.hwnds, cfg: loadConfig(path)}
+	d.put("left", rect{0, 0, 400, 400})
+	d.put("right", rect{0, 0, 400, 400})
+	d.setTop("left", true)
+	again.restore("left")
+	again.restore("right")
+	pump(100 * time.Millisecond)
+	if at("left") != l || at("right") != r || top("left") || !top("right") {
+		t.Fatal("沒有還原", at("left"), l, at("right"), r)
+	}
+	d.dock("left")
+	if v := at("left"); v.Left != d.mon.Left || v.Top != d.mon.Top || v.Bottom != d.mon.Bottom || v.w() < l.w()-4 || v.w() > l.w() {
+		t.Fatal("貼齊錯誤", v)
 	}
 	game := open("game")
 	exe, _ := os.Executable()

@@ -58,11 +58,15 @@ dialog h2 { font-size: 1.3rem; margin-bottom: .6rem; } dialog ol { padding-left:
 #alert { background: #b3262e; color: #fff; padding: .15rem .8rem; border-radius: 4px; } #alert:empty { display: none; }
 body.alert::after { content: ''; position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 5rem #ff3b4a66, inset 0 0 0 3px #ff5c5c; }
 
-/* 左右兩個視窗：每個視窗只有一欄，內緣可拖曳 */
+/* 左右兩個視窗：每個視窗只有一欄，可自由移動和縮放 */
 .desk { display: none; } .shell button.desk { display: inline-block; } .shell p.desk { display: block; }
 .side .whole, .side .brand, .side .col.mid { display: none; } .side #deck { padding: 4px; } .side #place { flex-basis: 5rem; }
-.side[data-side=l] #deck { grid-template-columns: minmax(0, 1fr) 10px; } .side[data-side=r] #deck { grid-template-columns: 10px minmax(0, 1fr); }
-.side[data-side=l] :is([data-col=r], [data-bar=r]), .side[data-side=r] :is([data-col=l], [data-bar=l]) { display: none; } .side:not(.shell) .bar { visibility: hidden; } .side .bar b { display: none; }
+.side #deck { grid-template-columns: minmax(0, 1fr); } .side .bar, .side[data-side=l] [data-col=r], .side[data-side=r] [data-col=l] { display: none; }
+body:not(.side) .split { display: none !important; } .shell.side header { cursor: move; user-select: none; touch-action: none; }
+.shell.side:not(.more) :is(#swap, .size, #edit, #demo) { display: none; }
+.edge { display: none; position: fixed; z-index: 9; touch-action: none; } .shell .edge { display: block; }
+.edge.n, .edge.s { left: 12px; right: 12px; height: 5px; cursor: ns-resize; } .edge.e, .edge.w { top: 12px; bottom: 12px; width: 5px; cursor: ew-resize; } .edge.n { top: 0; } .edge.s { bottom: 0; } .edge.e { right: 0; } .edge.w { left: 0; }
+.edge.ne, .edge.nw, .edge.se, .edge.sw { width: 12px; height: 12px; } .edge.ne { top: 0; right: 0; cursor: nesw-resize; } .edge.sw { bottom: 0; left: 0; cursor: nesw-resize; } .edge.nw { top: 0; left: 0; cursor: nwse-resize; } .edge.se { bottom: 0; right: 0; cursor: nwse-resize; }
 .side .panel { flex-basis: min(100%, 14rem); } .side .panel.holo { flex-basis: 100%; min-height: max(14rem, 34%); } .side .panel[data-id=act] { flex-basis: 100%; }
 
 .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 6px; }

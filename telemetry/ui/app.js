@@ -124,22 +124,17 @@
         for (const b of $$('.bar')) { const v = b.dataset.bar === 'l' ? l : r; b.setAttribute('aria-valuenow', Math.round(v)); b.setAttribute('aria-valuemin', 0); b.setAttribute('aria-valuemax', 80); b.setAttribute('aria-valuetext', text); $('b', b).textContent = text; }
         const key = ui.ratio.map(Math.round).join('/'); pick.value = PRESETS[key] ? key : 'custom';
     }
-    // 左、右視窗：拖曳內緣改變視窗寬度，由桌面程式移動視窗
-    function edge(bar) {
-        if (bar.dataset.bar !== side) return;
-        let far = null, busy = false, last = 0;
-        const send = async saveIt => {
-            if (busy && !saveIt) return; busy = true;
-            try { await post('api/window', { side: query.get('side'), width: Math.round(last * devicePixelRatio), save: saveIt }); } catch { /* 程式關閉時不用處理 */ }
-            busy = false;
-        };
-        const width = e => side === 'l' ? e.screenX - far : far - e.screenX;
-        bar.addEventListener('pointerdown', e => { far = side === 'l' ? e.screenX - innerWidth : e.screenX + innerWidth; bar.setPointerCapture(e.pointerId); bar.classList.add('on'); });
-        bar.addEventListener('pointermove', e => { if (far !== null) { last = width(e); send(false); } });
-        const end = e => { if (far !== null) { last = width(e); far = null; bar.classList.remove('on'); send(true); } };
-        bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
-        bar.addEventListener('keydown', e => { const d = { ArrowLeft: -20, ArrowRight: 20 }[e.key]; if (d) { e.preventDefault(); last = innerWidth + (side === 'l' ? d : -d); send(true); } });
+    // 桌面視窗：拖曳標題列移動，拖曳四邊或角落調整大小。實際移動由桌面程式跟著游標處理
+    const pane = query.get('side') || 'full', win = (action, edge = '') => post('api/window', { side: pane, action, edge }).catch(() => {});
+    if (side) {
+        $('header').addEventListener('pointerdown', e => { if (e.button === 0 && !e.target.closest('button, select, input, label') && document.body.classList.contains('shell')) { e.preventDefault(); win('drag'); } });
+        for (const d of ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']) { const z = document.createElement('i'); z.className = 'edge ' + d; z.addEventListener('pointerdown', e => { if (e.button === 0) { e.preventDefault(); win('drag', d); } }); document.body.append(z); }
     }
+    const pinned = on => { const b = $('#pin'); b.setAttribute('aria-pressed', on); b.textContent = on ? '📌 已釘選' : '📌 未釘選'; b.title = on ? '永遠在最上層，按一下取消' : '按一下固定在最上層'; };
+    $('#pin').onclick = () => { const on = $('#pin').getAttribute('aria-pressed') !== 'true'; pinned(on); win(on ? 'pin' : 'unpin'); };
+    $('#more').onclick = e => e.currentTarget.setAttribute('aria-pressed', document.body.classList.toggle('more'));
+    $('#dock').onclick = () => win('dock');
+
     // side 欄設成 v%，中央吸收差額；小於 8% 收合，中央至少保留 12%
     function setSide(side, v) {
         const i = side === 'l' ? 0 : 2, other = ui.ratio[2 - i];
@@ -148,7 +143,7 @@
     }
     for (const bar of $$('.bar')) {
         const side = bar.dataset.bar; let grab = null;
-        if (side) { edge(bar); continue; }
+        if (side) continue;
         bar.addEventListener('pointerdown', e => { grab = e.clientX - bar.getBoundingClientRect().left; bar.setPointerCapture(e.pointerId); bar.classList.add('on'); });
         bar.addEventListener('pointermove', e => {
             if (grab === null) return;
@@ -169,7 +164,7 @@
     // 另一個視窗改了版面（例如把面板移過來）就跟著更新
     addEventListener('storage', e => { if (e.key === KEY) { read(); place(); font(0); acts.draw(); } });
     // 沒手動調過就依螢幕大小決定文字大小
-    const autoFont = () => Math.round(side ? Math.max(13, Math.min(20, innerHeight / 77, innerWidth / 30)) : Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
+    const autoFont = () => Math.round(side ? Math.max(11, Math.min(20, innerHeight / 77, innerWidth / 30)) : Math.max(14, Math.min(24, innerHeight / 68, innerWidth / 120)));
     const font = d => { if (d) { ui.font = Math.max(11, Math.min(28, (ui.font || autoFont()) + d)); save(); } document.documentElement.style.fontSize = (ui.font || autoFont()) + 'px'; };
     addEventListener('resize', () => font(0));
     $('#smaller').onclick = () => font(-1); $('#bigger').onclick = () => font(1);
@@ -333,7 +328,7 @@
     };
     $('#quit').onclick = () => post('api/quit').catch(() => {}); $('#back').onclick = () => post('api/focus-game').catch(() => {});
     if (local) {
-        fetch('api/info').then(r => r.json()).then(i => { document.body.classList.toggle('shell', i.shell); $('#back').title = `${i.hotkey} 叫出或收回游標`; $('#hotkey').textContent = i.hotkey; $('#folder').value = i.folder || ''; }).catch(() => {});
+        fetch('api/info?side=' + pane).then(r => r.json()).then(i => { document.body.classList.toggle('shell', i.shell); pinned(i.pinned); $('#back').title = `${i.hotkey} 叫出或收回游標`; $('#hotkey').textContent = i.hotkey; $('#folder').value = i.folder || ''; }).catch(() => {});
         const es = new EventSource('api/stream');
         es.addEventListener('status', e => {
             const was = link; link = e.data; status();

@@ -7,7 +7,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
-	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unsafe"
@@ -27,93 +27,143 @@ var (
 	setWindowLongPtr    = user32.NewProc("SetWindowLongPtrW")
 	enumDisplayMonitors = user32.NewProc("EnumDisplayMonitors")
 	postMessage         = user32.NewProc("PostMessageW")
+	getWindowRect       = user32.NewProc("GetWindowRect")
+	getCursorPos        = user32.NewProc("GetCursorPos")
+	getAsyncKeyState    = user32.NewProc("GetAsyncKeyState")
+	getSystemMetrics    = user32.NewProc("GetSystemMetrics")
 	setDPIContext       = user32.NewProc("SetProcessDpiAwarenessContext")
 )
-
-type rect struct{ Left, Top, Right, Bottom int32 }
-
-func (r rect) w() int { return int(r.Right - r.Left) }
-func (r rect) h() int { return int(r.Bottom - r.Top) }
 
 func fail(text string) {
 	windows.MessageBox(0, windows.StringToUTF16Ptr(text), windows.StringToUTF16Ptr("SC 遙測"), windows.MB_ICONERROR)
 	os.Exit(1)
 }
 
-// widest 回傳最寬的螢幕，也就是要放面板的寬螢幕。
-func widest() rect {
-	var best rect
+func monitors() (list []rect) {
 	enumDisplayMonitors.Call(0, 0, syscall.NewCallback(func(_, _ uintptr, r *rect, _ uintptr) uintptr {
-		if r.w() > best.w() {
-			best = *r
-		}
+		list = append(list, *r)
 		return 1
 	}), 0)
+	return list
+}
+
+// widest 回傳最寬的螢幕，也就是預設要放面板的寬螢幕。
+func widest() (best rect) {
+	for _, r := range monitors() {
+		if r.w() > best.w() {
+			best = r
+		}
+	}
 	return best
 }
 
-// sideRect 算出左或右面板的位置，中間留給遊戲。
-func sideRect(mon rect, side string, permille int) rect {
-	w := int32(mon.w() * permille / 1000)
-	r := mon
-	if side == "left" {
-		r.Right = r.Left + w
-	} else {
-		r.Left = r.Right - w
-	}
+const (
+	hwndTop, hwndTopmost, hwndNoTopmost           = uintptr(0), ^uintptr(0), ^uintptr(1)
+	swpNoSize, swpNoMove, swpNoZOrder             = 0x1, 0x2, 0x4
+	swpNoActivate, swpFrameChanged                = 0x10, 0x20
+	smSwapButton, vkLeftButton, vkRightButton int = 23, 1, 2
+)
+
+type desktop struct {
+	mon      rect // 最寬的螢幕，預設位置用
+	hwnds    map[string]windows.HWND
+	cfg      *config
+	dragging atomic.Bool
+}
+
+func (d *desktop) rectOf(side string) (r rect) {
+	getWindowRect.Call(uintptr(d.hwnds[side]), uintptr(unsafe.Pointer(&r)))
 	return r
 }
 
-const (
-	minWidth, defaultWidth, maxWidth = 100, 190, 450 // 螢幕寬度的千分比
-	topmost                          = ^uintptr(0)
-	swpNoActivate, swpFrameChanged   = 0x10, 0x20
-)
+func (d *desktop) put(side string, r rect) {
+	setWindowPos.Call(uintptr(d.hwnds[side]), 0, uintptr(r.Left), uintptr(r.Top), uintptr(r.w()), uintptr(r.h()), swpNoActivate|swpFrameChanged|swpNoZOrder)
+}
 
-func width(v int) int {
-	if v == 0 {
-		return defaultWidth
+// restore 放回上次的位置；沒有紀錄，或那個螢幕已經不在，就用預設位置。
+func (d *desktop) restore(side string) {
+	r := sideRect(d.mon, side, d.cfg.get().legacyWidth(side))
+	if v := d.cfg.window(side); v.W >= minPanelW && v.H >= minPanelH {
+		if saved := (rect{int32(v.X), int32(v.Y), int32(v.X + v.W), int32(v.Y + v.H)}); reachable(saved, monitors()) {
+			r = saved
+		}
 	}
-	return max(minWidth, min(maxWidth, v))
+	d.put(side, r)
+	d.setTop(side, d.pinned(side))
 }
 
-type desktop struct {
-	mu    sync.Mutex
-	mon   rect
-	hwnds map[string]windows.HWND
-	cfg   *config
+func (d *desktop) save(side string) {
+	r := d.rectOf(side)
+	_ = d.cfg.setWindow(side, func(w *window) { w.X, w.Y, w.W, w.H = int(r.Left), int(r.Top), r.w(), r.h() })
 }
 
-func (d *desktop) widthOf(side string) int {
-	v := d.cfg.get()
-	if side == "left" {
-		return width(v.Left)
+func (d *desktop) pinned(side string) bool { return !d.cfg.window(side).Unpinned }
+
+func (d *desktop) setTop(side string, on bool) {
+	z := hwndNoTopmost
+	if on {
+		z = hwndTopmost
 	}
-	return width(v.Right)
+	setWindowPos.Call(uintptr(d.hwnds[side]), z, 0, 0, 0, 0, swpNoSize|swpNoMove|swpNoActivate)
 }
 
-func (d *desktop) place(side string, permille int) {
-	r := sideRect(d.mon, side, permille)
-	setWindowPos.Call(uintptr(d.hwnds[side]), topmost, uintptr(r.Left), uintptr(r.Top), uintptr(r.w()), uintptr(r.h()), swpNoActivate|swpFrameChanged)
+func (d *desktop) pin(side string, on bool) {
+	if d.hwnds[side] != 0 {
+		d.setTop(side, on)
+		_ = d.cfg.setWindow(side, func(w *window) { w.Unpinned = !on })
+	}
 }
 
-func (d *desktop) resize(side string, px int, save bool) {
-	d.mu.Lock()
-	defer d.mu.Unlock()
-	if d.hwnds[side] == 0 || px <= 0 {
+func leftDown() bool {
+	key := vkLeftButton
+	if v, _, _ := getSystemMetrics.Call(uintptr(smSwapButton)); v != 0 { // 左右鍵對調的滑鼠
+		key = vkRightButton
+	}
+	v, _, _ := getAsyncKeyState.Call(uintptr(key))
+	return v&0x8000 != 0
+}
+
+func cursor() (p struct{ X, Y int32 }) {
+	getCursorPos.Call(uintptr(unsafe.Pointer(&p)))
+	return p
+}
+
+// drag 跟著游標移動或縮放視窗，直到放開左鍵。
+// 用螢幕座標計算，所以不受網頁縮放比例或游標離開視窗影響。
+func (d *desktop) drag(side, edge string) {
+	if d.hwnds[side] == 0 || !d.dragging.CompareAndSwap(false, true) {
 		return
 	}
-	v := width(px * 1000 / d.mon.w())
-	d.place(side, v)
-	if save {
-		_ = d.cfg.update(func(s *settings) {
-			if side == "left" {
-				s.Left = v
-			} else {
-				s.Right = v
-			}
-		})
+	defer d.dragging.Store(false)
+	from, start, screens := cursor(), d.rectOf(side), monitors()
+	last := start
+	for leftDown() {
+		p := cursor()
+		if r := dragRect(start, edge, p.X-from.X, p.Y-from.Y, screens); r != last {
+			d.put(side, r)
+			last = r
+		}
+		time.Sleep(8 * time.Millisecond)
 	}
+	if last != start {
+		d.save(side)
+	}
+}
+
+// dock 貼回所在螢幕的左側或右側並占滿高度，寬度不變。
+func (d *desktop) dock(side string) {
+	if d.hwnds[side] == 0 {
+		return
+	}
+	r, mon := d.rectOf(side), d.mon
+	best := 0
+	for _, m := range monitors() {
+		if v := r.overlap(m); v > best {
+			best, mon = v, m
+		}
+	}
+	d.put(side, sideRect(mon, side, min(r.w()*1000/mon.w(), 1000)))
+	d.save(side)
 }
 
 func (d *desktop) quit() {
@@ -179,9 +229,11 @@ func (d *desktop) toggle() {
 		d.focusGame()
 		return
 	}
-	d.mu.Lock()
-	r := sideRect(d.mon, "right", d.widthOf("right"))
-	d.mu.Unlock()
+	// 沒釘選的面板可能被遊戲蓋住，一起叫到前面
+	for _, h := range d.hwnds {
+		setWindowPos.Call(uintptr(h), hwndTop, 0, 0, 0, 0, swpNoSize|swpNoMove|swpNoActivate)
+	}
+	r := d.rectOf("right")
 	setForeground.Call(uintptr(d.hwnds["right"]))
 	// 遊戲失去焦點後才會放開游標，稍等一下再移動。
 	time.Sleep(60 * time.Millisecond)
@@ -262,6 +314,8 @@ func openWindows(url, dir string, full bool, cfg *config) (shell, func()) {
 		if view == nil {
 			return nil, browser(url, full, d)
 		}
+		d.hwnds["full"] = windows.HWND(uintptr(view.Window()))
+		d.setTop("full", d.pinned("full"))
 		return d, func() { view.Navigate(url); view.Run() }
 	}
 	views := map[string]webview2.WebView{}
@@ -273,7 +327,7 @@ func openWindows(url, dir string, full bool, cfg *config) (shell, func()) {
 		}
 		views[side], d.hwnds[side] = view, windows.HWND(uintptr(view.Window()))
 		d.frameless(d.hwnds[side])
-		d.place(side, d.widthOf(side))
+		d.restore(side)
 	}
 	go func() {
 		runtime.LockOSThread()
@@ -305,7 +359,7 @@ func browser(url string, full bool, d *desktop) func() {
 		_ = exec.Command(exe, "--app="+url).Start()
 	} else {
 		for _, side := range []string{"left", "right"} {
-			r := sideRect(d.mon, side, d.widthOf(side))
+			r := sideRect(d.mon, side, d.cfg.get().legacyWidth(side))
 			_ = exec.Command(exe, "--app="+url+"?side="+side, "--user-data-dir="+filepath.Join(filepath.Dir(d.cfg.path), side),
 				"--window-position="+strconv.Itoa(int(r.Left))+","+strconv.Itoa(int(r.Top)), "--window-size="+strconv.Itoa(r.w())+","+strconv.Itoa(r.h())).Start()
 		}
