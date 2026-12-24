@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-23 03:22",
+ "updated": "2026-12-25 02:47",
  "items": [
+  {
+   "id": "m_tukTfU-pk",
+   "title": "Star Citizen | Inside CIG: The Genesis of Alpha 5.0",
+   "url": "https://www.youtube.com/watch?v=m_tukTfU-pk",
+   "time": 1798127964,
+   "date": "2026-12-24",
+   "thumb": "https://i.ytimg.com/vi/m_tukTfU-pk/hqdefault.jpg",
+   "status": "done",
+   "tries": 1,
+   "title_zh": "Alpha 5.0 行星技術大躍進：Genesis、StarTech 與動態天氣全面揭密",
+   "summary": "官方介紹 Alpha 5.0 的星球生成技術 Genesis 與 StarTech，搭配動態伺服器網格打造前所未有的細緻世界。",
+   "tag": "開發進度",
+   "lead": "本集 Inside CIG 深入介紹未來 Alpha 5.0 改版所依賴的底層星球構建技術。開發團隊展示了新一代星球技術 Planet Tech v5（Genesis）以及據點生成工具 StarTech，並說明如何結合伺服器網格打造更具深度與真實感的星球環境。這將徹底改變玩家在遊戲中探索星球、接取任務與體驗環境變化的方式。",
+   "sections": [
+    {
+     "h": "Planet Tech v5（Genesis）全新星球生成體系",
+     "items": [
+      "過去的 Planet Tech v4 是基於抽象規則去拼湊景觀，難以再往上突破多樣性與真實感。",
+      "Genesis 導入了真實地質與自然規則，包含土壤厚度、土壤類型、降雨量分布與侵蝕作用等完整生態數據。",
+      "地表環境從高山、碎石坡、河川走勢到植被分布都能自然形成更可信的生物群系（Biomes）。",
+      "Genesis 不僅大幅拉高視覺畫質，更讓整顆星球的地貌具有更強烈的沉浸感與真實存在感。"
+     ]
+    },
+    {
+     "h": "StarTech 工具：據點與人造建築的規模化建置",
+     "items": [
+      "以往放置據點需要美術人員親自飛到現場勘查地形與日照並手動放置，若地形變更就得整批重調，維護成本極高。",
+      "StarTech 透過「模組塊（Tiles）」與規則集，自動依照 Genesis 的自然生態數據在合適位置生成並放置 POI（據點）。",
+      "據點會彼此產生關聯並與周圍自然環境相互配合，形成一個個具有區域生態與生活感的聚落群。",
+      "玩家在遠處就能看到下一個據點，營造出麵包屑導引般的連續探索樂趣。"
+     ]
+    },
+    {
+     "h": "人口管理器（Population Manager）與動態任務生態",
+     "items": [
+      "全新的動態人口管理系統能根據區域內玩家的數量即時調節 NPC 的生成。",
+      "在玩家眾多的熱門地點會精簡不必要的 NPC 以保持伺服器效能，在偏遠冷清處則保留豐富的 NPC 生活互動。",
+      "各據點現在能圍繞核心中樞提供連貫的在地任務循環，不必每次都得跨星球遠行才能完成委託。"
+     ]
+    },
+    {
+     "h": "動態天氣系統（Dynamic Weather）",
+     "items": [
+      "開發團隊展示了配合日夜循環與雲層動態的降雨、下雪、風暴與雷電特效。",
+      "氣候會依據地理條件即時轉變，例如進入寒冷高山時降雨會自然轉為降雪。",
+      "動態天氣將讓重複造訪同一個地點的玩家獲得截然不同的視覺與遊玩感受。"
+     ]
+    },
+    {
+     "h": "動態伺服器網格（Dynamic Server Meshing）與 Nyx I",
+     "items": [
+      "過去一顆星球加上周邊衛星通常只能由單一伺服器負責，難以負荷極高密度的人造據點與玩家。",
+      "透過星球劃分（Planetary Subdivision）技術，伺服器網格可以將單一星球細分為多個區域交由不同伺服器運算，且過渡完全無縫。",
+      "Nyx 星系的 Nyx I 將成為檢驗 Planet Tech v5、StarTech 與動態伺服器網格的首顆實裝星球。"
+     ]
+    }
+   ],
+   "note": "影片展示之 Genesis（Planet Tech v5）、StarTech 工具及 Nyx I 規劃均屬於 Alpha 5.0 改版內容，目前仍在開發階段，實際推出時程與細節依官方後續公告為準。",
+   "speech": true
+  },
   {
    "id": "TTbwaB1udaI",
    "title": "Star Citizen | Alpha 5.0: New Horizons",
