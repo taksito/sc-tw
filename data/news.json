@@ -1,7 +1,104 @@
 {
  "source": "https://robertsspaceindustries.com/comm-link",
- "updated": "2026-12-23 03:41",
+ "updated": "2026-12-25 09:55",
  "items": [
+  {
+   "id": "21505",
+   "title": "Letter From The Chairman",
+   "title_zh": "來自主席的信：回顧 2026 與展望 2027",
+   "summary": "總裁 Chris Roberts 回顧 5.0 上線成果與驚人社群數據，並預告 2027 年將推出《Squadron 42》及兩艘大型船艦。",
+   "tag": "開發進度",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21505-Letter-From-The-Chairman",
+   "date": "2026-12-25",
+   "time": 1798138440,
+   "image": "https://robertsspaceindustries.com/i/d18ce7a43ce97a955da248ab145841ec9480f5fd/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResjBNRwUd4x5fRHotmNxSpEuKt5t6g8EaEz)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "2026 年終回顧與 Alpha 5.0 正式上線",
+     "items": [
+      "感謝所有新舊玩家在 2026 年的大力支持，官方以本週二推出的 Star Citizen Alpha 5.0 為今年畫下句點。",
+      "Alpha 5.0 首次為遊戲導入 Genesis、Starchitect、Population Manager 以及動態伺服器網格（Dynamic Server Meshing）技術。",
+      "將這套龐大系統完整交付給 Live 伺服器的全體玩家是一項重大成就，5.0 也是歷來發布中最穩定且效能最好的版本之一。",
+      "玩家在 Nyx I 星球分享的動態天氣、雲層、地貌與植被截圖及影片令人驚豔，擬真程度幾可亂真。",
+      "若想了解各項技術的協同運作方式，可觀看最新一期的 Alpha 5.0 專題 Inside CIG 影片。"
+     ]
+    },
+    {
+     "h": "《Squadron 42》社群試玩與持續研發投入",
+     "items": [
+      "2026 年的個人亮點之一是在 10 月於曼徹斯特與 140 名社群玩家分享《Squadron 42》實機體驗。",
+      "玩家連續試玩了五個小時，沉浸到忘記吃飯且意猶未盡，展現對故事世界與角色的高度共鳴，給予團隊極大肯定。",
+      "CIG 全體團隊致力於打造最具沉浸感的遊戲體驗，並將每年的募資款項全力再投資於 Genesis、Starchitect 與動態伺服器網格等核心技術。",
+      "Nyx I 單一星球即提供 1,256 萬平方公里的廣闊探索空間，具備以往技術無法達到的高密度興趣點與任務群。",
+      "社群也運用 5.0 釋出的全新 API，為 Corsair Galleon 鍵盤與 Elgato Stream Deck 等外接裝置開發了大量實用工具。"
+     ]
+    },
+    {
+     "h": "PU 永恆宇宙歷年社群驚人里程碑",
+     "items": [
+      "自 2015 年 12 月 PU 推出以來，單一玩家最高遊玩時數達 13,012 小時，最高累積遊玩天數為 3,607 天，最長每日連續登入紀錄達 715 天且仍在持續中。",
+      "共有 9,401 名玩家登入遊玩超過 1,000 天。",
+      "自 2024 年 1 月納入數據庫統計以來，全體玩家累計完成 1.77 億項任務，單一玩家最高完成 12,888 項任務（歷經 839 天）。",
+      "社群累計開採了 7,700 萬顆礦石、吃掉 1,160 萬份魚雷墨西哥捲餅，並穿越躍遷點達 1,470 萬次。",
+      "玩家在遊戲內累計購買了 563 萬艘飛船，其中 Drake Vulture（禿鷹）以 181,099 艘成為最受歡迎的購買選擇。",
+      "單一玩家遊戲內購船紀錄最高為 697 艘；另外有玩家在 181 天內買齊 158 種不同飛船型號；碰撞導致載具內死亡的最高單人紀錄達 3,613 次。"
+     ]
+    },
+    {
+     "h": "2027 年展望：《Squadron 42》登場與技術移植",
+     "items": [
+      "2027 年全體玩家將終於能玩到《Squadron 42》，該作為《Wing Commander》的精神續作，也是致敬眾多經典科幻與二戰影視的集大成之作。",
+      "《Squadron 42》正式推出後，團隊將能百分之百聚焦於 Star Citizen 本體的研發。",
+      "Stanton 和 Pyro 星系將進行 Genesis 技術重製，開發重點包括道路、河流、積雪、極端天氣、更佳的 Starchitect 布局、完全動態伺服器網格、社交工具、玩家交易與基地建造。",
+      "《Squadron 42》的先進技術也將逐步引進 Star Citizen，包含光線追蹤全域照明（Ray-traced Global Illumination）、Maelstrom 物理破壞系統以及 Star Hair 毛髮技術。"
+     ]
+    },
+    {
+     "h": "2027 年大型旗艦可飛預告與新年祝福",
+     "items": [
+      "艦隊愛好者可期待兩艘大型飛船於 2027 年實裝可飛：Kraken 預計在 DefenseCon 推出，Merchantman（商船）則預計於 IAE 亮相。",
+      "《Squadron 42》將帶來高潮迭起的單人劇情冒險，而 Star Citizen 則提供無比精細的宇宙供玩家撰寫自己的傳奇。",
+      "衷心感謝所有長期支持與新加入的公民，祝大家假期愉快，2027 新年見！"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [],
+   "full": true,
+   "detailed": true
+  },
+  {
+   "id": "21504",
+   "title": "Inside CIG: The Genesis of Alpha 5.0",
+   "title_zh": "CIG 幕後訪談：Alpha 5.0 的創世紀",
+   "summary": "帶玩家了解開發團隊如何打造先鋒級的世界構建技術，為《星際公民》開創未來的全新地平線。",
+   "tag": "影片",
+   "link": "https://robertsspaceindustries.com/comm-link/transmission/21504-Inside-CIG-The-Genesis-Of-Alpha-50",
+   "date": "2026-12-24",
+   "time": 1798127640,
+   "image": "https://robertsspaceindustries.com/i/fc6843cfb3c234d3bacf3477e6ba041ec9cc3143/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjReskN7BkaRr2LHV99RZsHtC6951jF1bTjQb8)/source.jpg",
+   "image_checked": true,
+   "sections": [
+    {
+     "h": "世界構建技術的革新",
+     "items": [
+      "從地面、樹木、定居點到降下雨水的雲層，聽聽開發團隊親自解說如何打造先驅性的世界構建技術，並為《星際公民》放眼嶄新的地平線。"
+     ]
+    }
+   ],
+   "promo": [],
+   "official": [],
+   "links": [
+    {
+     "label": "📡 PTU 更新追蹤台",
+     "url": "ptu-tracker.html"
+    }
+   ],
+   "full": true,
+   "detailed": true
+  },
   {
    "id": "21483",
    "title": "Q&A: Alpha 5.0 New Features & Content",
@@ -1700,99 +1797,6 @@
    "promo": [],
    "official": [],
    "links": [],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21395",
-   "title": "IAE 2956 Esperia",
-   "title_zh": "IAE 2956：Esperia 展期介紹",
-   "summary": "介紹 IAE 期間 Esperia 展出的外星複製品飛船，並提供 Talon 戰爭債券每日特惠與周邊商品資訊。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21395-IAE-2956-Esperia",
-   "date": "2026-11-21",
-   "time": 1795276179,
-   "image": "https://robertsspaceindustries.com/i/78b1a12fe1b9b0db45b2dbb184dc018401b8288d/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResj7ErWSFQWirvqdnVzqhSPZpJUbrxbZWMC)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Esperia",
-     "items": [
-      "Esperia 專門重現迷失於時空之中的經典船艦。",
-      "它是唯一一家提供當前在帝國邊陲威脅人類殖民地的 Vanduul 戰機精確複製品的造船廠。",
-      "歡迎在本次 IAE 近距離接觸這些敵方船艦。"
-     ]
-    }
-   ],
-   "promo": [
-    {
-     "name": "Talon",
-     "type": "船",
-     "note": "每日特惠戰爭債券版本，內含 10 年保險"
-    },
-    {
-     "name": "Star Citizen Merchandise",
-     "type": "周邊",
-     "note": "Star Citizen 官方周邊商品"
-    }
-   ],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "📖 Talon（Star Citizen Wiki）",
-     "url": "https://starcitizen.tools/index.php?search=Talon"
-    },
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    },
-    {
-     "label": "🆕 2026 新船時間表",
-     "url": "ships/new-ships.html"
-    }
-   ],
-   "full": true,
-   "detailed": true
-  },
-  {
-   "id": "21396",
-   "title": "IAE 2956 Banu",
-   "title_zh": "IAE 2956：Banu 展覽日",
-   "summary": "介紹 Banu 歷經多年淬鍊的獨特造船工藝，為行家打造專精且契合使命的異星飛船。",
-   "tag": "活動",
-   "link": "https://robertsspaceindustries.com/comm-link/transmission/21396-IAE-2956-Banu",
-   "date": "2026-11-21",
-   "time": 1795276179,
-   "image": "https://robertsspaceindustries.com/i/c36f7446db67cc61ff29d64c38812112701dccee/resize(2048,1024,cover,ADdPNihJzmPbNuTnFsH1DqUeqBRpXdSXVVtgJTyDDgscGKrzJuoFjResk2KKiKXWH2ufJPd8Anq71LtvYwtwqqraA)/source.jpg",
-   "image_checked": true,
-   "sections": [
-    {
-     "h": "Banu 造船工藝",
-     "items": [
-      "Banu 的造船過程極為繁複且投入深厚，歷經長年累月的反覆推敲與精雕細琢，因此當載具最終上市時，無不極具專注度並完全契合其設計初衷。"
-     ]
-    }
-   ],
-   "promo": [],
-   "official": [
-    "https://robertsspaceindustries.com/iae2956#/Merchandise"
-   ],
-   "links": [
-    {
-     "label": "👕 官方周邊商品",
-     "url": "https://robertsspaceindustries.com/iae2956#/Merchandise"
-    },
-    {
-     "label": "📰 IAE 2956 站長整理（限量船開賣時間）",
-     "url": "news.html#limited-ships"
-    }
-   ],
    "full": true,
    "detailed": true
   }
