@@ -218,7 +218,7 @@
             <h1><span class="text-gradient">挖礦教學</span></h1>
             <p style="margin-top: 15px; line-height: 1.6;">從一把手持採礦槍，到開著採礦船在小行星帶裡找寶。挖礦是星際公民裡最「穩」的賺錢方式之一：不需要打架，節奏自己掌握，學會之後收入很可觀。</p>
             <p style="margin-top: 10px; font-size: 0.9rem;">本頁內容以 Alpha 4.10.3 版本為準（2026 年 12 月更新）。遊戲經濟幾乎每個版本都會調整，價格請以遊戲內或 UEX 為準。</p>
-            <p style="margin-top: 10px; font-size: 0.95rem;">快速跳到：<a href="#technique">破碎技巧</a>・<a href="#quality">礦石品質</a>・<a href="#locations">好礦點</a></p>
+            <p style="margin-top: 10px; font-size: 0.95rem;">快速跳到：<a href="#technique">破碎技巧</a>・<a href="#mole">MOLE 配置</a>・<a href="#gadgets">道具使用</a>・<a href="#quality">礦石品質</a>・<a href="#locations">好礦點</a></p>
             <div style="margin-top: 20px;"><a href="mining-helper.html" class="btn">⛏️ 打開挖礦小幫手：查礦物機率、對照掃描訊號</a></div>
         </section>
 
@@ -405,7 +405,7 @@
                     <div class="gear-body">
                         <h4>Argo MOLE</h4>
                         <span class="gear-tag">多人・高產量</span>
-                        <p>三座採礦砲塔，多人合作才能發揮效率。適合跟朋友或公會一起玩。</p>
+                        <p>三座採礦砲塔，多人合作才能發揮效率。適合跟朋友或公會一起玩。<a href="#mole">看 MOLE 配置詳解 →</a></p>
                         <ul class="gear-stats">
                             <li><span>乘員</span><strong>2–4</strong></li>
                             <li><span>容量</span><strong>96 SCU</strong></li>
@@ -572,31 +572,236 @@
                 <li><strong>主動模組</strong>：按 <kbd>左 Alt</kbd> + 數字鍵啟用，有使用次數與持續時間，例如 Surge、Stampede、Torrent。4.10 新增了 Clearcut 等模組</li>
             </ul>
 
-            <h3 class="text-gradient sub">採礦道具 (Gadgets)</h3>
-            <p>可以放在礦石上的小裝置，用來改變礦石的數值：</p>
+            <p>採礦道具 (Gadgets) 另外有完整說明，請看下方的 <a href="#gadgets">採礦道具使用教學</a>。</p>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">想比較各雷射頭與模組的詳細數值，可以查 <a href="https://scmdb.net/" target="_blank">SCMDB</a> 或 <a href="https://www.erkul.games/" target="_blank">Erkul</a>。</p>
+        </section>
+
+
+        <!-- MOLE 配置 -->
+        <section class="content-section glass-panel" id="mole">
+            <h2 class="text-gradient">🛠️ MOLE 配置詳解</h2>
+            <p>Argo MOLE 有 <strong>3 座 S2 採礦砲塔</strong>、<strong>96 SCU</strong> 礦艙（Prospector 的 3 倍）。本段<strong>以單人開 MOLE 為主</strong>：一個人一次只能坐一座砲塔，所以重點是「三座砲塔各自負責不同大小的礦」，再用道具補足只有一支雷射的不足。多人玩法放在最後當補充。以下數值以 4.10.3 為準。</p>
+
+            <h3 class="text-gradient sub">先認識 S2 雷射頭</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>雷射頭</th><th>模組槽</th><th>抗性</th><th>不穩定度</th><th>綠區</th><th>在 MOLE 上的角色</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Helix II</strong></td><td>3</td><td style="color: var(--success);">−30%</td><td>—</td><td style="color: #ef4444;">−40%</td><td>大礦專用。威力最大，但綠區窄、有效距離短，要靠近打</td></tr>
+                        <tr><td><strong>Hofstede-S2</strong></td><td>2</td><td style="color: var(--success);">−30%</td><td style="color: #ef4444;">+10%</td><td style="color: var(--success);">+60%</td><td>中礦主力。降抗性又放寬綠區，單人最好控制</td></tr>
+                        <tr><td><strong>Arbor MH2</strong></td><td>2</td><td style="color: #ef4444;">+25%</td><td style="color: var(--success);">−35%</td><td style="color: var(--success);">+40%</td><td>MOLE 原廠頭。很穩、射程遠，適合打小礦與抽取</td></tr>
+                        <tr><td><strong>Impact II</strong></td><td>3</td><td style="color: #ef4444;">+10%</td><td style="color: var(--success);">−10%</td><td style="color: var(--success);">+20%</td><td>穩定控制與抽取，充能較慢</td></tr>
+                        <tr><td><strong>Lancet MH2</strong></td><td>2</td><td>—</td><td style="color: var(--success);">−10%</td><td style="color: #ef4444;">−60%</td><td>充能很快（+40%），綠區很窄，老手用</td></tr>
+                        <tr><td><strong>Klein-S2</strong></td><td>1</td><td style="color: var(--success);">−45%</td><td style="color: #ef4444;">+35%</td><td style="color: var(--success);">+20%</td><td>大砍抗性，但礦石會變很不穩</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-gradient sub">常用模組速查</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>模組</th><th>類型</th><th>效果</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Rieger-C3</strong></td><td>被動</td><td>雷射威力增加，綠區變窄。主力頭用來加威力</td></tr>
+                        <tr><td><strong>Focus III</strong></td><td>被動</td><td>綠區變寬，威力稍降。最常見的「保險」模組</td></tr>
+                        <tr><td><strong>Torrent III</strong></td><td>被動</td><td>充能變快，綠區變小</td></tr>
+                        <tr><td><strong>FLTR-XL / XTR</strong></td><td>被動</td><td>過濾惰性物質，抽取威力降低。負責抽取的頭可以裝</td></tr>
+                        <tr><td><strong>Vaux</strong></td><td>被動</td><td>抽取威力增加，充能變慢</td></tr>
+                        <tr><td><strong>Surge</strong></td><td>主動</td><td>15 秒內雷射威力 +50%、抗性 −15.5%，但不穩定度 +10%。7 次。<a href="#surge">詳細說明</a></td></tr>
+                        <tr><td><strong>Stampede</strong></td><td>主動</td><td>30 秒內不穩定度 −10%、破碎傷害 −10%。6 次。常跟 Surge 搭配</td></tr>
+                        <tr><td><strong>Clearcut</strong></td><td>主動</td><td>4.10 新增。6 次使用、每次 30 秒、綠區 +30%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-gradient sub">單人怎麼開 MOLE</h3>
+            <ul style="list-style-type: disc;">
+                <li><strong>一次只能用一座砲塔。</strong>駕駛座沒辦法同時操作三支雷射，要把船停好，再走過去坐上砲塔。三支雷射一起打的優勢，一個人是用不到的。</li>
+                <li><strong>所以三座砲塔裝不同的頭，各管一種礦。</strong>看到礦石先看質量，再決定坐哪一座，等於一台船帶了三種工具。</li>
+                <li><strong>MOLE 單人的好處是礦艙大。</strong>96 SCU 一趟可以挖很久，少跑很多趟精煉站；缺點是每顆礦都要在駕駛座和砲塔之間走來走去，速度比 Prospector 慢。</li>
+            </ul>
+
+            <h3 class="text-gradient sub">單人推薦配置：三座各管一種大小</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>砲塔</th><th>雷射頭＋模組</th><th>負責的礦石</th><th>為什麼</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>前砲塔</strong></td><td>Helix II ＋ 3× Rieger-C3</td><td><strong>大礦</strong>：15,000 kg 以上</td><td>威力最大，專門對付大顆、硬的礦。綠區窄，要靠近、慢慢加功率</td></tr>
+                        <tr><td><strong>右砲塔</strong></td><td>Hofstede-S2 ＋ Rieger-C3、Focus III</td><td><strong>中礦</strong>：5,000–15,000 kg</td><td>降抗性又放寬綠區，最好控制。<strong>單人最常坐的一座</strong></td></tr>
+                        <tr><td><strong>左砲塔</strong></td><td>Arbor MH2（原廠）＋ 2× Focus III</td><td><strong>小礦</strong>：5,000 kg 以下，以及抽取</td><td>很穩、射程遠，打小礦不容易打爆，抽碎片也順手</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">全部用被動模組，不用補充耗材。這套配置參考 codepic 的 MOLE Base Setup 與 Maverick Sabre Industries 的 4.10.3 配置整理。</p>
+
+            <div class="step-grid">
+                <div class="step-card" style="border-top-color: var(--accent);">
+                    <h4 style="color: var(--accent);">想打更硬的礦</h4>
+                    <ul style="list-style-type: disc;">
+                        <li>把前砲塔換成 <strong>Helix II ＋ Surge、Stampede、Focus III</strong>。</li>
+                        <li>Surge、Stampede 是主動模組，等能量快到綠區再按 <kbd>左 Alt</kbd> + 數字鍵開，用來推過最難的那一下。<a href="#surge">Surge 詳細說明</a></li>
+                        <li>有使用次數，出門前記得多帶幾個。</li>
+                    </ul>
+                </div>
+                <div class="step-card" style="border-top-color: var(--warning);">
+                    <h4 style="color: var(--warning);">預算有限，先升級哪座</h4>
+                    <ul style="list-style-type: disc;">
+                        <li><strong>先把右砲塔換成 Hofstede-S2</strong>，單人最常用、最好控制。</li>
+                        <li>再把前砲塔換 Helix II，最後才補模組。左砲塔保留原廠就夠。</li>
+                        <li>在哪買、怎麼裝，請看下面的<a href="#mole-buy">購買與安裝</a>。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-gradient sub" id="surge">Surge 主動模組怎麼用</h3>
+            <p><strong>Surge</strong> 是 Thermyte Concern 出的<strong>主動模組</strong>：平常裝著沒有效果，按下去才會在短時間內給雷射一股爆發力，用來推過「差一點就進綠區」的硬礦。</p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>項目</th><th>Surge（4.10.3）</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>效果</td><td>雷射威力 <span style="color: var(--success);">+50%</span>、礦石抗性 <span style="color: var(--success);">−15.5%</span>、不穩定度 <span style="color: #ef4444;">+10%</span></td></tr>
+                        <tr><td>每次持續</td><td>15 秒</td></tr>
+                        <tr><td>使用次數</td><td>7 次，用完就沒了，要再買新的</td></tr>
+                        <tr><td>價格</td><td>約 1,400 aUEC，很便宜</td></tr>
+                        <tr><td>哪裡買</td><td>Wiki 目前列 Levski 的 Refinery Shop；同系列的 Stampede 在 Stanton 各 L 點的 Refinery Shop 和 New Babbage Shubin 都有，Surge 可能也有，出發前用 <a href="https://finder.cstone.space/" target="_blank">Cornerstone Finder</a> 確認</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>使用方式：</strong></p>
+            <ol>
+                <li>把 Surge 裝進雷射頭的模組槽（例如 Helix II 的 3 個槽裝 <strong>Surge、Stampede、Focus III</strong>）。</li>
+                <li>進採礦模式，先用一般功率打，看能量條推不推得進綠區。</li>
+                <li><strong>推不動、卡在綠區前面時</strong>，按 <kbd>左 Alt</kbd> + 該模組的數字鍵啟用 Surge。</li>
+                <li>15 秒內威力大增、能量會往上衝，<strong>同時把功率稍微往下降</strong>，避免衝進紅區。</li>
+                <li>礦石本身就不穩的話，可以同時開 <strong>Stampede</strong>（不穩定度 −10%）把 Surge 增加的不穩抵銷掉。</li>
+            </ol>
+            <div class="tip">
+                💡 <strong>單人 MOLE 怎麼用：</strong>前砲塔原本裝 3× Rieger-C3（被動、不用補貨）。如果常遇到 Helix 也推不動的大礦，就把前砲塔換成 <strong>Helix II ＋ Surge、Stampede、Focus III</strong>，平常靠 Focus III 穩住，打不動時才開 Surge。7 次用完就要換新的，出門多帶幾個備用。
+            </div>
+            <div class="tip warn">
+                ⚠️ <strong>Surge 和道具怎麼選：</strong>Surge 只在 15 秒內有效、不用下船；Sabir 道具效果更強（抗性 −50%）但要出艙去貼。差一點點的礦用 Surge，差很多的礦用 Sabir。<strong>不穩的礦不要開 Surge</strong>，它會讓不穩定度更高。
+            </div>
+
+            <h3 class="text-gradient sub" id="mole-buy">去哪買、怎麼裝</h3>
+            <p>雷射頭和模組大多在<strong>太空站的 Refinery Shop（精煉商店）</strong>買，就在精煉甲板旁邊；城市裡則是 New Babbage 的 <strong>Shubin Interstellar</strong> 和 Lorville 的 <strong>Tammany and Sons</strong>。以下價格與地點取自 Star Citizen Wiki 的 4.10.3 商店資料，各店可能不同，出發前可用 <a href="https://finder.cstone.space/" target="_blank">Cornerstone Finder</a> 或 <a href="https://uexcorp.space/" target="_blank">UEX</a> 再確認。</p>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>配件</th><th>單價 (aUEC)</th><th>單人配置要買</th><th>哪裡買</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Helix II</strong></td><td>約 10.8 萬（Lorville 約 10.3 萬）</td><td>1 個</td><td>Lorville Tammany and Sons（最便宜）、New Babbage Shubin、Area18 Dumper's Depot、CRU-L1、HUR-L1、MIC-L1、MIC-L2、MIC-L5 的 Refinery Shop；Levski、Orbituary</td></tr>
+                        <tr><td><strong>Hofstede-S2</strong></td><td>約 2.2–2.3 萬</td><td>1 個</td><td>Lorville Tammany and Sons、New Babbage Shubin、GrimHEX、HUR-L2、MIC-L1、MIC-L2、ARC-L1、ARC-L2、ARC-L4 的 Refinery Shop；Ruin Station</td></tr>
+                        <tr><td><strong>Rieger-C3</strong></td><td>約 5.7 萬</td><td>4 個</td><td>Levski Refinery Shop（Wiki 目前只列這裡，資料可能不完整）</td></tr>
+                        <tr><td><strong>Focus III</strong></td><td>約 4 萬</td><td>3 個</td><td>New Babbage Shubin、HUR-L1、HUR-L2、CRU-L1、MIC-L1、MIC-L2、MIC-L5、ARC-L4 的 Refinery Shop；Levski</td></tr>
+                        <tr><td><strong>道具</strong></td><td>約 1.3–2.8 萬</td><td>Sabir、BoreMax 各 1–2 個</td><td>見下方<a href="#gadgets">道具表</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>整套單人配置（Helix II、Hofstede-S2、4× Rieger-C3、3× Focus III）全部買齊大約 <strong>48 萬 aUEC</strong>，再加幾個道具。預算有限就照上面的升級順序分批買。</p>
+
+            <p><strong>買好之後怎麼裝到 MOLE 上：</strong></p>
+            <ol>
+                <li><strong>在船停放的同一個地點購買</strong>。買到的配件會放進該地點的個人倉庫，船也要在同一個地方才換得到。</li>
+                <li>把 MOLE 收回機庫（或停在該站），按 <kbd>F1</kbd> 開 <strong>mobiGlas</strong>，進入<strong>「載具 (Vehicle)」</strong>頁籤。</li>
+                <li>選 MOLE，點要換的<strong>採礦砲塔的雷射槽</strong>，換上新的雷射頭。</li>
+                <li>雷射頭換好後，點它底下的<strong>模組槽</strong>，把模組裝上去（Helix II 有 3 個槽、Hofstede-S2 和 Arbor MH2 各 2 個）。</li>
+                <li>三座都換好後，到 <strong>ASOP 終端機儲存保險配置</strong>，之後船爆了重新領出來也會保留這套配置。完整步驟請看<a href="insurance.html">保險配置</a>。</li>
+            </ol>
+            <div class="tip warn">
+                ⚠️ <strong>租來的 MOLE 不能換配件。</strong>要改裝一定要用自己的船。另外道具不用「裝」在船上，直接放在背包或船上貨箱帶著走就好。
+            </div>
+
+            <h3 class="text-gradient sub">單人挖一顆礦的流程</h3>
+            <ol>
+                <li>在駕駛座 Ping、詳細掃描，看<strong>成分、質量、抗性、不穩定度</strong>。</li>
+                <li>依質量決定用哪一座砲塔；如果太硬或太不穩，先決定要不要<a href="#gadgets">放道具</a>。</li>
+                <li><strong>停在礦石前約 45 公尺</strong>，機頭稍微抬高，讓要用的砲塔打得到。打 Helix 的大礦可以再靠近一點。</li>
+                <li>需要道具的話，<strong>先出艙把道具貼上去</strong>，回船上再掃描一次確認數值。</li>
+                <li>走到砲塔坐好，<strong>功率慢慢往上加</strong>，停在綠區直到破碎。</li>
+                <li>換到左砲塔（Arbor）或留在同一座，切成抽取模式把碎片抽進礦艙。</li>
+                <li>回駕駛座，飛下一顆。</li>
+            </ol>
+
+            <h3 class="text-gradient sub">單人搭配道具</h3>
+            <p>一個人只有一支雷射在打，<strong>道具就是用來代替另外兩支雷射的</strong>。單人開 MOLE 時建議船上常備這兩個：</p>
+            <ul style="list-style-type: disc;">
+                <li><strong>Sabir</strong>（抗性 −50%、綠區 +50%）：大約 <strong>28,000 kg 以上</strong>，或是 Helix 推不進綠區的硬礦，先貼一個再打。</li>
+                <li><strong>BoreMax</strong>（不穩定度 −70%）：能量條一直亂跳、打 Quantainium 這類很不穩的礦時用。</li>
+                <li>還是推不動就換下一顆，不要硬打。一顆礦只能放一個道具，詳細請看下方的<a href="#gadgets">道具使用教學</a>。</li>
+            </ul>
+            <div class="tip">
+                💡 <strong>單人要不要改開 Prospector？</strong>如果你主要打中小型礦、想跑得快，Prospector 比較順；如果你想一趟挖久一點、常打大礦，MOLE 的大礦艙和三種雷射頭就很有價值。
+            </div>
+
+            <h3 class="text-gradient sub">補充：有朋友一起時</h3>
+            <p>有 2–3 個人時，三支雷射可以<strong>同時打同一顆礦</strong>，能量會疊加，大礦也不用道具。上面的單人配置直接就能用：</p>
+            <ol>
+                <li>先決定由<strong>一個人喊功率</strong>，其他人照指令調。</li>
+                <li>左砲塔（Arbor）先用<strong>最低功率</strong>開火，疊上穩定與綠區加成；右砲塔（Hofstede）也用低功率加入。</li>
+                <li>前砲塔（Helix）<strong>慢慢加到 50–75%</strong>，把能量推向綠區，最後由兩邊微調到破碎。</li>
+            </ol>
+            <div class="tip warn">
+                ⚠️ <strong>快爆的時候誰先關？</strong>要由<strong>前砲塔 (Helix) 先降功率</strong>。如果先關掉兩邊，加成消失，能量反而會突然往上衝。
+            </div>
+            <p style="font-size: 0.95rem; color: var(--text-muted);">只有兩個人時，坐前砲塔和右砲塔就好，沒人坐的砲塔換再好的頭也沒用。</p>
+        </section>
+
+        <!-- 採礦道具 -->
+        <section class="content-section glass-panel" id="gadgets">
+            <h2 class="text-gradient">💣 採礦道具 (Gadgets) 使用教學</h2>
+            <p>道具是一個手提的小裝置，<strong>貼在礦石上</strong>就能改變這顆礦的數值。適合用在你的雷射「差一點打不動」或「一直打爆」的礦石上，<strong>單人挖礦時特別有用</strong>。每個重約 10 kg，用完可以撿回來再用。</p>
+
             <figure class="media-figure" style="max-width: 560px;">
                 <img decoding="async" src="https://media.starcitizen.tools/thumb/d/d0/Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg/800px-Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg.webp" data-full="https://media.starcitizen.tools/d/d0/Sabir_in-game_cutout_-_Mesh_BG_SCT_logo.jpg" alt="Sabir 採礦道具" loading="lazy">
                 <figcaption>採礦道具外觀（圖為 Sabir）：出艙後把它放到礦石上，再開始破碎</figcaption>
             </figure>
+
+            <h3 class="text-gradient sub">使用步驟</h3>
+            <ol>
+                <li><strong>先買好道具</strong>，放在背包或船上的貨箱。Stanton 的 L 點休息站、Lorville、New Babbage、Levski 等地的工具店或精煉店都有賣。</li>
+                <li><strong>掃描礦石</strong>，看是「抗性太高」、「太不穩」還是「綠區太窄」，再決定用哪一個（看下表）。</li>
+                <li>把船停在礦石旁邊，<strong>下船（出艙）</strong>靠近礦石。</li>
+                <li>把道具拿在手上，對準礦石表面，依畫面提示<strong>貼上去 (Attach)</strong>。</li>
+                <li>回到船上（或砲塔），<strong>再掃描一次</strong>，確認數值已經改變，然後照平常方式破碎。</li>
+                <li>破碎後，記得把道具<strong>撿回來</strong>。</li>
+            </ol>
+
+            <h3 class="text-gradient sub">六種道具怎麼選</h3>
             <div class="table-wrap">
                 <table class="data-table">
                     <thead>
-                        <tr><th>道具</th><th>優點</th><th>代價</th></tr>
+                        <tr><th>道具</th><th>效果（4.10.3）</th><th>什麼時候用</th><th>參考價 (aUEC)</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>Sabir</strong></td><td>降低抗性、綠區變寬</td><td>不穩定度上升</td></tr>
-                        <tr><td><strong>BoreMax</strong></td><td>降低不穩定度</td><td>抗性上升</td></tr>
-                        <tr><td><strong>OptiMax</strong></td><td>降低抗性</td><td>綠區變窄</td></tr>
-                        <tr><td><strong>Okunis</strong></td><td>綠區變大、充能較快</td><td>碎片較分散</td></tr>
-                        <tr><td><strong>Stalwart</strong></td><td>降低不穩定度</td><td>綠區變窄</td></tr>
-                        <tr><td><strong>WaveShift</strong></td><td>綠區大幅變寬</td><td>充能速度變慢</td></tr>
+                        <tr><td><strong>Sabir</strong></td><td>抗性 <span style="color: var(--success);">−50%</span>、綠區 <span style="color: var(--success);">+50%</span>、不穩定度 <span style="color: #ef4444;">+15%</span></td><td><strong>礦太硬打不動</strong>。最常用、最萬用，新手第一個買這個</td><td>約 1.3 萬</td></tr>
+                        <tr><td><strong>OptiMax</strong></td><td>抗性 <span style="color: var(--success);">−30%</span>、碎片聚集 <span style="color: var(--success);">+60%</span>、綠區 <span style="color: #ef4444;">−30%</span></td><td>礦有點硬，而且想讓值錢的部分集中、好抽</td><td>約 2.8 萬</td></tr>
+                        <tr><td><strong>BoreMax</strong></td><td>不穩定度 <span style="color: var(--success);">−70%</span>、碎片聚集 <span style="color: var(--success);">+30%</span>、抗性 <span style="color: #ef4444;">+10%</span></td><td><strong>能量條亂跳、一直打爆</strong>的礦，例如 Quantainium</td><td>約 1.3 萬</td></tr>
+                        <tr><td><strong>Stalwart</strong></td><td>不穩定度 <span style="color: var(--success);">−35%</span>、充能 <span style="color: var(--success);">+50%</span>、碎片聚集 <span style="color: var(--success);">+30%</span>、綠區 <span style="color: #ef4444;">−30%</span></td><td>礦不太穩，又想打快一點</td><td>約 2 萬</td></tr>
+                        <tr><td><strong>WaveShift</strong></td><td>綠區 <span style="color: var(--success);">+100%</span>、不穩定度 <span style="color: var(--success);">−35%</span>、充能 <span style="color: #ef4444;">−30%</span></td><td><strong>綠區太窄、很難停在綠色</strong>。最好控制，適合新手</td><td>約 1.9 萬</td></tr>
+                        <tr><td><strong>Okunis</strong></td><td>充能 <span style="color: var(--success);">+100%</span>、綠區 <span style="color: var(--success);">+50%</span>、碎片聚集 <span style="color: #ef4444;">−20%</span></td><td>礦好打，只想<strong>打快一點</strong></td><td>約 2.3 萬</td></tr>
                     </tbody>
                 </table>
             </div>
-            <div class="tip danger">
-                🚫 <strong>不要在同一顆礦石上放多個道具！</strong>疊加使用有很高的機率造成劇烈爆炸。
+            <p style="font-size: 0.95rem; color: var(--text-muted);"><strong>碎片聚集 (Cluster)</strong>：數值越高，破碎後值錢的礦物越集中在少數幾塊碎片，抽取比較省事。價格取自 Star Citizen Wiki 的 4.10.3 商店資料，各店略有不同。</p>
+
+            <div class="tip good">
+                ✅ <strong>簡單記法：</strong>打不動 → <strong>Sabir</strong>；一直爆 → <strong>BoreMax</strong>；停不住綠區 → <strong>WaveShift</strong>。
             </div>
-            <p style="font-size: 0.95rem; color: var(--text-muted);">想比較各雷射頭與模組的詳細數值，可以查 <a href="https://scmdb.net/" target="_blank">SCMDB</a> 或 <a href="https://www.erkul.games/" target="_blank">Erkul</a>。</p>
+            <div class="tip danger">
+                🚫 <strong>一顆礦只能放一個道具！</strong>官方說明寫明同一顆礦放兩個以上，可能造成劇烈爆炸，人和船都會受傷。
+            </div>
+            <div class="tip warn">
+                ⚠️ <strong>已知問題：</strong>4.10.2 時官方曾把「出艙放置道具」列為已知問題。如果貼不上去，可以先在 Issue Council 搜尋，或改用雷射模組來補。
+            </div>
         </section>
 
         <!-- 精煉 -->
@@ -757,7 +962,8 @@
             <ul style="list-style-type: disc;">
                 <li><a href="https://scminer.rocks/data/mineral-directory" target="_blank">SCMiner 礦物資料庫 (4.10.3)</a>、<a href="https://scminer.rocks/data/where-to-mine" target="_blank">Where to Mine</a></li>
                 <li><a href="https://scmdb.net/" target="_blank">SCMDB</a> 4.10.2 採礦分佈資料</li>
-                <li><a href="https://starcitizen.tools/Ore_quality" target="_blank">Star Citizen Wiki：Ore quality</a></li>
+                <li><a href="https://starcitizen.tools/Ore_quality" target="_blank">Star Citizen Wiki：Ore quality</a>、<a href="https://starcitizen.tools/Mining_gadget" target="_blank">Mining gadget</a>（各道具頁面，4.10.3）</li>
+                <li><a href="https://mavericksabreindustries.com/guides/mining-loadouts/" target="_blank">Maverick Sabre Industries：Mining Loadouts (4.10.3)</a>、<a href="https://github.com/codepic/StarCitizen.Mining.Mole/blob/main/BaseSetup.md" target="_blank">codepic：MOLE Base Setup</a>、<a href="https://expcarry.com/star-citizen-mining-lasers-modules-guide" target="_blank">EXPCarry：Lasers &amp; Modules</a></li>
                 <li><a href="https://expcarry.com/star-citizen-mining-guide" target="_blank">EXPCarry Mining Guide (4.10.2)</a>、<a href="https://atlasreeve.com/guides/prospecting-mining/" target="_blank">AtlasReeve：Prospecting &amp; Mining</a>、<a href="https://timesaver.gg/blog/star-citizen-mining-guide-alpha-4-10-1" target="_blank">Timesaver Mining Guide (4.10.1)</a></li>
             </ul>
             <p>以上圖片取自 <a href="https://starcitizen.tools/" target="_blank">Star Citizen Wiki (starcitizen.tools)</a>，遊戲畫面與相關素材版權歸 Cloud Imperium Games 所有，本站僅作非商業教學引用。</p>
